@@ -1,0 +1,3002 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>日語基礎入門互動手帖 — 五十音、禮貌體語法與常用句型</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Kiln palette: unbleached linen, washi stone, sumi ink, lichen moss, cinnabar */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      --font-headline: 'Shippori Mincho', 'Noto Sans TC', serif;
+      --font-body: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar: 1px solid var(--tertiary);
+      --label-tracking: 0.14em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #9e3b2b;
+      --positive-tint: #dfe5dc;
+      --error-tint: #f2dedb;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.3rem + 3vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .mono-kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .zh-label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+      text-transform: none;
+    }
+
+    h1.display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h3.block-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    p.prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    p.prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Hero & Hanko Seal */
+    .hero-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+
+    .hero-main {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .seal-stamp {
+      border: var(--rule-cinnabar);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.18em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.4;
+      user-select: none;
+    }
+
+    .anchor-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .anchor-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .anchor-link:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Telemetry / Progress Strip */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .washi-card .metric-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.625rem;
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .washi-card .metric-note {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    /* Sections */
+    .learning-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      border-bottom: var(--rule-linen);
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn.is-active,
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled),
+    .btn.is-active:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-subtle {
+      border-color: var(--outline-variant);
+      background-color: var(--background);
+    }
+    .btn-danger-armed {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    .icon-sm {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Section 1: Gojuon Layout */
+    .gojuon-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .gojuon-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .kana-board-wrap {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .kana-col-headers {
+      display: grid;
+      grid-template-columns: 36px repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+      text-align: center;
+    }
+
+    .kana-grid-5 {
+      display: grid;
+      grid-template-columns: 36px repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .kana-grid-3 {
+      display: grid;
+      grid-template-columns: 44px repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .row-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: center;
+    }
+
+    .kana-cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 58px;
+      padding: var(--space-xs);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .kana-cell:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .kana-cell.is-selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .kana-cell.is-selected .kana-romaji {
+      color: var(--surface-container);
+    }
+    .kana-cell.is-mastered::after {
+      content: '';
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      background-color: var(--secondary);
+      border-radius: var(--rounded);
+    }
+    .kana-cell.is-selected.is-mastered::after {
+      background-color: var(--on-primary);
+    }
+    .kana-empty {
+      min-height: 58px;
+      border: 1px dashed var(--outline-variant);
+      border-radius: var(--rounded);
+      opacity: 0.45;
+    }
+
+    .kana-glyph {
+      font-family: var(--font-headline);
+      font-size: 1.375rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .kana-glyph-pair {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .kana-romaji {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    /* Kana Detail Panel (Spatial Contiguity) */
+    .kana-detail-panel {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .kana-hero-pair {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+    .kana-big-char {
+      font-family: var(--font-headline);
+      font-size: 3.25rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--on-surface);
+    }
+    .kana-big-alt {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .kana-big-romaji {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--tertiary);
+      margin-left: auto;
+    }
+
+    .detail-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .example-box {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .example-jp {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    /* Kana Mini Drill */
+    .drill-box {
+      background-color: var(--surface-container);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .drill-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .drill-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    /* Feedback banner */
+    .feedback-msg {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      border-left: var(--rule-sumi-left);
+      background-color: var(--surface-container-low);
+    }
+    .feedback-msg.is-correct {
+      background-color: var(--positive-tint);
+      border-left-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .feedback-msg.is-wrong {
+      background-color: var(--error-tint);
+      border-left-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Section 2: Grammar Lab */
+    .grammar-lab {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .word-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .form-field {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .select-input, .text-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+
+    .conjugation-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .conjugation-output {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .conj-word-display {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .conj-stem {
+      color: var(--on-surface);
+    }
+    .conj-suffix {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
+    }
+
+    .conj-matrix-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .conj-quad-card {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .conj-quad-card:hover {
+      border-color: var(--outline);
+      background-color: var(--surface-container-low);
+    }
+    .conj-quad-card.is-current {
+      border-color: var(--tertiary);
+      background-color: var(--surface-container-low);
+    }
+
+    /* Reference Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+    table.kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.kiln-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-sumi);
+      background-color: var(--surface-container-low);
+      white-space: nowrap;
+    }
+    table.kiln-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+    table.kiln-table tr:last-child td {
+      border-bottom: none;
+    }
+    .jp-inline {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+    }
+    .romaji-inline {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    /* Particles grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Section 3: Sentence Builder & Dialogue */
+    .pattern-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .pattern-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .pattern-tab {
+      display: grid;
+      gap: 2px;
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: 2px solid transparent;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .pattern-tab:hover {
+      background-color: var(--surface-container);
+    }
+    .pattern-tab.is-active {
+      background-color: var(--surface-container);
+      border-left: var(--rule-sumi-left);
+      border-color: var(--outline-variant);
+      border-left-color: var(--tertiary);
+    }
+
+    .pattern-stage {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .slot-sentence {
+      font-family: var(--font-headline);
+      font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+    .slot-highlight {
+      color: var(--tertiary);
+      border-bottom: 2px solid var(--tertiary);
+      padding-bottom: 2px;
+    }
+
+    /* Dialogue Player */
+    .dialogue-box {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .dialogue-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+
+    .toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .toggle-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+    }
+
+    .dialogue-lines {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .dialogue-line {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .dialogue-line.is-speaking {
+      border-color: var(--tertiary);
+      background-color: var(--surface-container);
+    }
+    .speaker-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      background-color: var(--surface-container-low);
+      text-align: center;
+      border-radius: var(--rounded);
+    }
+
+    /* Section 4: Vocab & Quiz */
+    .vocab-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .vocab-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: space-between;
+    }
+    .vocab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: var(--space-sm);
+    }
+    .vocab-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      border: var(--rule-linen);
+      background-color: var(--background);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .vocab-actions {
+      display: flex;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .vocab-actions .btn {
+      flex: 1;
+      padding: 0 var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    /* Final Quiz */
+    .quiz-panel {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background-color: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-option {
+      justify-content: flex-start;
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 52px;
+    }
+    .quiz-option.is-correct-choice {
+      background-color: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option.is-wrong-choice {
+      background-color: var(--error-tint);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .page-footer {
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Container queries & Responsive */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 420px) {
+      .conj-matrix-4 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .gojuon-workspace,
+      .conjugation-stage,
+      .pattern-workspace,
+      .vocab-toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-header {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+      }
+      .dialogue-line {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+      .kana-cell {
+        min-height: 52px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero Title Block -->
+    <header class="hero-header">
+      <div class="hero-main">
+        <p class="mono-kicker">JAPANESE PRIMER · 基礎入門手帖</p>
+        <h1 class="display-title">從零開始的日語基礎：五十音、禮貌體語法與日常句型</h1>
+        <p class="subhead-moss">用聽覺辨識假名、用結構理解詞形變化，並直接套入生活情境開口練習</p>
+        <p class="prose-muted">
+          日語入門不需要死背整本字典。只要先掌握 46 個基礎清音與書寫規則，理解動詞、形容詞與名詞在禮貌體（ます／です）中的四種時態變化，再搭配七個高頻句型，就能完成問路、點餐、表達意願與禮貌請求。
+        </p>
+        <nav class="anchor-nav" aria-label="學習章節導覽">
+          <a class="anchor-link" href="#section-gojuon">一、五十音互動圖表</a>
+          <a class="anchor-link" href="#section-grammar">二、禮貌體與助詞語法</a>
+          <a class="anchor-link" href="#section-patterns">三、七大句型與小劇場</a>
+          <a class="anchor-link" href="#section-vocab-quiz">四、實用詞彙與綜合測驗</a>
+        </nav>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">初級入門・零壹</div>
+    </header>
+
+    <!-- Learner Telemetry Strip -->
+    <section class="telemetry-strip" aria-label="學習進度摘要">
+      <div class="washi-card">
+        <span class="zh-label">五十音熟記進度</span>
+        <span class="metric-val" id="stat-kana-count">0 / 46</span>
+        <span class="metric-note">點擊下方假名可標記為已熟記</span>
+      </div>
+      <div class="washi-card">
+        <span class="zh-label">詞彙收藏夾</span>
+        <span class="metric-val" id="stat-vocab-count">0 個</span>
+        <span class="metric-note">收藏生活高頻單字隨時複習</span>
+      </div>
+      <div class="washi-card">
+        <span class="zh-label">綜合驗收紀錄</span>
+        <span class="metric-val" id="stat-quiz-score">尚未作答</span>
+        <span class="metric-note" id="stat-quiz-note">完成第 4 單元 8 題實力檢測</span>
+      </div>
+      <div class="washi-card">
+        <span class="zh-label">本機與雲端進度</span>
+        <div class="btn-row" style="margin-top: var(--space-xs);">
+          <button type="button" class="btn btn-subtle" id="btn-audio-test" onclick="speakJapanese('こんにちは')">
+            <i data-lucide="volume-2" class="icon-sm" aria-hidden="true"></i>
+            測試日語發音
+          </button>
+          <button type="button" class="btn btn-subtle" id="btn-reset-progress" onclick="handleResetProgress(this)">
+            重置進度
+          </button>
+        </div>
+        <span class="metric-note" id="audio-status-note">點擊任意單字或假名即可發音</span>
+      </div>
+    </section>
+
+    <!-- SECTION 1: GOJUON -->
+    <section class="learning-section" id="section-gojuon">
+      <div class="section-head">
+        <p class="mono-kicker">UNIT 01 · WRITING &amp; PHONETICS</p>
+        <h2 class="section-title">一、五十音圖：先辨別三種文字分工，再逐音點擊跟讀</h2>
+        <p class="prose">
+          現代日語由三種文字混合書寫：<strong>平假名</strong>用於本土詞彙與文法詞尾（如 <span class="jp-inline">おいしい</span>、<span class="jp-inline">たべます</span>）；<strong>片假名</strong>專門標記外來語與擬聲詞（如 <span class="jp-inline">ホテル</span> 飯店、<span class="jp-inline">コンビニ</span> 便利商店）；<strong>漢字</strong>則承載核心語意（如 <span class="jp-inline">駅</span> 車站、<span class="jp-inline">雪</span> 雪）。建議初學者先聽準 a・i・u・e・o 五個母音，再橫向記憶每一行子音。
+        </p>
+      </div>
+
+      <div class="gojuon-controls">
+        <div class="control-group">
+          <span class="zh-label">書寫系統切換</span>
+          <div class="btn-row" role="group" aria-label="書寫系統切換">
+            <button type="button" class="btn is-active" id="script-hira" onclick="setKanaScript('hiragana')">平假名</button>
+            <button type="button" class="btn" id="script-kata" onclick="setKanaScript('katakana')">片假名</button>
+            <button type="button" class="btn" id="script-both" onclick="setKanaScript('both')">平片對照</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="zh-label">音韻分類切換</span>
+          <div class="btn-row" role="group" aria-label="音韻分類切換">
+            <button type="button" class="btn is-active" id="cat-seion" onclick="setKanaCategory('seion')">清音（46 音）</button>
+            <button type="button" class="btn" id="cat-dakuon" onclick="setKanaCategory('dakuon')">濁音・半濁音（25 音）</button>
+            <button type="button" class="btn" id="cat-yoon" onclick="setKanaCategory('yoon')">拗音（33 音）</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gojuon-workspace">
+        <div class="kana-board-wrap">
+          <div id="kana-board" aria-label="五十音互動點讀表"></div>
+          <p class="prose-muted" style="font-size: 0.875rem;">
+            補充規則：<strong>撥音「ん / ン」</strong>（n）佔一拍，不單獨放詞首；<strong>促音「っ / ッ」</strong>停頓一拍後發下個子音（如 <span class="jp-inline">いっしょ</span> issho）；<strong>長音</strong>則將母音拉長一拍（片假名常用「ー」表示，如 <span class="jp-inline">ラーメン</span> raamen）。
+          </p>
+        </div>
+
+        <aside class="kana-detail-panel" aria-live="polite" id="kana-detail-panel">
+          <div class="kana-hero-pair">
+            <div>
+              <span class="zh-label">平假名</span>
+              <div class="kana-big-char" id="detail-hira">あ</div>
+            </div>
+            <div>
+              <span class="zh-label">片假名</span>
+              <div class="kana-big-alt" id="detail-kata">ア</div>
+            </div>
+            <div class="kana-big-romaji" id="detail-romaji">a</div>
+          </div>
+
+          <div class="detail-block">
+            <span class="zh-label">台灣腔發音訣竅</span>
+            <p class="prose" id="detail-tip">嘴巴自然張大，舌頭放平，接近國語的「啊」，但嘴型保持穩定不滑動。</p>
+          </div>
+
+          <div class="example-box">
+            <span class="zh-label">代表基礎單字</span>
+            <div class="example-jp" id="detail-word">雨（あめ）</div>
+            <div class="romaji-inline" id="detail-word-romaji">ame — 下雨、雨</div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="speakSelectedKana()">
+              <i data-lucide="volume-2" class="icon-sm" aria-hidden="true"></i>
+              朗讀假名與單字
+            </button>
+            <button type="button" class="btn" id="btn-toggle-master" onclick="toggleKanaMastered()">
+              <i data-lucide="check" class="icon-sm" aria-hidden="true"></i>
+              標記為已熟記
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Inline Kana Mini Drill -->
+      <div class="drill-box">
+        <div class="drill-header">
+          <div>
+            <span class="zh-label">即時熱身練習</span>
+            <h3 class="block-title" id="drill-prompt">請選出羅馬拼音「su」對應的平假名（常見於 すみません）</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-subtle" onclick="playDrillAudio()">
+              <i data-lucide="volume-2" class="icon-sm" aria-hidden="true"></i>
+              聽題目發音
+            </button>
+            <button type="button" class="btn" onclick="nextKanaDrill()">換下一題</button>
+          </div>
+        </div>
+        <div class="drill-options" id="drill-options"></div>
+        <div class="feedback-msg" id="drill-feedback" aria-live="polite">選擇上方任一個假名按鈕即可核對答案。</div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: GRAMMAR & CONJUGATION -->
+    <section class="learning-section" id="section-grammar">
+      <div class="section-head">
+        <p class="mono-kicker">UNIT 02 · POLITE FORM &amp; PARTICLES</p>
+        <h2 class="section-title">二、基礎語法：掌握四大詞類的禮貌體變化，就能精準表達時態與否定</h2>
+        <p class="prose">
+          日語動詞與形容詞會透過「詞尾變化」來區分肯定／否定、現在／過去。初學者先學好<strong>禮貌體（ます形、です形）</strong>，在旅途、餐廳與職場溝通都最安全得體。點選下方單字並切換時態，觀察詞幹與詞尾如何銜接。
+        </p>
+      </div>
+
+      <div class="grammar-lab">
+        <div class="word-selector-grid">
+          <div class="form-field">
+            <label class="field-label" for="select-word-type">1. 選擇詞類</label>
+            <select class="select-input" id="select-word-type" onchange="onWordTypeChange(this.value)">
+              <option value="v1">一類動詞（五段・u 段音→i 段音＋ます）</option>
+              <option value="v2">二類動詞（一段・去 る＋ます）</option>
+              <option value="v3">三類動詞（不規則・する→します）</option>
+              <option value="iadj">イ形容詞（詞尾い變化・含例外 いい）</option>
+              <option value="nadj">ナ形容詞（接 です／じゃないです）</option>
+              <option value="noun">名詞（接 です／じゃないです）</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="select-word-item">2. 選擇教材示範詞彙</label>
+            <select class="select-input" id="select-word-item" onchange="onWordItemChange(this.value)"></select>
+          </div>
+
+          <div class="form-field">
+            <span class="field-label">3. 切換肯定／否定</span>
+            <div class="btn-row">
+              <button type="button" class="btn is-active" id="pol-pos" onclick="setPolarity('pos')">肯定</button>
+              <button type="button" class="btn" id="pol-neg" onclick="setPolarity('neg')">否定</button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <span class="field-label">4. 切換時態</span>
+            <div class="btn-row">
+              <button type="button" class="btn is-active" id="tense-nonpast" onclick="setTense('nonpast')">非過去（現在／未來）</button>
+              <button type="button" class="btn" id="tense-past" onclick="setTense('past')">過去</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="conjugation-stage card-wrapper">
+          <div class="conjugation-output">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="zh-label" id="conj-badge">一類動詞 · 肯定 · 非過去</span>
+              <button type="button" class="btn btn-primary" onclick="speakConjugated()">
+                <i data-lucide="volume-2" class="icon-sm" aria-hidden="true"></i>
+                朗讀此變化
+              </button>
+            </div>
+            <div class="conj-word-display" id="conj-main-display">
+              <span class="conj-stem">聞き</span><span class="conj-suffix">ます</span>
+            </div>
+            <div class="romaji-inline" id="conj-romaji" style="font-size: 1rem;">kiki-masu</div>
+            <p class="prose" id="conj-meaning">意思：聽／會聽（原形：聞く kiku）</p>
+            <div class="feedback-msg" id="conj-rule-note">
+              變化法則：一類動詞將詞尾 ku 轉為 ki，再接續「ます」。
+            </div>
+          </div>
+
+          <div class="conj-matrix-4" id="conj-quad-grid" aria-label="四種禮貌體變化總覽"></div>
+        </div>
+      </div>
+
+      <!-- Reference Table from Source Appendix -->
+      <div class="section-head" style="margin-top: var(--space-sm);">
+        <h3 class="block-title">禮貌體變化一覽對照表</h3>
+        <p class="prose-muted" style="font-size: 0.9375rem;">整理自教材附錄的四大詞類標準變化，特別留意イ形容詞「いい（好）」在過去與否定時須改用詞幹 <span class="jp-inline">よ-</span>。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th>詞類與代表字</th>
+              <th>肯／否</th>
+              <th>非過去（現在／未來）</th>
+              <th>過去</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="2"><strong>一類動詞</strong><br><span class="jp-inline">聞く</span> <span class="romaji-inline">kiku（聽）</span></td>
+              <td>肯定</td>
+              <td><span class="jp-inline">聞きます</span><span class="romaji-inline">kiki-masu（マス形）</span></td>
+              <td><span class="jp-inline">聞きました</span><span class="romaji-inline">kiki-mashita</span></td>
+            </tr>
+            <tr>
+              <td>否定</td>
+              <td><span class="jp-inline">聞きません</span><span class="romaji-inline">kiki-masen</span></td>
+              <td><span class="jp-inline">聞きませんでした</span><span class="romaji-inline">kiki-masen-deshita</span></td>
+            </tr>
+            <tr>
+              <td rowspan="2"><strong>二類動詞</strong><br><span class="jp-inline">食べる</span> <span class="romaji-inline">taberu（吃）</span></td>
+              <td>肯定</td>
+              <td><span class="jp-inline">食べます</span><span class="romaji-inline">tabe-masu（マス形）</span></td>
+              <td><span class="jp-inline">食べました</span><span class="romaji-inline">tabe-mashita</span></td>
+            </tr>
+            <tr>
+              <td>否定</td>
+              <td><span class="jp-inline">食べません</span><span class="romaji-inline">tabe-masen</span></td>
+              <td><span class="jp-inline">食べませんでした</span><span class="romaji-inline">tabe-masen-deshita</span></td>
+            </tr>
+            <tr>
+              <td rowspan="2"><strong>三類動詞</strong><br><span class="jp-inline">する</span> <span class="romaji-inline">suru（做）</span></td>
+              <td>肯定</td>
+              <td><span class="jp-inline">します</span><span class="romaji-inline">shi-masu（マス形）</span></td>
+              <td><span class="jp-inline">しました</span><span class="romaji-inline">shi-mashita</span></td>
+            </tr>
+            <tr>
+              <td>否定</td>
+              <td><span class="jp-inline">しません</span><span class="romaji-inline">shi-masen</span></td>
+              <td><span class="jp-inline">しませんでした</span><span class="romaji-inline">shi-masen-deshita</span></td>
+            </tr>
+            <tr>
+              <td rowspan="2"><strong>イ形容詞</strong><br><span class="jp-inline">おいしい</span> <span class="romaji-inline">oishii（好吃）</span></td>
+              <td>肯定</td>
+              <td><span class="jp-inline">おいしいです</span><span class="romaji-inline">oishi-i desu</span></td>
+              <td><span class="jp-inline">おいしかったです</span><span class="romaji-inline">oishi-katta desu</span></td>
+            </tr>
+            <tr>
+              <td>否定</td>
+              <td><span class="jp-inline">おいしくないです</span><span class="romaji-inline">oishi-ku nai desu</span></td>
+              <td><span class="jp-inline">おいしくなかったです</span><span class="romaji-inline">oishi-ku nakatta desu</span></td>
+            </tr>
+            <tr>
+              <td rowspan="2"><strong>イ形容詞（例外）</strong><br><span class="jp-inline">いい</span> <span class="romaji-inline">ii（好）</span></td>
+              <td>肯定</td>
+              <td><span class="jp-inline">いいです</span><span class="romaji-inline">i-i desu</span></td>
+              <td><span class="jp-inline">よかったです</span><span class="romaji-inline">yo-katta desu</span></td>
+            </tr>
+            <tr>
+              <td>否定</td>
+              <td><span class="jp-inline">よくないです</span><span class="romaji-inline">yo-ku nai desu</span></td>
+              <td><span class="jp-inline">よくなかったです</span><span class="romaji-inline">yo-ku nakatta desu</span></td>
+            </tr>
+            <tr>
+              <td rowspan="2"><strong>ナ形容詞</strong><br><span class="jp-inline">元気（な）</span> <span class="romaji-inline">genki (na)（健康）</span></td>
+              <td>肯定</td>
+              <td><span class="jp-inline">元気です</span><span class="romaji-inline">genki desu</span></td>
+              <td><span class="jp-inline">元気でした</span><span class="romaji-inline">genki deshita</span></td>
+            </tr>
+            <tr>
+              <td>否定</td>
+              <td><span class="jp-inline">元気じゃないです</span><span class="romaji-inline">genki ja nai desu</span></td>
+              <td><span class="jp-inline">元気じゃなかったです</span><span class="romaji-inline">genki ja nakatta desu</span></td>
+            </tr>
+            <tr>
+              <td rowspan="2"><strong>名詞</strong><br><span class="jp-inline">雨</span> <span class="romaji-inline">ame（雨）</span></td>
+              <td>肯定</td>
+              <td><span class="jp-inline">雨です</span><span class="romaji-inline">ame desu</span></td>
+              <td><span class="jp-inline">雨でした</span><span class="romaji-inline">ame deshita</span></td>
+            </tr>
+            <tr>
+              <td>否定</td>
+              <td><span class="jp-inline">雨じゃないです</span><span class="romaji-inline">ame ja nai desu</span></td>
+              <td><span class="jp-inline">雨じゃなかったです</span><span class="romaji-inline">ame ja nakatta desu</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Core Particles -->
+      <div class="section-head" style="margin-top: var(--space-sm);">
+        <h3 class="block-title">串聯單字的膠水：五大基礎助詞</h3>
+        <p class="prose-muted" style="font-size: 0.9375rem;">日語語序以「動詞放在句尾」為原則，名詞之間的關係全靠緊接在後面的助詞決定。</p>
+      </div>
+      <div class="card-grid">
+        <div class="washi-card">
+          <span class="zh-label">主題標記</span>
+          <span class="metric-val">は（讀音 wa）</span>
+          <p class="prose" style="font-size: 0.9375rem;">標示句子要談論的主題。</p>
+          <span class="metric-note">トイレ<strong>は</strong>どこですか。（廁所在哪裡？）</span>
+        </div>
+        <div class="washi-card">
+          <span class="zh-label">對象／能力／主語</span>
+          <span class="metric-val">が（ga）</span>
+          <p class="prose" style="font-size: 0.9375rem;">搭配「〜たい（想）」、「ある（有）」、「できる（會）」。</p>
+          <span class="metric-note">雪<strong>が</strong>見たいです。（我想看雪。）</span>
+        </div>
+        <div class="washi-card">
+          <span class="zh-label">動作受詞</span>
+          <span class="metric-val">を（讀音 o）</span>
+          <p class="prose" style="font-size: 0.9375rem;">標示動作直接作用的對象。</p>
+          <span class="metric-note">日本<strong>を</strong>旅行しています。（正在日本旅行。）</span>
+        </div>
+        <div class="washi-card">
+          <span class="zh-label">移動方向</span>
+          <span class="metric-val">へ（讀音 e）</span>
+          <p class="prose" style="font-size: 0.9375rem;">表示前往某個目的地方向。</p>
+          <span class="metric-note">日本<strong>へ</strong>行ってみたいです。（我想去日本看看。）</span>
+        </div>
+        <div class="washi-card">
+          <span class="zh-label">動作場所／工具</span>
+          <span class="metric-val">で（de）</span>
+          <p class="prose" style="font-size: 0.9375rem;">表示在何處做某事，或使用何種工具。</p>
+          <span class="metric-note">ラジオ<strong>で</strong>勉強しました。（聽廣播學的。）</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PATTERNS & ROLEPLAY -->
+    <section class="learning-section" id="section-patterns">
+      <div class="section-head">
+        <p class="mono-kicker">UNIT 03 · CAN-DO SENTENCE PATTERNS</p>
+        <h2 class="section-title">三、常用句型與實境對話：替換關鍵名詞，立刻說出地道句子</h2>
+        <p class="prose">
+          學完單字與動詞變化後，直接套用七個高頻句型模板，就能應付問路、表達旅遊願望、描述近況、邀約同行與禮貌請託。先點選左側句型，再切換右側的詞彙替換選項。
+        </p>
+      </div>
+
+      <div class="pattern-workspace">
+        <div class="pattern-list" id="pattern-list" role="tablist" aria-label="七大基礎句型"></div>
+
+        <div class="pattern-stage" id="pattern-stage" aria-live="polite">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <span class="zh-label" id="pattern-category-label">句型 01 · 詢問場所</span>
+            <button type="button" class="btn btn-primary" onclick="speakPatternSentence()">
+              <i data-lucide="volume-2" class="icon-sm" aria-hidden="true"></i>
+              朗讀完整句型
+            </button>
+          </div>
+
+          <div class="slot-sentence" id="pattern-jp-output"></div>
+          <div class="romaji-inline" id="pattern-romaji-output" style="font-size: 1rem;"></div>
+          <p class="prose" id="pattern-zh-output" style="font-weight: 500;"></p>
+
+          <div class="detail-block">
+            <span class="zh-label">點選替換單字</span>
+            <div class="btn-row" id="pattern-slots"></div>
+          </div>
+
+          <div class="feedback-msg" id="pattern-grammar-tip"></div>
+        </div>
+      </div>
+
+      <!-- Scenario Roleplay Deck -->
+      <div class="section-head" style="margin-top: var(--space-sm);">
+        <h3 class="block-title">實境小劇場對話演練</h3>
+        <p class="prose-muted" style="font-size: 0.9375rem;">選擇不同生活場景，試著關閉羅馬拼音與中文翻譯進行聽力跟讀練習。</p>
+      </div>
+
+      <div class="dialogue-box">
+        <div class="dialogue-toolbar">
+          <div class="btn-row" role="group" aria-label="選擇對話場景">
+            <button type="button" class="btn is-active" id="scene-btn-0" onclick="setDialogueScene(0)">場景一：問路與道謝</button>
+            <button type="button" class="btn" id="scene-btn-1" onclick="setDialogueScene(1)">場景二：談論學日語與想去日本</button>
+            <button type="button" class="btn" id="scene-btn-2" onclick="setDialogueScene(2)">場景三：抵達京都民宿</button>
+          </div>
+          <div class="btn-row">
+            <label class="toggle-check">
+              <input type="checkbox" id="chk-show-romaji" checked onchange="renderDialogueLines()">
+              顯示羅馬拼音
+            </label>
+            <label class="toggle-check">
+              <input type="checkbox" id="chk-show-zh" checked onchange="renderDialogueLines()">
+              顯示中文翻譯
+            </label>
+            <button type="button" class="btn btn-primary" id="btn-play-all-dialogue" onclick="playAllDialogue()">
+              <i data-lucide="play" class="icon-sm" aria-hidden="true"></i>
+              依序朗讀整段
+            </button>
+          </div>
+        </div>
+
+        <div class="dialogue-lines" id="dialogue-lines"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: VOCABULARY & FINAL QUIZ -->
+    <section class="learning-section" id="section-vocab-quiz" style="border-bottom: none; padding-bottom: var(--space-md);">
+      <div class="section-head">
+        <p class="mono-kicker">UNIT 04 · ESSENTIAL VOCABULARY &amp; CHECKPOINT</p>
+        <h2 class="section-title">四、生活必備詞彙庫與入門實力驗收</h2>
+        <p class="prose">
+          先瀏覽旅行與日常溝通最常遇到的「家人稱謂」、「街上設施」、「交通工具」與「高頻動詞」（點選可發音並加入收藏），接著完成 8 題綜合測驗確認學習成效。
+        </p>
+      </div>
+
+      <div class="vocab-toolbar">
+        <div class="form-field">
+          <span class="field-label">分類篩選</span>
+          <div class="btn-row" role="group" aria-label="詞彙分類篩選">
+            <button type="button" class="btn is-active" id="vfilter-all" onclick="setVocabFilter('all')">全部</button>
+            <button type="button" class="btn" id="vfilter-family" onclick="setVocabFilter('family')">家人稱謂</button>
+            <button type="button" class="btn" id="vfilter-town" onclick="setVocabFilter('town')">街上地點</button>
+            <button type="button" class="btn" id="vfilter-transit" onclick="setVocabFilter('transit')">交通工具</button>
+            <button type="button" class="btn" id="vfilter-verb" onclick="setVocabFilter('verb')">高頻動詞</button>
+            <button type="button" class="btn" id="vfilter-saved" onclick="setVocabFilter('saved')">已收藏</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="field-label" for="vocab-search-input">關鍵字搜尋（中文、假名或羅馬拼音）</label>
+          <input type="text" class="text-input" id="vocab-search-input" oninput="onVocabSearch(this.value)" placeholder="例如：車站、eki、便利商店">
+        </div>
+      </div>
+
+      <div class="vocab-grid" id="vocab-grid"></div>
+
+      <!-- Final Assessment Quiz -->
+      <div class="section-head" style="margin-top: var(--space-lg);">
+        <h3 class="block-title">初學者綜合實力測驗（共 8 題）</h3>
+        <p class="prose-muted" style="font-size: 0.9375rem;">涵蓋假名辨識、禮貌體時態否定與常用句型實戰，答題結果會自動記錄於學習進度中。</p>
+      </div>
+
+      <div class="quiz-panel" id="quiz-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <span class="zh-label" id="quiz-step-label">第 1 / 8 題</span>
+          <span class="zh-label" id="quiz-score-live">目前答對：0 題</span>
+        </div>
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 12.5%;"></div>
+        </div>
+
+        <div id="quiz-question-area">
+          <h3 class="block-title" id="quiz-question-text" style="margin-bottom: var(--space-md);"></h3>
+          <div class="quiz-options-grid" id="quiz-options-grid"></div>
+        </div>
+
+        <div class="feedback-msg" id="quiz-feedback" style="display: none;" aria-live="polite"></div>
+
+        <div class="btn-row" style="justify-content: space-between;">
+          <button type="button" class="btn btn-subtle" onclick="restartQuiz()">重新開始測驗</button>
+          <button type="button" class="btn btn-primary" id="btn-quiz-next" onclick="nextQuizQuestion()" disabled>下一題</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <p class="prose-muted" style="font-size: 0.875rem;">
+        資料來源與教材依據：NHK WORLD-JAPAN《簡明日語》（2019 年 10 月版，藤長 Kaoru、磯村一弘監製）課程對話與附錄詞彙表。
+      </p>
+      <p class="prose-muted" style="font-size: 0.8125rem;">
+        語音提示：本頁面採用瀏覽器內建日語語音合成（Web Speech API ja-JP）朗讀示範；若當前環境未安裝日語語音包，系統將自動切換為音高提示音並顯示羅馬拼音與發音訣竅。
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       1. DATA DEFINITIONS (Template literals used for all strings)
+       ========================================================================= */
+
+    const KANA_SEION = [
+      { id: `a`, hira: `あ`, kata: `ア`, romaji: `a`, row: `あ行`, col: 0, tip: `嘴巴自然張大，接近國語「啊」，嘴型維持不變。`, word: `雨（あめ）`, wordRomaji: `ame — 雨`, speak: `あ、あめ` },
+      { id: `i`, hira: `い`, kata: `イ`, romaji: `i`, row: `あ行`, col: 1, tip: `嘴角微向兩側拉開，接近國語「衣」，短促清晰。`, word: `いい`, wordRomaji: `ii — 好`, speak: `い、いい` },
+      { id: `u`, hira: `う`, kata: `ウ`, romaji: `u`, row: `あ行`, col: 2, tip: `雙唇不向前嘟起，而是自然微扁放鬆發「烏」。`, word: `歌う（うたう）`, wordRomaji: `utau — 唱歌`, speak: `う、うたう` },
+      { id: `e`, hira: `え`, kata: `エ`, romaji: `e`, row: `あ行`, col: 3, tip: `嘴型介於「衣」與「啊」之間，接近英文 bed 的母音。`, word: `駅（えき）`, wordRomaji: `eki — 車站`, speak: `え、えき` },
+      { id: `o`, hira: `お`, kata: `オ`, romaji: `o`, row: `あ行`, col: 4, tip: `雙唇略微收圓發「喔」，注意不可滑成「歐」的雙母音。`, word: `おいしい`, wordRomaji: `oishii — 好吃`, speak: `お、おいしい` },
+
+      { id: `ka`, hira: `か`, kata: `カ`, romaji: `ka`, row: `か行`, col: 0, tip: `k＋a，近似「卡」的輕聲，詞中常轉為不送氣的「嘎」。`, word: `買う（かう）`, wordRomaji: `kau — 買`, speak: `か、かう` },
+      { id: `ki`, hira: `き`, kata: `キ`, romaji: `ki`, row: `か行`, col: 1, tip: `k＋i，近似輕聲的「ki」，注意不要發成捲舌音。`, word: `聞く（きく）`, wordRomaji: `kiku — 聽`, speak: `き、きく` },
+      { id: `ku`, hira: `く`, kata: `ク`, romaji: `ku`, row: `か行`, col: 2, tip: `k＋u，雙唇不嘟起，近似「哭」但氣流較輕。`, word: `行く（いく）`, wordRomaji: `iku — 去`, speak: `く、いく` },
+      { id: `ke`, hira: `け`, kata: `ケ`, romaji: `ke`, row: `か行`, col: 3, tip: `k＋e，近似英文「k」加「eh」，短促清晰。`, word: `チェックする`, wordRomaji: `chekku-suru — 確認`, speak: `け、チェック` },
+      { id: `ko`, hira: `こ`, kata: `コ`, romaji: `ko`, row: `か行`, col: 4, tip: `k＋o，圓唇發「科喔」合音，不可帶出「歐」尾音。`, word: `コンビニ`, wordRomaji: `konbini — 便利商店`, speak: `こ、コンビニ` },
+
+      { id: `sa`, hira: `さ`, kata: `サ`, romaji: `sa`, row: `さ行`, col: 0, tip: `s＋a，舌尖靠近上齒背摩擦出氣，近似「撒」。`, word: `お姉さん`, wordRomaji: `oneesan — 姐姐`, speak: `さ、おねえさん` },
+      { id: `shi`, hira: `し`, kata: `シ`, romaji: `shi`, row: `さ行`, col: 1, tip: `不捲舌！舌面貼近硬顎發「希（xi）」的音，非「師」。`, word: `新幹線`, wordRomaji: `shinkansen — 新幹線`, speak: `し、しんかんせん` },
+      { id: `su`, hira: `す`, kata: `ス`, romaji: `su`, row: `さ行`, col: 2, tip: `s＋u，嘴唇放鬆不嘟起，近似「絲」帶輕微「烏」感。`, word: `すみません`, wordRomaji: `sumimasen — 不好意思`, speak: `す、すみません` },
+      { id: `se`, hira: `せ`, kata: `セ`, romaji: `se`, row: `さ行`, col: 3, tip: `s＋e，發「se」音，注意平假名筆順先橫再右豎鉤後左豎折。`, word: `せんせい`, wordRomaji: `sensee — 老師`, speak: `せ、せんせい` },
+      { id: `so`, hira: `そ`, kata: `ソ`, romaji: `so`, row: `さ行`, col: 4, tip: `s＋o，近似「唆」，注意片假名 ソ 與 ン 的筆畫方向區別。`, word: `あそこ`, wordRomaji: `asoko — 那裡`, speak: `そ、あそこ` },
+
+      { id: `ta`, hira: `た`, kata: `タ`, romaji: `ta`, row: `た行`, col: 0, tip: `t＋a，近似「他」，詞中不送氣時聽起來接近「搭」。`, word: `食べる（たべる）`, wordRomaji: `taberu — 吃`, speak: `た、たべる` },
+      { id: `chi`, hira: `ち`, kata: `チ`, romaji: `chi`, row: `た行`, col: 1, tip: `不捲舌！近似國語的「七（qi）」，非「吃」。`, word: `父（ちち）`, wordRomaji: `chichi — 家父`, speak: `ち、ちち` },
+      { id: `tsu`, hira: `つ`, kata: `ツ`, romaji: `tsu`, row: `た行`, col: 2, tip: `舌尖輕抵上齒齦再送氣，近似「茲」與「次」之間，唇不嘟起。`, word: `着く（つく）`, wordRomaji: `tsuku — 到達`, speak: `つ、つく` },
+      { id: `te`, hira: `て`, kata: `テ`, romaji: `te`, row: `た行`, col: 3, tip: `t＋e，近似英文「te」音，常見於動詞「テ形」。`, word: `地下鉄`, wordRomaji: `chikatetsu — 地鐵`, speak: `て、ちかてつ` },
+      { id: `to`, hira: `と`, kata: `ト`, romaji: `to`, row: `た行`, col: 4, tip: `t＋o，近似「托」，短促不拖長。`, word: `トイレ`, wordRomaji: `toire — 廁所`, speak: `と、トイレ` },
+
+      { id: `na`, hira: `な`, kata: `ナ`, romaji: `na`, row: `な行`, col: 0, tip: `n＋a，鼻音清晰，近似「那」。`, word: `何（なに）`, wordRomaji: `nani — 什麼`, speak: `な、なに` },
+      { id: `ni`, hira: `に`, kata: `ニ`, romaji: `ni`, row: `な行`, col: 1, tip: `n＋i，近似「泥」，注意片假名 ニ 就是漢字「二」。`, word: `日本（にほん）`, wordRomaji: `Nihon — 日本`, speak: `に、にほん` },
+      { id: `nu`, hira: `ぬ`, kata: `ヌ`, romaji: `nu`, row: `な行`, col: 2, tip: `n＋u，平假名「ぬ」右下有小圈圈，容易與「め」混淆。`, word: `脱ぐ（ぬぐ）`, wordRomaji: `nugu — 脫下`, speak: `ぬ、ぬぐ` },
+      { id: `ne`, hira: `ね`, kata: `ネ`, romaji: `ne`, row: `な行`, col: 3, tip: `n＋e，常作為句尾語氣詞「ね」，表示確認與共鳴。`, word: `姉（あね）`, wordRomaji: `ane — 家姐`, speak: `ね、あね` },
+      { id: `no`, hira: `の`, kata: `ノ`, romaji: `no`, row: `な行`, col: 4, tip: `n＋o，一筆圓弧完成，常作為所有格「的」使用。`, word: `もの`, wordRomaji: `mono — 東西`, speak: `の、もの` },
+
+      { id: `ha`, hira: `は`, kata: `ハ`, romaji: `ha`, row: `は行`, col: 0, tip: `h＋a，近似「哈」；當作助詞時讀作「wa」。`, word: `母（はは）`, wordRomaji: `haha — 家母`, speak: `は、はは` },
+      { id: `hi`, hira: `ひ`, kata: `ヒ`, romaji: `hi`, row: `は行`, col: 1, tip: `舌面抬起摩擦出氣，近似微笑時發的「hee」。`, word: `人（ひと）`, wordRomaji: `hito — 人`, speak: `ひ、ひと` },
+      { id: `fu`, hira: `ふ`, kata: `フ`, romaji: `fu`, row: `は行`, col: 2, tip: `上下唇微留縫隙吹氣（不咬下唇），介於「呼」與「夫」之間。`, word: `二人（ふたり）`, wordRomaji: `futari — 兩個人`, speak: `ふ、ふたり` },
+      { id: `he`, hira: `へ`, kata: `ヘ`, romaji: `he`, row: `は行`, col: 3, tip: `平片假名幾乎相同！作方向助詞時讀作「e」。`, word: `部屋（へや）`, wordRomaji: `heya — 房間`, speak: `へ、へや` },
+      { id: `ho`, hira: `ほ`, kata: `ホ`, romaji: `ho`, row: `は行`, col: 4, tip: `h＋o，注意平假名「ほ」右上方不出頭（は也是不出頭）。`, word: `ホテル`, wordRomaji: `hoteru — 飯店`, speak: `ほ、ホテル` },
+
+      { id: `ma`, hira: `ま`, kata: `マ`, romaji: `ma`, row: `ま行`, col: 0, tip: `m＋a，雙唇閉合再打開，近似「媽」。`, word: `ます`, wordRomaji: `-masu — 動詞禮貌詞尾`, speak: `ま、ます` },
+      { id: `mi`, hira: `み`, kata: `ミ`, romaji: `mi`, row: `ま行`, col: 1, tip: `m＋i，近似「咪」。`, word: `見る（みる）`, wordRomaji: `miru — 看`, speak: `み、みる` },
+      { id: `mu`, hira: `む`, kata: `ム`, romaji: `mu`, row: `ま行`, col: 2, tip: `m＋u，雙唇放鬆不嘟起，近似「木」。`, word: `娘（むすめ）`, wordRomaji: `musume — 女兒`, speak: `む、むすめ` },
+      { id: `me`, hira: `め`, kata: `メ`, romaji: `me`, row: `ま行`, col: 3, tip: `m＋e，平假名「め」結尾沒有小圈圈，可藉此區別「ぬ」。`, word: `メール`, wordRomaji: `meeru — 電子郵件`, speak: `め、メール` },
+      { id: `mo`, hira: `も`, kata: `モ`, romaji: `mo`, row: `ま行`, col: 4, tip: `m＋o，常作助詞表示「也」。`, word: `荷物（にもつ）`, wordRomaji: `nimotsu — 行李`, speak: `も、にもつ` },
+
+      { id: `ya`, hira: `や`, kata: `ヤ`, romaji: `ya`, row: `や行`, col: 0, tip: `y＋a，近似「呀」。`, word: `安い（やすい）`, wordRomaji: `yasui — 便宜`, speak: `や、やすい` },
+      null,
+      { id: `yu`, hira: `ゆ`, kata: `ユ`, romaji: `yu`, row: `や行`, col: 2, tip: `y＋u，近似「優」，注意嘴唇放鬆不刻意前嘟。`, word: `雪（ゆき）`, wordRomaji: `yuki — 雪`, speak: `ゆ、ゆき` },
+      null,
+      { id: `yo`, hira: `よ`, kata: `ヨ`, romaji: `yo`, row: `や行`, col: 4, tip: `y＋o，常置於句尾表提醒，如「大丈夫だよ」。`, word: `予約（よやく）`, wordRomaji: `yoyaku — 預約`, speak: `よ、よやく` },
+
+      { id: `ra`, hira: `ら`, kata: `ラ`, romaji: `ra`, row: `ら行`, col: 0, tip: `日語 r 音非英文捲舌音，而是舌尖輕彈上齒齦一次（近「拉」）。`, word: `ラーメン`, wordRomaji: `raamen — 拉麵`, speak: `ら、ラーメン` },
+      { id: `ri`, hira: `り`, kata: `リ`, romaji: `ri`, row: `ら行`, col: 1, tip: `舌尖輕彈上齒齦＋i，近似「哩」。`, word: `ありがとう`, wordRomaji: `arigatoo — 謝謝`, speak: `り、ありがとう` },
+      { id: `ru`, hira: `る`, kata: `ル`, romaji: `ru`, row: `ら行`, col: 2, tip: `舌尖輕彈＋u，二類動詞原形的結尾音。`, word: `ある`, wordRomaji: `aru — 有／存在`, speak: `る、ある` },
+      { id: `re`, hira: `れ`, kata: `レ`, romaji: `re`, row: `ら行`, col: 3, tip: `舌尖輕彈＋e，常見於「きれい」漂亮。`, word: `これ`, wordRomaji: `kore — 這個`, speak: `れ、これ` },
+      { id: `ro`, hira: `ろ`, kata: `ロ`, romaji: `ro`, row: `ら行`, col: 4, tip: `舌尖輕彈＋o，注意平假名「ろ」沒有右下角的圈（對比 る）。`, word: `いろいろ`, wordRomaji: `iroiro — 各種各樣`, speak: `ろ、いろいろ` },
+
+      { id: `wa`, hira: `わ`, kata: `ワ`, romaji: `wa`, row: `わ行`, col: 0, tip: `w＋a，雙唇輕收後張開，近似「哇」。`, word: `渡す（わたす）`, wordRomaji: `watasu — 交給`, speak: `わ、わたす` },
+      null,
+      null,
+      null,
+      { id: `wo`, hira: `を`, kata: `ヲ`, romaji: `o (wo)`, row: `わ行`, col: 4, tip: `現代日語只作受詞助詞使用，實際發音與「お (o)」相同。`, word: `本を読む`, wordRomaji: `hon o yomu — 讀書`, speak: `を` },
+
+      { id: `n`, hira: `ん`, kata: `ン`, romaji: `n`, row: `撥音`, col: 0, tip: `鼻音「嗯」，單獨佔一拍，依據後方字音決定閉唇或舌抵上顎。`, word: `日本（にほん）`, wordRomaji: `Nihon — 日本`, speak: `ん、にほん` },
+      null, null, null, null
+    ];
+
+    const KANA_DAKUON = [
+      { id: `ga`, hira: `が`, kata: `ガ`, romaji: `ga`, row: `が行`, col: 0, tip: `か行加上兩點濁音符號，聲帶震動發 g 音。`, word: `顔が赤い`, wordRomaji: `kao ga akai — 臉紅`, speak: `が、かおがあかい` },
+      { id: `gi`, hira: `ぎ`, kata: `ギ`, romaji: `gi`, row: `が行`, col: 1, tip: `g＋i，近似「給（台語）／g＋衣」。`, word: `銀行（ぎんこう）`, wordRomaji: `ginkoo — 銀行`, speak: `ぎ、ぎんこう` },
+      { id: `gu`, hira: `ぐ`, kata: `グ`, romaji: `gu`, row: `が行`, col: 2, tip: `g＋u，近似「咕」，雙唇不嘟起。`, word: `脱ぐ（ぬぐ）`, wordRomaji: `nugu — 脫下`, speak: `ぐ、ぬぐ` },
+      { id: `ge`, hira: `げ`, kata: `ゲ`, romaji: `ge`, row: `が行`, col: 3, tip: `g＋e，近似英文 get 的子母音。`, word: `元気（げんき）`, wordRomaji: `genki — 有精神`, speak: `げ、げんき` },
+      { id: `go`, hira: `ご`, kata: `ゴ`, romaji: `go`, row: `が行`, col: 4, tip: `g＋o，常用於禮貌接頭詞「ごはん」、「ごめん」。`, word: `ごはん`, wordRomaji: `gohan — 飯／餐點`, speak: `ご、ごはん` },
+
+      { id: `za`, hira: `ざ`, kata: `ザ`, romaji: `za`, row: `ざ行`, col: 0, tip: `聲帶震動發 z 音，舌尖輕擦出氣。`, word: `残念（ざんねん）`, wordRomaji: `zannen — 可惜`, speak: `ざ、ざんねん` },
+      { id: `ji`, hira: `じ`, kata: `ジ`, romaji: `ji`, row: `ざ行`, col: 1, tip: `不捲舌！發音接近英文「ji」，常見於「上手（じょうず）」。`, word: `時間（じかん）`, wordRomaji: `jikan — 時間`, speak: `じ、じかん` },
+      { id: `zu`, hira: `ず`, kata: `ズ`, romaji: `zu`, row: `ざ行`, col: 2, tip: `z＋u，聲帶震動。`, word: `上手（じょうず）`, wordRomaji: `joozu — 擅長`, speak: `ず、じょうず` },
+      { id: `ze`, hira: `ぜ`, kata: `ゼ`, romaji: `ze`, row: `ざ行`, col: 3, tip: `z＋e，常用副詞「ぜひ（一定）」。`, word: `ぜひ`, wordRomaji: `zehi — 務必、一定`, speak: `ぜ、ぜひ` },
+      { id: `zo`, hira: `ぞ`, kata: `ゾ`, romaji: `zo`, row: `ざ行`, col: 4, tip: `z＋o，聲帶震動。`, word: `どうぞ`, wordRomaji: `doozo — 請`, speak: `ぞ、どうぞ` },
+
+      { id: `da`, hira: `だ`, kata: `ダ`, romaji: `da`, row: `だ行`, col: 0, tip: `d＋a，近似「搭」。`, word: `大丈夫`, wordRomaji: `daijoobu — 沒問題`, speak: `だ、だいじょうぶ` },
+      { id: `di`, hira: `ぢ`, kata: `ヂ`, romaji: `ji (di)`, row: `だ行`, col: 1, tip: `現代日語與「じ」同音，僅用於極少數連濁複合詞。`, word: `鼻血（はなぢ）`, wordRomaji: `hanaji — 流鼻血`, speak: `ぢ` },
+      { id: `du`, hira: `づ`, kata: `ヅ`, romaji: `zu (du)`, row: `だ行`, col: 2, tip: `現代日語與「ず」同音，用於連濁複合詞。`, word: `続く（つづく）`, wordRomaji: `tsuzuku — 繼續`, speak: `づ、つづく` },
+      { id: `de`, hira: `で`, kata: `デ`, romaji: `de`, row: `だ行`, col: 3, tip: `d＋e，極高頻句尾「です（desu）」與「できる（會／能）」。`, word: `電車（でんしゃ）`, wordRomaji: `densha — 電車`, speak: `で、でんしゃ` },
+      { id: `do`, hira: `ど`, kata: `ド`, romaji: `do`, row: `だ行`, col: 4, tip: `d＋o，常見於疑問詞「どこ（哪裡）」、「どんな（什麼樣的）」。`, word: `どこ`, wordRomaji: `doko — 哪裡`, speak: `ど、どこ` },
+
+      { id: `ba`, hira: `ば`, kata: `バ`, romaji: `ba`, row: `ば行`, col: 0, tip: `b＋a，雙唇閉合爆發，近似「巴」。`, word: `交番（こうばん）`, wordRomaji: `kooban — 派出所`, speak: `ば、こうばん` },
+      { id: `bi`, hira: `び`, kata: `ビ`, romaji: `bi`, row: `ば行`, col: 1, tip: `b＋i，近似「逼」。`, word: `美術館`, wordRomaji: `bijutsukan — 美術館`, speak: `び、びじゅつかん` },
+      { id: `bu`, hira: `ぶ`, kata: `ブ`, romaji: `bu`, row: `ば行`, col: 2, tip: `b＋u，雙唇放鬆不嘟起。`, word: `大丈夫`, wordRomaji: `daijoobu — 沒關係`, speak: `ぶ、だいじょうぶ` },
+      { id: `be`, hira: `べ`, kata: `ベ`, romaji: `be`, row: `ば行`, col: 3, tip: `b＋e，常見於「勉強（べんきょう）」。`, word: `勉強する`, wordRomaji: `benkyoo-suru — 學習`, speak: `べ、べんきょう` },
+      { id: `bo`, hira: `ぼ`, kata: `ボ`, romaji: `bo`, row: `ば行`, col: 4, tip: `b＋o，常見於男性自稱「ぼく（我）」。`, word: `ぼく`, wordRomaji: `boku — 我`, speak: `ぼ、ぼく` },
+
+      { id: `pa`, hira: `ぱ`, kata: `パ`, romaji: `pa`, row: `ぱ行`, col: 0, tip: `右上角為小圓圈「半濁音」，發送氣清音 p＋a（趴）。`, word: `スーパー`, wordRomaji: `suupaa — 超市`, speak: `ぱ、スーパー` },
+      { id: `pi`, hira: `ぴ`, kata: `ピ`, romaji: `pi`, row: `ぱ行`, col: 1, tip: `p＋i，送氣清音。`, word: `えんぴつ`, wordRomaji: `enpitsu — 鉛筆`, speak: `ぴ、えんぴつ` },
+      { id: `pu`, hira: `ぷ`, kata: `プ`, romaji: `pu`, row: `ぱ行`, col: 2, tip: `p＋u，送氣清音。`, word: `切符（きっぷ）`, wordRomaji: `kippu — 車票`, speak: `ぷ、きっぷ` },
+      { id: `pe`, hira: `ぺ`, kata: `ペ`, romaji: `pe`, row: `ぱ行`, col: 3, tip: `p＋e，送氣清音。`, word: `ペン`, wordRomaji: `pen — 筆`, speak: `ぺ、ペン` },
+      { id: `po`, hira: `ぽ`, kata: `ポ`, romaji: `po`, row: `ぱ行`, col: 4, tip: `p＋o，送氣清音。`, word: `さんぽ`, wordRomaji: `sanpo — 散步`, speak: `ぽ、さんぽ` }
+    ];
+
+    const KANA_YOON = [
+      { id: `kya`, hira: `きゃ`, kata: `キャ`, romaji: `kya`, row: `きゃ行`, col: 0, tip: `い段音「き」＋小寫「ゃ」，合為一拍發音。`, word: `お客さん`, wordRomaji: `okyakusan — 客人`, speak: `きゃ` },
+      { id: `kyu`, hira: `きゅ`, kata: `キュ`, romaji: `kyu`, row: `きゃ行`, col: 1, tip: `「き」＋小寫「ゅ」，合為一拍。`, word: `バーベキュー`, wordRomaji: `baabekyuu — 烤肉`, speak: `きゅ、バーベキュー` },
+      { id: `kyo`, hira: `きょ`, kata: `キョ`, romaji: `kyo`, row: `きゃ行`, col: 2, tip: `「き」＋小寫「ょ」，常見於「勉強（べんきょう）」。`, word: `郵便局`, wordRomaji: `yuubinkyoku — 郵局`, speak: `きょ、ゆうびんきょく` },
+
+      { id: `sha`, hira: `しゃ`, kata: `シャ`, romaji: `sha`, row: `しゃ行`, col: 0, tip: `不捲舌！近似「瞎」，常見於「電車（でんしゃ）」。`, word: `電車`, wordRomaji: `densha — 電車`, speak: `しゃ、でんしゃ` },
+      { id: `shu`, hira: `しゅ`, kata: `シュ`, romaji: `shu`, row: `しゃ行`, col: 1, tip: `不捲舌！近似「修」，唇不前突。`, word: `しゅみ`, wordRomaji: `shumi — 興趣`, speak: `しゅ、しゅみ` },
+      { id: `sho`, hira: `しょ`, kata: `ショ`, romaji: `sho`, row: `しゃ行`, col: 2, tip: `常見於「一緒（いっしょ）」、「紹介（しょうかい）」。`, word: `一緒に`, wordRomaji: `issho ni — 一起`, speak: `しょ、いっしょに` },
+
+      { id: `cha`, hira: `ちゃ`, kata: `チャ`, romaji: `cha`, row: `ちゃ行`, col: 0, tip: `不捲舌！近似「恰」。`, word: `お茶（おちゃ）`, wordRomaji: `ocha — 茶`, speak: `ちゃ、おちゃ` },
+      { id: `chu`, hira: `ちゅ`, kata: `チュ`, romaji: `chu`, row: `ちゃ行`, col: 1, tip: `不捲舌！近似「秋（qiu）」的爆發音。`, word: `ちゅうい`, wordRomaji: `chuui — 注意`, speak: `ちゅ、ちゅうい` },
+      { id: `cho`, hira: `ちょ`, kata: `チョ`, romaji: `cho`, row: `ちゃ行`, col: 2, tip: `常見於「ちょっと（稍微）」。`, word: `ちょっと`, wordRomaji: `chotto — 稍微／等一下`, speak: `ちょ、ちょっと` },
+
+      { id: `nya`, hira: `にゃ`, kata: `ニャ`, romaji: `nya`, row: `にゃ行`, col: 0, tip: `「に」＋小寫「ゃ」，合為一拍。`, word: `にゃん`, wordRomaji: `nyan — 貓叫聲`, speak: `にゃ` },
+      { id: `nyu`, hira: `にゅ`, kata: `ニュ`, romaji: `nyu`, row: `にゃ行`, col: 1, tip: `「に」＋小寫「ゅ」，合為一拍。`, word: `ニュース`, wordRomaji: `nyuusu — 新聞`, speak: `にゅ、ニュース` },
+      { id: `nyo`, hira: `にょ`, kata: `ニョ`, romaji: `nyo`, row: `にゃ行`, col: 2, tip: `「に」＋小寫「ょ」，合為一拍。`, word: `にょうぼう`, wordRomaji: `nyooboo — 妻子`, speak: `にょ` },
+
+      { id: `hya`, hira: `ひゃ`, kata: `ヒャ`, romaji: `hya`, row: `ひゃ行`, col: 0, tip: `「ひ」＋小寫「ゃ」，數字「百（ひゃく）」。`, word: `百（ひゃく）`, wordRomaji: `hyaku — 一百`, speak: `ひゃ、ひゃく` },
+      { id: `hyu`, hira: `ひゅ`, kata: `ヒュ`, romaji: `hyu`, row: `ひゃ行`, col: 1, tip: `「ひ」＋小寫「ゅ」，合為一拍。`, word: `ひゅう`, wordRomaji: `hyuu — 風聲`, speak: `ひゅ` },
+      { id: `hyo`, hira: `ひょ`, kata: `ヒョ`, romaji: `hyo`, row: `ひゃ行`, col: 2, tip: `「ひ」＋小寫「ょ」，合為一拍。`, word: `ひょう`, wordRomaji: `hyoo — 表格`, speak: `ひょ` },
+
+      { id: `mya`, hira: `みゃ`, kata: `ミャ`, romaji: `mya`, row: `みゃ行`, col: 0, tip: `「み」＋小寫「ゃ」，合為一拍。`, word: `みゃく`, wordRomaji: `myaku — 脈搏`, speak: `みゃ` },
+      { id: `myu`, hira: `みゅ`, kata: `ミュ`, romaji: `myu`, row: `みゃ行`, col: 1, tip: `「み」＋小寫「ゅ」，合為一拍。`, word: `ミュージック`, wordRomaji: `myuujikku — 音樂`, speak: `みゅ` },
+      { id: `myo`, hira: `みょ`, kata: `ミョ`, romaji: `myo`, row: `みゃ行`, col: 2, tip: `「み」＋小寫「ょ」，合為一拍。`, word: `みょうじ`, wordRomaji: `myooji — 姓氏`, speak: `みょ` },
+
+      { id: `rya`, hira: `りゃ`, kata: `リャ`, romaji: `rya`, row: `りゃ行`, col: 0, tip: `「り」＋小寫「ゃ」，合為一拍。`, word: `りゃく`, wordRomaji: `ryaku — 省略`, speak: `りゃ` },
+      { id: `ryu`, hira: `りゅ`, kata: `リュ`, romaji: `ryu`, row: `りゃ行`, col: 1, tip: `「り」＋小寫「ゅ」，合為一拍。`, word: `りゅうがく`, wordRomaji: `ryuugaku — 留學`, speak: `りゅ、りゅうがく` },
+      { id: `ryo`, hira: `りょ`, kata: `リョ`, romaji: `ryo`, row: `りゃ行`, col: 2, tip: `常見於「旅行（りょこう）」。`, word: `旅行する`, wordRomaji: `ryokoo-suru — 旅行`, speak: `りょ、りょこう` },
+
+      { id: `gya`, hira: `ぎゃ`, kata: `ギャ`, romaji: `gya`, row: `ぎゃ行`, col: 0, tip: `濁音「ぎ」＋小寫「ゃ」。`, word: `ぎゃく`, wordRomaji: `gyaku — 相反`, speak: `ぎゃ` },
+      { id: `gyu`, hira: `ぎゅ`, kata: `ギュ`, romaji: `gyu`, row: `ぎゃ行`, col: 1, tip: `濁音「ぎ」＋小寫「ゅ」。`, word: `ぎゅうにゅう`, wordRomaji: `gyuunyuu — 牛奶`, speak: `ぎゅ、ぎゅうにゅう` },
+      { id: `gyo`, hira: `ぎょ`, kata: `ギョ`, romaji: `gyo`, row: `ぎゃ行`, col: 2, tip: `濁音「ぎ」＋小寫「ょ」。`, word: `ぎょうざ`, wordRomaji: `gyooza — 煎餃`, speak: `ぎょ、ぎょうざ` },
+
+      { id: `ja`, hira: `じゃ`, kata: `ジャ`, romaji: `ja`, row: `じゃ行`, col: 0, tip: `常見於名詞／ナ形容詞否定「じゃないです」。`, word: `じゃあ`, wordRomaji: `jaa — 那麼`, speak: `じゃ、じゃあ` },
+      { id: `ju`, hira: `じゅ`, kata: `ジュ`, romaji: `ju`, row: `じゃ行`, col: 1, tip: `「じ」＋小寫「ゅ」，合為一拍。`, word: `美術館`, wordRomaji: `bijutsukan — 美術館`, speak: `じゅ、びじゅつかん` },
+      { id: `jo`, hira: `じょ`, kata: `ジョ`, romaji: `jo`, row: `じゃ行`, col: 2, tip: `常見於「上手（じょうず）」。`, word: `上手（じょうず）`, wordRomaji: `joozu — 擅長`, speak: `じょ、じょうず` },
+
+      { id: `bya`, hira: `びゃ`, kata: `ビャ`, romaji: `bya`, row: `びゃ行`, col: 0, tip: `濁音「び」＋小寫「ゃ」。`, word: `さんびゃく`, wordRomaji: `sanbyaku — 三百`, speak: `びゃ` },
+      { id: `byu`, hira: `びゅ`, kata: `ビュ`, romaji: `byu`, row: `びゃ行`, col: 1, tip: `濁音「び」＋小寫「ゅ」。`, word: `びゅう`, wordRomaji: `byuu — 呼嘯聲`, speak: `びゅ` },
+      { id: `byo`, hira: `びょ`, kata: `ビョ`, romaji: `byo`, row: `びゃ行`, col: 2, tip: `常見於「病院（びょういん）」。`, word: `病院`, wordRomaji: `byooin — 醫院`, speak: `びょ、びょういん` },
+
+      { id: `pya`, hira: `ぴゃ`, kata: `ピャ`, romaji: `pya`, row: `ぴゃ行`, col: 0, tip: `半濁音「ぴ」＋小寫「ゃ」。`, word: `ろっぴゃく`, wordRomaji: `roppyaku — 六百`, speak: `ぴゃ` },
+      { id: `pyu`, hira: `ぴゅ`, kata: `ピュ`, romaji: `pyu`, row: `ぴゃ行`, col: 1, tip: `半濁音「ぴ」＋小寫「ゅ」。`, word: `コンピュータ`, wordRomaji: `konpyuuta — 電腦`, speak: `ぴゅ` },
+      { id: `pyo`, hira: `ぴょ`, kata: `ピョ`, romaji: `pyo`, row: `ぴゃ行`, col: 2, tip: `半濁音「ぴ」＋小寫「ょ」。`, word: `はっぴょう`, wordRomaji: `happyoo — 發表`, speak: `ぴょ` }
+    ];
+
+    const KANA_DRILLS = [
+      { prompt: `請選出羅馬拼音「su」對應的平假名（常見於 すみません）`, speak: `す`, options: [`す`, `む`, `せ`, `ち`], answer: `す`, explain: `「す」讀作 su；「む」是 mu、「せ」是 se、「ち」是 chi。` },
+      { prompt: `請選出與片假名「ホ」（ホテル 飯店）同音的平假名`, speak: `ほ`, options: [`ほ`, `は`, `ま`, `よ`], answer: `ほ`, explain: `「ほ」與片假名「ホ」同音，讀作 ho。` },
+      { prompt: `請選出羅馬拼音「nu」對應的平假名（常見於 脱ぐ 脫下）`, speak: `ぬ`, options: [`ぬ`, `め`, `ね`, `わ`], answer: `ぬ`, explain: `「ぬ (nu)」右下角有繞回來的圓圈，而「め (me)」沒有圈圈。` },
+      { prompt: `請選出「シ」（新幹線 shinkansen）的正確發音羅馬拼音`, speak: `し`, options: [`shi`, `tsu`, `so`, `n`], answer: `shi`, explain: `「シ (shi)」三筆由上往下書寫且兩點較平；「ツ (tsu)」兩點較垂直。` },
+      { prompt: `請選出羅馬拼音「chi」對應的平假名（常見於 父 chichi）`, speak: `ち`, options: [`ち`, `さ`, `き`, `ら`], answer: `ち`, explain: `「ち」讀作 chi（不捲舌的「七」），注意與鏡像方向的「さ (sa)」區別。` },
+      { prompt: `請選出與「え」（駅 eki 車站）同音的片假名`, speak: `え`, options: [`エ`, `コ`, `ユ`, `ヨ`], answer: `エ`, explain: `「エ」讀作 e，外型就像漢字「工」；「コ」是 ko、「ユ」是 yu、「ヨ」是 yo。` },
+      { prompt: `請選出代表「お」（おいしい 好吃）的正確平假名`, speak: `お`, options: [`お`, `あ`, `す`, `む`], answer: `お`, explain: `「お (o)」上方橫畫向右穿過且右上角有一點；「あ (a)」下方呈現交叉圓弧。` },
+      { prompt: `請選出「ラーメン」最後一個長音符號「ン」的發音`, speak: `ん`, options: [`n（撥音）`, `so（そ）`, `tsu（つ）`, `no（の）`], answer: `n（撥音）`, explain: `「ン (n)」由下往上挑起；「ソ (so)」則由上往下撇。` }
+    ];
+
+    const CONJUGATION_DATA = {
+      v1: [
+        {
+          id: `kiku`, base: `聞く`, reading: `きく`, romaji: `kiku`, zh: `聽`,
+          stem: `聞き`, stemRomaji: `kiki`,
+          rule: `一類動詞將詞尾「く (ku)」轉為同行的「き (ki)」，再接「ます／ません／ました／ませんでした」。`,
+          forms: {
+            pos_nonpast: { suf: `ます`, sufR: `-masu`, zh: `聽／會聽` },
+            pos_past: { suf: `ました`, sufR: `-mashita`, zh: `聽了` },
+            neg_nonpast: { suf: `ません`, sufR: `-masen`, zh: `不聽` },
+            neg_past: { suf: `ませんでした`, sufR: `-masen-deshita`, zh: `過去沒有聽` }
+          }
+        },
+        {
+          id: `iku`, base: `行く`, reading: `いく`, romaji: `iku`, zh: `去`,
+          stem: `行き`, stemRomaji: `iki`,
+          rule: `一類動詞將詞尾「く (ku)」轉為「き (ki)」，接續禮貌體詞尾。`,
+          forms: {
+            pos_nonpast: { suf: `ます`, sufR: `-masu`, zh: `去／要去` },
+            pos_past: { suf: `ました`, sufR: `-mashita`, zh: `去了` },
+            neg_nonpast: { suf: `ません`, sufR: `-masen`, zh: `不去` },
+            neg_past: { suf: `ませんでした`, sufR: `-masen-deshita`, zh: `沒有去` }
+          }
+        },
+        {
+          id: `kau`, base: `買う`, reading: `かう`, romaji: `kau`, zh: `買`,
+          stem: `買い`, stemRomaji: `kai`,
+          rule: `一類動詞詞尾「う (u)」轉為「い (i)」，形成「買います」。`,
+          forms: {
+            pos_nonpast: { suf: `ます`, sufR: `-masu`, zh: `買／要買` },
+            pos_past: { suf: `ました`, sufR: `-mashita`, zh: `買了` },
+            neg_nonpast: { suf: `ません`, sufR: `-masen`, zh: `不買` },
+            neg_past: { suf: `ませんでした`, sufR: `-masen-deshita`, zh: `沒有買` }
+          }
+        },
+        {
+          id: `watasu`, base: `渡す`, reading: `わたす`, romaji: `watasu`, zh: `交給`,
+          stem: `渡し`, stemRomaji: `watashi`,
+          rule: `一類動詞詞尾「す (su)」轉為「し (shi)」，形成「渡します」。`,
+          forms: {
+            pos_nonpast: { suf: `ます`, sufR: `-masu`, zh: `交給` },
+            pos_past: { suf: `ました`, sufR: `-mashita`, zh: `交給了` },
+            neg_nonpast: { suf: `ません`, sufR: `-masen`, zh: `不交給` },
+            neg_past: { suf: `ませんでした`, sufR: `-masen-deshita`, zh: `沒有交給` }
+          }
+        }
+      ],
+      v2: [
+        {
+          id: `taberu`, base: `食べる`, reading: `たべる`, romaji: `taberu`, zh: `吃`,
+          stem: `食べ`, stemRomaji: `tabe`,
+          rule: `二類動詞直接去掉詞尾的「る」，再接續「ます／ません／ました／ませんでした」。`,
+          forms: {
+            pos_nonpast: { suf: `ます`, sufR: `-masu`, zh: `吃／要吃` },
+            pos_past: { suf: `ました`, sufR: `-mashita`, zh: `吃了` },
+            neg_nonpast: { suf: `ません`, sufR: `-masen`, zh: `不吃` },
+            neg_past: { suf: `ませんでした`, sufR: `-masen-deshita`, zh: `沒有吃` }
+          }
+        },
+        {
+          id: `miru`, base: `見る`, reading: `みる`, romaji: `miru`, zh: `看`,
+          stem: `見`, stemRomaji: `mi`,
+          rule: `二類動詞「見る」去掉詞尾「る」，留下「見 (mi)」再接禮貌體詞尾。`,
+          forms: {
+            pos_nonpast: { suf: `ます`, sufR: `-masu`, zh: `看／要看` },
+            pos_past: { suf: `ました`, sufR: `-mashita`, zh: `看了` },
+            neg_nonpast: { suf: `ません`, sufR: `-masen`, zh: `不看` },
+            neg_past: { suf: `ませんでした`, sufR: `-masen-deshita`, zh: `沒有看` }
+          }
+        },
+        {
+          id: `oshieru`, base: `教える`, reading: `おしえる`, romaji: `oshieru`, zh: `教`,
+          stem: `教え`, stemRomaji: `oshie`,
+          rule: `二類動詞去掉「る」，詞幹「教え (oshie)」直接接續禮貌體詞尾。`,
+          forms: {
+            pos_nonpast: { suf: `ます`, sufR: `-masu`, zh: `教導` },
+            pos_past: { suf: `ました`, sufR: `-mashita`, zh: `教了` },
+            neg_nonpast: { suf: `ません`, sufR: `-masen`, zh: `不教` },
+            neg_past: { suf: `ませんでした`, sufR: `-masen-deshita`, zh: `沒有教` }
+          }
+        },
+        {
+          id: `wasureru`, base: `忘れる`, reading: `わすれる`, romaji: `wasureru`, zh: `忘記`,
+          stem: `忘れ`, stemRomaji: `wasure`,
+          rule: `二類動詞去掉「る」，詞幹「忘れ (wasure)」直接接續禮貌體詞尾。`,
+          forms: {
+            pos_nonpast: { suf: `ます`, sufR: `-masu`, zh: `忘記` },
+            pos_past: { suf: `ました`, sufR: `-mashita`, zh: `忘記了` },
+            neg_nonpast: { suf: `ません`, sufR: `-masen`, zh: `不會忘記` },
+            neg_past: { suf: `ませんでした`, sufR: `-masen-deshita`, zh: `沒有忘記` }
+          }
+        }
+      ],
+      v3: [
+        {
+          id: `suru`, base: `する`, reading: `する`, romaji: `suru`, zh: `做`,
+          stem: `し`, stemRomaji: `shi`,
+          rule: `三類動詞「する」不規則變化為「します」再接續各種時態。`,
+          forms: {
+            pos_nonpast: { suf: `ます`, sufR: `-masu`, zh: `做` },
+            pos_past: { suf: `ました`, sufR: `-mashita`, zh: `做了` },
+            neg_nonpast: { suf: `ません`, sufR: `-masen`, zh: `不做` },
+            neg_past: { suf: `ませんでした`, sufR: `-masen-deshita`, zh: `沒有做` }
+          }
+        },
+        {
+          id: `benkyoo`, base: `勉強する`, reading: `べんきょうする`, romaji: `benkyoo-suru`, zh: `學習`,
+          stem: `勉強し`, stemRomaji: `benkyoo-shi`,
+          rule: `「名詞＋する」結構屬於三類動詞，只需將詞尾「する」改為「します」。`,
+          forms: {
+            pos_nonpast: { suf: `ます`, sufR: `-masu`, zh: `學習` },
+            pos_past: { suf: `ました`, sufR: `-mashita`, zh: `學習了` },
+            neg_nonpast: { suf: `ません`, sufR: `-masen`, zh: `不學習` },
+            neg_past: { suf: `ませんでした`, sufR: `-masen-deshita`, zh: `沒有學習` }
+          }
+        },
+        {
+          id: `ryokoo`, base: `旅行する`, reading: `りょこうする`, romaji: `ryokoo-suru`, zh: `旅行`,
+          stem: `旅行し`, stemRomaji: `ryokoo-shi`,
+          rule: `將「旅行する」的「する」轉為「します」即可。`,
+          forms: {
+            pos_nonpast: { suf: `ます`, sufR: `-masu`, zh: `去旅行` },
+            pos_past: { suf: `ました`, sufR: `-mashita`, zh: `去旅行了` },
+            neg_nonpast: { suf: `ません`, sufR: `-masen`, zh: `不去旅行` },
+            neg_past: { suf: `ませんでした`, sufR: `-masen-deshita`, zh: `沒有去旅行` }
+          }
+        },
+        {
+          id: `yoyaku`, base: `予約する`, reading: `よやくする`, romaji: `yoyaku-suru`, zh: `預約／預訂`,
+          stem: `予約し`, stemRomaji: `yoyaku-shi`,
+          rule: `將「予約する」的「する」轉為「します」即可。`,
+          forms: {
+            pos_nonpast: { suf: `ます`, sufR: `-masu`, zh: `預約` },
+            pos_past: { suf: `ました`, sufR: `-mashita`, zh: `預約了` },
+            neg_nonpast: { suf: `ません`, sufR: `-masen`, zh: `不預約` },
+            neg_past: { suf: `ませんでした`, sufR: `-masen-deshita`, zh: `沒有預約` }
+          }
+        }
+      ],
+      iadj: [
+        {
+          id: `oishii`, base: `おいしい`, reading: `おいしい`, romaji: `oishii`, zh: `好吃`,
+          stem: `おいし`, stemRomaji: `oishi`,
+          rule: `イ形容詞去掉詞尾「い」後：肯定過去接「かったです」，否定接「くないです／くなかったです」。`,
+          forms: {
+            pos_nonpast: { suf: `いです`, sufR: `-i desu`, zh: `好吃` },
+            pos_past: { suf: `かったです`, sufR: `-katta desu`, zh: `以前／剛才很好吃` },
+            neg_nonpast: { suf: `くないです`, sufR: `-ku nai desu`, zh: `不好吃` },
+            neg_past: { suf: `くなかったです`, sufR: `-ku nakatta desu`, zh: `過去不好吃` }
+          }
+        },
+        {
+          id: `ii`, base: `いい（例外）`, reading: `いい`, romaji: `ii`, zh: `好`,
+          stem: `よ`, stemRomaji: `yo`,
+          rule: `重要例外！「いい」只有現在肯定維持「いいです」，其餘三種變化全部改回古語詞幹「よ (yo-)」。`,
+          customStems: { pos_nonpast: `い`, pos_nonpast_r: `i` },
+          forms: {
+            pos_nonpast: { suf: `いです`, sufR: `-i desu`, zh: `很好` },
+            pos_past: { suf: `かったです`, sufR: `-katta desu`, zh: `太好了／當時很好` },
+            neg_nonpast: { suf: `くないです`, sufR: `-ku nai desu`, zh: `不好` },
+            neg_past: { suf: `くなかったです`, sufR: `-ku nakatta desu`, zh: `當時不好` }
+          }
+        },
+        {
+          id: `chiisai`, base: `小さい`, reading: `ちいさい`, romaji: `chiisai`, zh: `小`,
+          stem: `小さ`, stemRomaji: `chiisa`,
+          rule: `イ形容詞去掉最後的「い」，依序換上「いです／かったです／くないです／くなかったです」。`,
+          forms: {
+            pos_nonpast: { suf: `いです`, sufR: `-i desu`, zh: `很小` },
+            pos_past: { suf: `かったです`, sufR: `-katta desu`, zh: `以前很小` },
+            neg_nonpast: { suf: `くないです`, sufR: `-ku nai desu`, zh: `不小` },
+            neg_past: { suf: `くなかったです`, sufR: `-ku nakatta desu`, zh: `過去不小` }
+          }
+        }
+      ],
+      nadj: [
+        {
+          id: `genki`, base: `元気（な）`, reading: `げんき`, romaji: `genki (na)`, zh: `健康、有精神`,
+          stem: `元気`, stemRomaji: `genki`,
+          rule: `ナ形容詞不須保留「な」，直接接「です／でした／じゃないです／じゃなかったです」。`,
+          forms: {
+            pos_nonpast: { suf: `です`, sufR: ` desu`, zh: `健康／有精神` },
+            pos_past: { suf: `でした`, sufR: ` deshita`, zh: `以前很健康` },
+            neg_nonpast: { suf: `じゃないです`, sufR: ` ja nai desu`, zh: `不健康／沒精神` },
+            neg_past: { suf: `じゃなかったです`, sufR: ` ja nakatta desu`, zh: `當時不太舒服` }
+          }
+        },
+        {
+          id: `kiree`, base: `きれい（な）`, reading: `きれい`, romaji: `kiree (na)`, zh: `漂亮、乾淨`,
+          stem: `きれい`, stemRomaji: `kiree`,
+          rule: `注意陷阱！「きれい」雖然字尾是「い」，但屬於ナ形容詞，變化方式與名詞相同。`,
+          forms: {
+            pos_nonpast: { suf: `です`, sufR: ` desu`, zh: `很漂亮` },
+            pos_past: { suf: `でした`, sufR: ` deshita`, zh: `當時很漂亮` },
+            neg_nonpast: { suf: `じゃないです`, sufR: ` ja nai desu`, zh: `不漂亮` },
+            neg_past: { suf: `じゃなかったです`, sufR: ` ja nakatta desu`, zh: `當時不漂亮` }
+          }
+        },
+        {
+          id: `joozu`, base: `上手（な）`, reading: `じょうず`, romaji: `joozu (na)`, zh: `擅長、拿手`,
+          stem: `上手`, stemRomaji: `joozu`,
+          rule: `ナ形容詞直接接續「です／でした／じゃないです／じゃなかったです」。`,
+          forms: {
+            pos_nonpast: { suf: `です`, sufR: ` desu`, zh: `很擅長` },
+            pos_past: { suf: `でした`, sufR: ` deshita`, zh: `當時很擅長` },
+            neg_nonpast: { suf: `じゃないです`, sufR: ` ja nai desu`, zh: `不擅長` },
+            neg_past: { suf: `じゃなかったです`, sufR: ` ja nakatta desu`, zh: `當時不擅長` }
+          }
+        }
+      ],
+      noun: [
+        {
+          id: `ame`, base: `雨`, reading: `あめ`, romaji: `ame`, zh: `雨／下雨天`,
+          stem: `雨`, stemRomaji: `ame`,
+          rule: `名詞禮貌體直接接「です／でした／じゃないです／じゃなかったです」（與ナ形容詞完全相同）。`,
+          forms: {
+            pos_nonpast: { suf: `です`, sufR: ` desu`, zh: `是雨天` },
+            pos_past: { suf: `でした`, sufR: ` deshita`, zh: `昨天是雨天` },
+            neg_nonpast: { suf: `じゃないです`, sufR: ` ja nai desu`, zh: `不是雨天` },
+            neg_past: { suf: `じゃなかったです`, sufR: ` ja nakatta desu`, zh: `當時沒下雨` }
+          }
+        },
+        {
+          id: `eki`, base: `駅`, reading: `えき`, romaji: `eki`, zh: `車站`,
+          stem: `駅`, stemRomaji: `eki`,
+          rule: `名詞直接接「です」即可構成禮貌句。`,
+          forms: {
+            pos_nonpast: { suf: `です`, sufR: ` desu`, zh: `是車站` },
+            pos_past: { suf: `でした`, sufR: ` deshita`, zh: `曾經是車站` },
+            neg_nonpast: { suf: `じゃないです`, sufR: ` ja nai desu`, zh: `不是車站` },
+            neg_past: { suf: `じゃなかったです`, sufR: ` ja nakatta desu`, zh: `當時不是車站` }
+          }
+        }
+      ]
+    };
+
+    const SENTENCE_PATTERNS = [
+      {
+        id: `where`,
+        tag: `問路與場所`,
+        title: `～はどこですか`,
+        zhTitle: `請問～在哪裡？`,
+        tip: `用「すみません（不好意思）」開口後，將要找的地點放在「～は」前面，句尾加「どこですか」並用升調朗讀。`,
+        slots: [
+          { label: `トイレ（廁所）`, pre: `すみません。`, slot: `トイレ`, post: `はどこですか。`, romaji: `Sumimasen. Toire wa doko desu ka.`, zh: `不好意思，請問廁所在哪裡？` },
+          { label: `駅（車站）`, pre: `すみません。`, slot: `駅`, post: `はどこですか。`, romaji: `Sumimasen. Eki wa doko desu ka.`, zh: `不好意思，請問車站在哪裡？` },
+          { label: `コンビニ（便利商店）`, pre: `すみません。`, slot: `コンビニ`, post: `はどこですか。`, romaji: `Sumimasen. Konbini wa doko desu ka.`, zh: `不好意思，請問便利商店在哪裡？` },
+          { label: `観光案内所（觀光諮詢處）`, pre: `すみません。`, slot: `観光案内所`, post: `はどこですか。`, romaji: `Sumimasen. Kankoo-annaijo wa doko desu ka.`, zh: `不好意思，請問觀光諮詢處在哪裡？` }
+        ]
+      },
+      {
+        id: `tai`,
+        tag: `表達想做某事`,
+        title: `動詞マス形去ます＋たいです`,
+        titleSub: `我想～`,
+        zhTitle: `我想做某件事`,
+        tip: `把動詞マス形的「ます」去掉，加上「たいです」即表「我想～」。受詞可用助詞「が」或「を」標示。`,
+        slots: [
+          { label: `看雪（見る→見たい）`, pre: `雪が`, slot: `見たいです`, post: `。`, romaji: `Yuki ga mitai desu.`, zh: `我想看雪。` },
+          { label: `吃拉麵（食べる→食べたい）`, pre: `ラーメンが`, slot: `食べたいです`, post: `。`, romaji: `Raamen ga tabetai desu.`, zh: `我想吃拉麵。` },
+          { label: `去金閣寺（行く→行きたい）`, pre: `金閣寺へ`, slot: `行きたいです`, post: `。`, romaji: `Kinkakuji e ikitai desu.`, zh: `我想去金閣寺。` },
+          { label: `買浴衣（買う→買いたい）`, pre: `浴衣が`, slot: `買いたいです`, post: `。`, romaji: `Yukata ga kaitai desu.`, zh: `我想買浴衣。` }
+        ]
+      },
+      {
+        id: `temitai`,
+        tag: `嘗試未體驗過的事`,
+        title: `動詞テ形＋みたいです`,
+        zhTitle: `我想試著～看看`,
+        tip: `「動詞テ形＋みたいです」用來表達你從未經歷過、想親身嘗試的心願（如：行って＝行く的テ形）。`,
+        slots: [
+          { label: `去日本看看`, pre: `日本へ`, slot: `行ってみたいです`, post: `。`, romaji: `Nihon e itte mitai desu.`, zh: `我想去日本看看。` },
+          { label: `搭搭看新幹線`, pre: `新幹線に`, slot: `乗ってみたいです`, post: `。`, romaji: `Shinkansen ni notte mitai desu.`, zh: `我想搭搭看新幹線。` },
+          { label: `吃吃看燒烤`, pre: `みんなでバーベキューを`, slot: `してみたいです`, post: `。`, romaji: `Minna de baabekyuu o shite mitai desu.`, zh: `我想試著和大家一起烤肉看看。` }
+        ]
+      },
+      {
+        id: `teimasu`,
+        tag: `進行中的動作`,
+        title: `動詞テ形＋います`,
+        zhTitle: `我正在做～`,
+        tip: `說明自己或他人「目前正在進行」的動作或狀態時，用「動詞テ形＋います」。`,
+        slots: [
+          { label: `正在日本旅行`, pre: `日本を`, slot: `旅行しています`, post: `。`, romaji: `Nihon o ryokoo-shite imasu.`, zh: `我正在日本旅行。` },
+          { label: `正在四處旅行`, pre: `あちこち`, slot: `旅行しています`, post: `。`, romaji: `Achikochi ryokoo-shite imasu.`, zh: `我正在四處旅行。` },
+          { label: `正在學日語`, pre: `日本語を`, slot: `勉強しています`, post: `。`, romaji: `Nihongo o benkyoo-shite imasu.`, zh: `我正在學習日語。` }
+        ]
+      },
+      {
+        id: `masenka`,
+        tag: `發出禮貌邀約`,
+        title: `動詞マス形去ます＋ませんか`,
+        zhTitle: `要不要一起～？`,
+        tip: `雖然「ません」是否定，但句尾加上疑問「か」並用升調朗讀時，就變成禮貌地邀請對方。答應時可說「いいですね（好啊）」。`,
+        slots: [
+          { label: `一起去（行く→行きませんか）`, pre: `一緒に`, slot: `行きませんか`, post: `。`, romaji: `Issho ni ikimasen ka.`, zh: `一起去，好不好？` },
+          { label: `今晚一起去吃飯`, pre: `今晩、一緒にごはんを`, slot: `食べに行きませんか`, post: `。`, romaji: `Konban, issho ni gohan o tabe ni ikimasen ka.`, zh: `今晚一起去吃飯，好不好？` },
+          { label: `大家一起烤肉`, pre: `みんなでバーベキューを`, slot: `しませんか`, post: `。`, romaji: `Minna de baabekyuu o shimasen ka.`, zh: `大家一起烤肉，好不好？` },
+          { label: `一起唱歌`, pre: `一緒に`, slot: `歌いませんか`, post: `。`, romaji: `Issho ni utaimasen ka.`, zh: `一起唱歌，好不好？` }
+        ]
+      },
+      {
+        id: `moraemasenka`,
+        tag: `較為禮貌的請求`,
+        title: `動詞テ形＋もらえませんか`,
+        zhTitle: `能不能請您幫我～？`,
+        tip: `字面意思為「我可不可以得到（您幫我做某事）？」，比起直接說「～てください（請～）」更為客氣禮貌。`,
+        slots: [
+          { label: `確認一下日語`, pre: `日本語を`, slot: `チェックしてもらえませんか`, post: `。`, romaji: `Nihongo o chekku-shite moraemasen ka.`, zh: `能不能幫我確認一下日語？` },
+          { label: `預約這家店`, pre: `この店を`, slot: `予約してもらえませんか`, post: `。`, romaji: `Kono mise o yoyaku-shite moraemasen ka.`, zh: `能不能幫我預約這家店？` },
+          { label: `寄放行李`, pre: `荷物を`, slot: `預かってもらえませんか`, post: `。`, romaji: `Nimotsu o azukatte moraemasen ka.`, zh: `能不能幫我寄放行李？` },
+          { label: `稍微算便宜一點`, pre: `すみません。これ、もう少し`, slot: `安くしてもらえませんか`, post: `。`, romaji: `Sumimasen. Kore, moo sukoshi yasuku shite moraemasen ka.`, zh: `不好意思，這個能不能再算便宜一點？` }
+        ]
+      },
+      {
+        id: `kedo`,
+        tag: `溫和轉折與讚美`,
+        title: `～けど、～ですね`,
+        zhTitle: `雖然～，不過很～呢`,
+        tip: `「けど」用來柔和地連接前後兩個對比的想法，句尾加上「ですね」可向對方尋求共鳴。`,
+        slots: [
+          { label: `雖小但很漂亮`, pre: `小さいけど`, slot: `きれいですね`, post: `。`, romaji: `Chiisai kedo kiree desu ne.`, zh: `雖然很小，不過很漂亮呢！` },
+          { label: `只會一點但很厲害`, pre: `少しだけだけど`, slot: `すごいですね`, post: `。`, romaji: `Sukoshi dake dakedo sugoi desu ne.`, zh: `雖然只有一點點，但很厲害呢！` }
+        ]
+      }
+    ];
+
+    const DIALOGUE_SCENES = [
+      {
+        title: `場景一：問路與道謝`,
+        lines: [
+          { speaker: `旅人`, jp: `すみません。トイレはどこですか。`, romaji: `Sumimasen. Toire wa doko desu ka.`, zh: `不好意思。請問廁所在哪裡？` },
+          { speaker: `店員`, jp: `あそこです。`, romaji: `Asoko desu.`, zh: `在那邊。` },
+          { speaker: `旅人`, jp: `ありがとうございます。`, romaji: `Arigatoo gozaimasu.`, zh: `非常謝謝您。（對親近親友可簡說 arigatoo）` }
+        ]
+      },
+      {
+        title: `場景二：談論學日語與想去日本`,
+        lines: [
+          { speaker: `心心`, jp: `少しだけです。ラジオで勉強しました。`, romaji: `Sukoshi dake desu. Rajio de benkyoo-shimashita.`, zh: `只會一點點。我是聽廣播學的。` },
+          { speaker: `悠輝`, jp: `へえ。すごいですね。`, romaji: `Hee. Sugoi desu ne.`, zh: `是嗎？真了不起。` },
+          { speaker: `心心`, jp: `日本へ行ってみたいです。`, romaji: `Nihon e itte mitai desu.`, zh: `我想去日本看看。` },
+          { speaker: `悠輝`, jp: `ぜひ来てください。ぼくが案内しますよ。`, romaji: `Zehi kite kudasai. Boku ga annai-shimasu yo.`, zh: `一定要來喔。我來當妳的嚮導。` }
+        ]
+      },
+      {
+        title: `場景三：抵達京都民宿`,
+        lines: [
+          { speaker: `海斗`, jp: `さあ、着いたよ！`, romaji: `Saa, tsuita yo!`, zh: `哇，到了！` },
+          { speaker: `米亞`, jp: `ごめんください。`, romaji: `Gomenkudasai.`, zh: `打擾了，有人在嗎？` },
+          { speaker: `屋主`, jp: `おいでやす。お部屋はこちらです。`, romaji: `Oideyasu. Oheya wa kochira desu.`, zh: `歡迎光臨（京都方言）！房間在這邊。` },
+          { speaker: `米亞`, jp: `わあ、すてきなお部屋！`, romaji: `Waa, suteki na oheya!`, zh: `哇！好棒的房間！` },
+          { speaker: `心心`, jp: `お庭もあります！小さいけどきれいですね。`, romaji: `Oniwa mo arimasu! Chiisai kedo kiree desu ne.`, zh: `還有院子呢！很小，不過很漂亮！` }
+        ]
+      }
+    ];
+
+    const VOCAB_LIST = [
+      { id: `v_haha`, cat: `family`, catLabel: `家人稱謂`, jp: `母`, reading: `はは`, romaji: `haha`, zh: `媽媽（向別人介紹自己母親）`, note: `稱呼自己或他人媽媽可用 お母さん` },
+      { id: `v_chichi`, cat: `family`, catLabel: `家人稱謂`, jp: `父`, reading: `ちち`, romaji: `chichi`, zh: `爸爸（向別人介紹自己父親）`, note: `稱呼自己或他人爸爸可用 お父さん` },
+      { id: `v_ane`, cat: `family`, catLabel: `家人稱謂`, jp: `姉`, reading: `あね`, romaji: `ane`, zh: `姐姐（向別人介紹自己姐姐）`, note: `對別人稱呼可用 お姉さん` },
+      { id: `v_ani`, cat: `family`, catLabel: `家人稱謂`, jp: `兄`, reading: `あに`, romaji: `ani`, zh: `哥哥（向別人介紹自己哥哥）`, note: `對別人稱呼可用 お兄さん` },
+      { id: `v_imooto`, cat: `family`, catLabel: `家人稱謂`, jp: `妹`, reading: `いもうと`, romaji: `imooto`, zh: `妹妹`, note: `介紹自己妹妹時使用` },
+      { id: `v_otooto`, cat: `family`, catLabel: `家人稱謂`, jp: `弟`, reading: `おとうと`, romaji: `otooto`, zh: `弟弟`, note: `介紹自己弟弟時使用` },
+      { id: `v_tsuma`, cat: `family`, catLabel: `家人稱謂`, jp: `妻`, reading: `つま`, romaji: `tsuma`, zh: `妻子`, note: `向他人介紹自己太太` },
+      { id: `v_otto`, cat: `family`, catLabel: `家人稱謂`, jp: `夫`, reading: `おっと`, romaji: `otto`, zh: `丈夫`, note: `向他人介紹自己先生` },
+      { id: `v_musume`, cat: `family`, catLabel: `家人稱謂`, jp: `娘`, reading: `むすめ`, romaji: `musume`, zh: `女兒`, note: `介紹自己女兒` },
+      { id: `v_musuko`, cat: `family`, catLabel: `家人稱謂`, jp: `息子`, reading: `むすこ`, romaji: `musuko`, zh: `兒子`, note: `介紹自己兒子` },
+
+      { id: `v_eki`, cat: `town`, catLabel: `街上地點`, jp: `駅`, reading: `えき`, romaji: `eki`, zh: `車站`, note: `問路必備名詞` },
+      { id: `v_hoteru`, cat: `town`, catLabel: `街上地點`, jp: `ホテル`, romaji: `hoteru`, zh: `飯店`, note: `外來語（片假名）` },
+      { id: `v_konbini`, cat: `town`, catLabel: `街上地點`, jp: `コンビニ`, romaji: `konbini`, zh: `便利商店`, note: `外來語（片假名）` },
+      { id: `v_kooban`, cat: `town`, catLabel: `街上地點`, jp: `交番`, reading: `こうばん`, romaji: `kooban`, zh: `派出所`, note: `迷路時可前往問路` },
+      { id: `v_yuubinkyoku`, cat: `town`, catLabel: `街上地點`, jp: `郵便局`, reading: `ゆうびんきょく`, romaji: `yuubinkyoku`, zh: `郵局`, note: `注意拗音 びょ 與 きょ` },
+      { id: `v_ginkoo`, cat: `town`, catLabel: `街上地點`, jp: `銀行`, reading: `ぎんこう`, romaji: `ginkoo`, zh: `銀行`, note: `長音 こう` },
+      { id: `v_byooin`, cat: `town`, catLabel: `街上地點`, jp: `病院`, reading: `びょういん`, romaji: `byooin`, zh: `醫院`, note: `與美容院（びよういん）長短音不同` },
+      { id: `v_hakubutsukan`, cat: `town`, catLabel: `街上地點`, jp: `博物館`, reading: `はくぶつかん`, romaji: `hakubutsukan`, zh: `博物館`, note: `景點名詞` },
+      { id: `v_bijutsukan`, cat: `town`, catLabel: `街上地點`, jp: `美術館`, reading: `びじゅつかん`, romaji: `bijutsukan`, zh: `美術館`, note: `景點名詞` },
+      { id: `v_kooen`, cat: `town`, catLabel: `街上地點`, jp: `公園`, reading: `こうえん`, romaji: `kooen`, zh: `公園`, note: `休憩場所` },
+      { id: `v_annaijo`, cat: `town`, catLabel: `街上地點`, jp: `観光案内所`, reading: `かんこうあんないじょ`, romaji: `kankoo-annaijo`, zh: `觀光諮詢處`, note: `旅遊詢問資訊處` },
+      { id: `v_suupaa`, cat: `town`, catLabel: `街上地點`, jp: `スーパー`, romaji: `suupaa`, zh: `超市`, note: `外來語（片假名長音）` },
+
+      { id: `v_densha`, cat: `transit`, catLabel: `交通工具`, jp: `電車`, reading: `でんしゃ`, romaji: `densha`, zh: `電車`, note: `常用日本鐵路統稱` },
+      { id: `v_chikatetsu`, cat: `transit`, catLabel: `交通工具`, jp: `地下鉄`, reading: `ちかてつ`, romaji: `chikatetsu`, zh: `地鐵`, note: `都會區地下鐵` },
+      { id: `v_shinkansen`, cat: `transit`, catLabel: `交通工具`, jp: `新幹線`, reading: `しんかんせん`, romaji: `shinkansen`, zh: `新幹線（高速鐵路）`, note: `長途跨縣市移動` },
+
+      { id: `v_dekiru`, cat: `verb`, catLabel: `高頻動詞`, jp: `できる`, reading: `できる`, romaji: `dekiru`, zh: `能／會`, note: `二類動詞（できます）` },
+      { id: `v_tsukareru`, cat: `verb`, catLabel: `高頻動詞`, jp: `疲れる`, reading: `つかれる`, romaji: `tsukareru`, zh: `累`, note: `二類動詞（疲れました＝累了）` },
+      { id: `v_ireru`, cat: `verb`, catLabel: `高頻動詞`, jp: `入れる`, reading: `いれる`, romaji: `ireru`, zh: `放入`, note: `二類動詞（入れます）` },
+      { id: `v_ochiru`, cat: `verb`, catLabel: `高頻動詞`, jp: `落ちる`, reading: `おちる`, romaji: `ochiru`, zh: `掉落`, note: `二類動詞（落ちます）` },
+      { id: `v_otosu`, cat: `verb`, catLabel: `高頻動詞`, jp: `落とす`, reading: `おとす`, romaji: `otosu`, zh: `弄丟／使落下`, note: `一類動詞（落とします）` },
+      { id: `v_nakusu`, cat: `verb`, catLabel: `高頻動詞`, jp: `なくす`, reading: `なくす`, romaji: `nakusu`, zh: `弄丟`, note: `一類動詞（なくします）` },
+      { id: `v_nugu`, cat: `verb`, catLabel: `高頻動詞`, jp: `脱ぐ`, reading: `ぬぐ`, romaji: `nugu`, zh: `脫（鞋／衣）`, note: `一類動詞（脱ぎます）` }
+    ];
+
+    const FINAL_QUIZ = [
+      {
+        q: `1. 片假名「コンビニ」代表以下哪一個常見場所？`,
+        options: [`便利商店`, `郵局`, `銀行`, `博物館`],
+        answer: 0,
+        explain: `「コンビニ (konbini)」是英文 convenience store 的簡稱，指便利商店。`
+      },
+      {
+        q: `2. イ形容詞「おいしい（好吃）」的禮貌體「過去否定」（當時不好吃）是？`,
+        options: [`おいしくなかったです`, `おいしいじゃなかったです`, `おいしかったです`, `おいしくないでした`],
+        answer: 0,
+        explain: `イ形容詞的過去否定要去掉詞尾「い」，加上「くなかったです」→ おいしくなかったです。`
+      },
+      {
+        q: `3. 例外イ形容詞「いい（好）」的禮貌體「過去肯定」（太好了）應如何變化？`,
+        options: [`よかったです`, `いかったです`, `いいでした`, `よくなります`],
+        answer: 0,
+        explain: `「いい」在現在肯定以外的變化皆改用「よ-」詞幹，故過去肯定為「よかったです」。`
+      },
+      {
+        q: `4. 想禮貌地邀請朋友「今晚一起去吃飯，好不好？」，句尾應接哪個形式？`,
+        options: [`食べに行きませんか`, `食べに行きませんでした`, `食べに行ってみたいです`, `食べに行っています`],
+        answer: 0,
+        explain: `向對方發出禮貌邀請時，將「ます」改為「ませんか」並用升調朗讀。`
+      },
+      {
+        q: `5. 想表達「我想去日本看看（未曾體驗過的願望）」，正確說法是？`,
+        options: [`日本へ行ってみたいです`, `日本へ行きました`, `日本へ行っています`, `日本へ行けません`],
+        answer: 0,
+        explain: `表達想嘗試沒做過的事，使用「動詞テ形＋みたいです」→ 行ってみたいです。`
+      },
+      {
+        q: `6. 想要委婉地請店員「能不能幫我寄放行李？」，最禮貌的說法是？`,
+        options: [`荷物を預かってもらえませんか`, `荷物を預かりましたか`, `荷物を預かりたいです`, `荷物を預かっています`],
+        answer: 0,
+        explain: `「動詞テ形＋もらえませんか」表示禮貌詢問對方能否為自己做某事。`
+      },
+      {
+        q: `7. 下列哪一組助詞搭配是正確的？「我正在學習日語。」`,
+        options: [`日本語を勉強しています`, `日本語へ勉強しています`, `日本語で勉強しています`, `日本語は勉強しません`],
+        answer: 0,
+        explain: `「日本語」是「勉強する（學習）」的直接受詞，因此使用受詞助詞「を」。`
+      },
+      {
+        q: `8. 向日本人介紹「自己的媽媽」時，哪一個稱呼最標準？`,
+        options: [`母（はは）`, `娘（むすめ）`, `姉（あね）`, `妻（つま）`],
+        answer: 0,
+        explain: `向別人介紹自己的母親時使用「母（はは）」；「娘」是女兒、「姉」是姐姐、「妻」是妻子。`
+      }
+    ];
+
+    /* =========================================================================
+       2. APP STATE & PERSISTENCE (notebookAppApi)
+       ========================================================================= */
+
+    const appState = {
+      kanaScript: `hiragana`,
+      kanaCategory: `seion`,
+      selectedKanaId: `a`,
+      masteredKana: [],
+      savedVocab: [],
+      drillIndex: 0,
+      drillAnswered: false,
+      wordType: `v1`,
+      wordId: `kiku`,
+      polarity: `pos`,
+      tense: `nonpast`,
+      patternIndex: 0,
+      patternSlotIndex: 0,
+      dialogueSceneIndex: 0,
+      vocabFilter: `all`,
+      vocabSearch: ``,
+      quizIndex: 0,
+      quizAnswers: [],
+      bestQuizScore: null
+    };
+
+    let audioCtx = null;
+    let dialogueTimer = null;
+
+    async function persistState() {
+      const payload = {
+        masteredKana: appState.masteredKana,
+        savedVocab: appState.savedVocab,
+        bestQuizScore: appState.bestQuizScore,
+        kanaScript: appState.kanaScript,
+        kanaCategory: appState.kanaCategory,
+        selectedKanaId: appState.selectedKanaId
+      };
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(payload);
+        }
+      } catch (err) {
+        /* ignore storage failure gracefully */
+      }
+    }
+
+    async function restoreSavedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.masteredKana)) appState.masteredKana = saved.masteredKana;
+            if (Array.isArray(saved.savedVocab)) appState.savedVocab = saved.savedVocab;
+            if (typeof saved.bestQuizScore === `number`) appState.bestQuizScore = saved.bestQuizScore;
+            if (typeof saved.kanaScript === `string`) appState.kanaScript = saved.kanaScript;
+            if (typeof saved.kanaCategory === `string`) appState.kanaCategory = saved.kanaCategory;
+            if (typeof saved.selectedKanaId === `string`) appState.selectedKanaId = saved.selectedKanaId;
+          }
+        }
+      } catch (err) {
+        /* fallback to default initial state */
+      }
+    }
+
+    function updateTelemetry() {
+      const seionIds = new Set(KANA_SEION.filter(Boolean).map(function(k) { return k.id; }));
+      const seionMastered = appState.masteredKana.filter(function(id) { return seionIds.has(id); }).length;
+
+      const kanaEl = document.getElementById(`stat-kana-count`);
+      if (kanaEl) kanaEl.textContent = `${seionMastered} / 46`;
+
+      const vocabEl = document.getElementById(`stat-vocab-count`);
+      if (vocabEl) vocabEl.textContent = `${appState.savedVocab.length} 個`;
+
+      const quizEl = document.getElementById(`stat-quiz-score`);
+      const quizNote = document.getElementById(`stat-quiz-note`);
+      if (quizEl) {
+        quizEl.textContent = appState.bestQuizScore === null ? `尚未作答` : `${appState.bestQuizScore} / 8 題`;
+      }
+      if (quizNote && appState.bestQuizScore !== null) {
+        quizNote.textContent = appState.bestQuizScore >= 7 ? `已具備紮實的初級入門基礎` : `建議再複習錯題對應的章節`;
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `再點一次確認重置`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.textContent = `重置進度`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.textContent = `重置進度`;
+
+      appState.masteredKana = [];
+      appState.savedVocab = [];
+      appState.bestQuizScore = null;
+      updateTelemetry();
+      renderKanaBoard();
+      renderKanaDetail();
+      renderVocabGrid();
+      restartQuiz();
+      persistState();
+    }
+
+    /* =========================================================================
+       3. AUDIO SYNTHESIS (Web Speech API ja-JP + Web Audio Chime Fallback)
+       ========================================================================= */
+
+    function playFallbackTone(text) {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const hash = text ? text.charCodeAt(0) % 5 : 0;
+        const freqs = [392.0, 440.0, 493.88, 523.25, 587.33];
+        osc.type = `sine`;
+        osc.frequency.setValueAtTime(freqs[hash], now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
+      } catch (e) {
+        /* silent fallback */
+      }
+    }
+
+    function speakJapanese(text) {
+      const noteEl = document.getElementById(`audio-status-note`);
+      if (`speechSynthesis` in window && typeof SpeechSynthesisUtterance !== `undefined`) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = `ja-JP`;
+          utter.rate = 0.88;
+          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          const jpVoice = voices.find(function(v) { return v.lang && v.lang.toLowerCase().startsWith(`ja`); });
+          if (jpVoice) {
+            utter.voice = jpVoice;
+          }
+          utter.onerror = function() {
+            playFallbackTone(text);
+          };
+          window.speechSynthesis.speak(utter);
+          if (noteEl) {
+            noteEl.textContent = jpVoice ? `正在朗讀：${text}` : `已送出語音（${text}），若無日語語音包請參照羅馬拼音`;
+          }
+          return;
+        } catch (err) {
+          /* fall through to chime */
+        }
+      }
+      playFallbackTone(text);
+      if (noteEl) {
+        noteEl.textContent = `目前環境不支援語音合成，請對照羅馬拼音跟讀：${text}`;
+      }
+    }
+
+    /* =========================================================================
+       4. UNIT 01: GOJUON EXPLORER & MINI DRILL
+       ========================================================================= */
+
+    function getCurrentKanaPool() {
+      if (appState.kanaCategory === `dakuon`) return KANA_DAKUON;
+      if (appState.kanaCategory === `yoon`) return KANA_YOON;
+      return KANA_SEION;
+    }
+
+    function setKanaScript(script) {
+      appState.kanaScript = script;
+      const map = { hiragana: `script-hira`, katakana: `script-kata`, both: `script-both` };
+      Object.keys(map).forEach(function(key) {
+        const btn = document.getElementById(map[key]);
+        if (btn) btn.classList.toggle(`is-active`, key === script);
+      });
+      renderKanaBoard();
+      persistState();
+    }
+
+    function setKanaCategory(cat) {
+      appState.kanaCategory = cat;
+      const map = { seion: `cat-seion`, dakuon: `cat-dakuon`, yoon: `cat-yoon` };
+      Object.keys(map).forEach(function(key) {
+        const btn = document.getElementById(map[key]);
+        if (btn) btn.classList.toggle(`is-active`, key === cat);
+      });
+      const pool = getCurrentKanaPool().filter(Boolean);
+      if (pool.length > 0) {
+        const exists = pool.some(function(k) { return k.id === appState.selectedKanaId; });
+        if (!exists) appState.selectedKanaId = pool[0].id;
+      }
+      renderKanaBoard();
+      renderKanaDetail();
+      persistState();
+    }
+
+    function renderKanaBoard() {
+      const board = document.getElementById(`kana-board`);
+      if (!board) return;
+
+      const pool = getCurrentKanaPool();
+      const isYoon = appState.kanaCategory === `yoon`;
+      const cols = isYoon ? [`ya`, `yu`, `yo`] : [`a`, `i`, `u`, `e`, `o`];
+      const colSpan = isYoon ? 3 : 5;
+
+      let html = `<div class="${isYoon ? `kana-grid-3` : `kana-grid-5`}" style="margin-bottom: var(--space-xs);">`;
+      html += `<div class="row-tag">行</div>`;
+      cols.forEach(function(c) {
+        html += `<div class="row-tag">${c.toUpperCase()}</div>`;
+      });
+      html += `</div>`;
+
+      html += `<div class="${isYoon ? `kana-grid-3` : `kana-grid-5`}">`;
+      for (let i = 0; i < pool.length; i += colSpan) {
+        const slice = pool.slice(i, i + colSpan);
+        const firstValid = slice.find(Boolean);
+        html += `<div class="row-tag">${firstValid ? firstValid.row : ``}</div>`;
+
+        slice.forEach(function(item) {
+          if (!item) {
+            html += `<div class="kana-empty" aria-hidden="true"></div>`;
+            return;
+          }
+          const isSelected = item.id === appState.selectedKanaId;
+          const isMastered = appState.masteredKana.indexOf(item.id) !== -1;
+          let glyphHtml = ``;
+          if (appState.kanaScript === `hiragana`) {
+            glyphHtml = `<span class="kana-glyph">${item.hira}</span>`;
+          } else if (appState.kanaScript === `katakana`) {
+            glyphHtml = `<span class="kana-glyph">${item.kata}</span>`;
+          } else {
+            glyphHtml = `<span class="kana-glyph-pair">${item.hira} / ${item.kata}</span>`;
+          }
+
+          html += `
+            <button type="button"
+              class="kana-cell ${isSelected ? `is-selected` : ``} ${isMastered ? `is-mastered` : ``}"
+              onclick="selectKana('${item.id}')"
+              aria-label="${item.hira} ${item.kata} ${item.romaji}">
+              ${glyphHtml}
+              <span class="kana-romaji">${item.romaji}</span>
+            </button>
+          `;
+        });
+      }
+      html += `</div>`;
+      board.innerHTML = html;
+    }
+
+    function findKanaById(id) {
+      const all = KANA_SEION.concat(KANA_DAKUON, KANA_YOON).filter(Boolean);
+      return all.find(function(k) { return k.id === id; }) || KANA_SEION[0];
+    }
+
+    function selectKana(id) {
+      appState.selectedKanaId = id;
+      renderKanaBoard();
+      renderKanaDetail();
+      const item = findKanaById(id);
+      if (item) speakJapanese(item.hira);
+      persistState();
+    }
+
+    function renderKanaDetail() {
+      const item = findKanaById(appState.selectedKanaId);
+      if (!item) return;
+
+      const hiraEl = document.getElementById(`detail-hira`);
+      const kataEl = document.getElementById(`detail-kata`);
+      const romajiEl = document.getElementById(`detail-romaji`);
+      const tipEl = document.getElementById(`detail-tip`);
+      const wordEl = document.getElementById(`detail-word`);
+      const wordRomEl = document.getElementById(`detail-word-romaji`);
+      const masterBtn = document.getElementById(`btn-toggle-master`);
+
+      if (hiraEl) hiraEl.textContent = item.hira;
+      if (kataEl) kataEl.textContent = item.kata;
+      if (romajiEl) romajiEl.textContent = item.romaji;
+      if (tipEl) tipEl.textContent = item.tip;
+      if (wordEl) wordEl.textContent = item.word;
+      if (wordRomEl) wordRomEl.textContent = item.wordRomaji;
+
+      const isMastered = appState.masteredKana.indexOf(item.id) !== -1;
+      if (masterBtn) {
+        masterBtn.classList.toggle(`is-active`, isMastered);
+        masterBtn.innerHTML = isMastered
+          ? `<i data-lucide="check" class="icon-sm" aria-hidden="true"></i> 已標記熟記（再點取消）`
+          : `<i data-lucide="check" class="icon-sm" aria-hidden="true"></i> 標記為已熟記`;
+        refreshIcons();
+      }
+    }
+
+    function speakSelectedKana() {
+      const item = findKanaById(appState.selectedKanaId);
+      if (item) speakJapanese(item.speak || item.hira);
+    }
+
+    function toggleKanaMastered() {
+      const id = appState.selectedKanaId;
+      const idx = appState.masteredKana.indexOf(id);
+      if (idx === -1) {
+        appState.masteredKana.push(id);
+      } else {
+        appState.masteredKana.splice(idx, 1);
+      }
+      renderKanaBoard();
+      renderKanaDetail();
+      updateTelemetry();
+      persistState();
+    }
+
+    function renderKanaDrill() {
+      const d = KANA_DRILLS[appState.drillIndex];
+      if (!d) return;
+      appState.drillAnswered = false;
+
+      const promptEl = document.getElementById(`drill-prompt`);
+      const optsEl = document.getElementById(`drill-options`);
+      const fbEl = document.getElementById(`drill-feedback`);
+      if (promptEl) promptEl.textContent = d.prompt;
+      if (fbEl) {
+        fbEl.className = `feedback-msg`;
+        fbEl.textContent = `選擇上方任一個假名按鈕即可核對答案。`;
+      }
+      if (optsEl) {
+        optsEl.innerHTML = d.options.map(function(opt, idx) {
+          return `<button type="button" class="btn" id="drill-opt-${idx}" onclick="answerKanaDrill(${idx})">${opt}</button>`;
+        }).join(``);
+      }
+    }
+
+    function playDrillAudio() {
+      const d = KANA_DRILLS[appState.drillIndex];
+      if (d) speakJapanese(d.speak);
+    }
+
+    function answerKanaDrill(idx) {
+      if (appState.drillAnswered) return;
+      const d = KANA_DRILLS[appState.drillIndex];
+      if (!d) return;
+      appState.drillAnswered = true;
+
+      const chosen = d.options[idx];
+      const isRight = chosen === d.answer;
+      const fbEl = document.getElementById(`drill-feedback`);
+
+      d.options.forEach(function(opt, i) {
+        const btn = document.getElementById(`drill-opt-${i}`);
+        if (!btn) return;
+        if (opt === d.answer) btn.classList.add(`is-active`);
+      });
+
+      if (fbEl) {
+        fbEl.className = `feedback-msg ${isRight ? `is-correct` : `is-wrong`}`;
+        fbEl.textContent = `${isRight ? `答對了！` : `再注意一下：`} ${d.explain}`;
+      }
+    }
+
+    function nextKanaDrill() {
+      appState.drillIndex = (appState.drillIndex + 1) % KANA_DRILLS.length;
+      renderKanaDrill();
+    }
+
+    /* =========================================================================
+       5. UNIT 02: GRAMMAR CONJUGATION LAB
+       ========================================================================= */
+
+    function populateWordSelect() {
+      const list = CONJUGATION_DATA[appState.wordType] || [];
+      const selectEl = document.getElementById(`select-word-item`);
+      if (!selectEl) return;
+
+      selectEl.innerHTML = list.map(function(w) {
+        return `<option value="${w.id}">${w.base}（${w.romaji} · ${w.zh}）</option>`;
+      }).join(``);
+
+      if (list.length > 0) {
+        const found = list.some(function(w) { return w.id === appState.wordId; });
+        if (!found) appState.wordId = list[0].id;
+        selectEl.value = appState.wordId;
+      }
+    }
+
+    function onWordTypeChange(val) {
+      appState.wordType = val;
+      populateWordSelect();
+      renderConjugation();
+    }
+
+    function onWordItemChange(val) {
+      appState.wordId = val;
+      renderConjugation();
+    }
+
+    function setPolarity(pol) {
+      appState.polarity = pol;
+      const pBtn = document.getElementById(`pol-pos`);
+      const nBtn = document.getElementById(`pol-neg`);
+      if (pBtn) pBtn.classList.toggle(`is-active`, pol === `pos`);
+      if (nBtn) nBtn.classList.toggle(`is-active`, pol === `neg`);
+      renderConjugation();
+    }
+
+    function setTense(t) {
+      appState.tense = t;
+      const npBtn = document.getElementById(`tense-nonpast`);
+      const pBtn = document.getElementById(`tense-past`);
+      if (npBtn) npBtn.classList.toggle(`is-active`, t === `nonpast`);
+      if (pBtn) pBtn.classList.toggle(`is-active`, t === `past`);
+      renderConjugation();
+    }
+
+    function selectQuadForm(pol, t) {
+      appState.polarity = pol;
+      appState.tense = t;
+      setPolarity(pol);
+      setTense(t);
+    }
+
+    function getCurrentWordObj() {
+      const list = CONJUGATION_DATA[appState.wordType] || [];
+      return list.find(function(w) { return w.id === appState.wordId; }) || list[0];
+    }
+
+    function buildFormText(word, key) {
+      const f = word.forms[key];
+      const stem = (word.customStems && word.customStems[key]) ? word.customStems[key] : word.stem;
+      const stemR = (word.customStems && word.customStems[`${key}_r`]) ? word.customStems[`${key}_r`] : word.stemRomaji;
+      return {
+        stem: stem,
+        suf: f.suf,
+        full: `${stem}${f.suf}`,
+        romaji: `${stemR}${f.sufR}`,
+        zh: f.zh
+      };
+    }
+
+    function renderConjugation() {
+      const word = getCurrentWordObj();
+      if (!word) return;
+
+      const typeNames = {
+        v1: `一類動詞`,
+        v2: `二類動詞`,
+        v3: `三類動詞`,
+        iadj: `イ形容詞`,
+        nadj: `ナ形容詞`,
+        noun: `名詞`
+      };
+      const key = `${appState.polarity}_${appState.tense}`;
+      const res = buildFormText(word, key);
+
+      const badgeEl = document.getElementById(`conj-badge`);
+      const mainEl = document.getElementById(`conj-main-display`);
+      const romajiEl = document.getElementById(`conj-romaji`);
+      const meaningEl = document.getElementById(`conj-meaning`);
+      const ruleEl = document.getElementById(`conj-rule-note`);
+      const quadGrid = document.getElementById(`conj-quad-grid`);
+
+      if (badgeEl) {
+        badgeEl.textContent = `${typeNames[appState.wordType]} · ${appState.polarity === `pos` ? `肯定` : `否定`} · ${appState.tense === `nonpast` ? `非過去` : `過去`}`;
+      }
+      if (mainEl) {
+        mainEl.innerHTML = `<span class="conj-stem">${res.stem}</span><span class="conj-suffix">${res.suf}</span>`;
+      }
+      if (romajiEl) romajiEl.textContent = res.romaji;
+      if (meaningEl) meaningEl.textContent = `意思：${res.zh}（原形：${word.base} ${word.romaji}）`;
+      if (ruleEl) ruleEl.textContent = `變化規則：${word.rule}`;
+
+      if (quadGrid) {
+        const quads = [
+          { pol: `pos`, t: `nonpast`, label: `非過去・肯定` },
+          { pol: `pos`, t: `past`, label: `過去・肯定` },
+          { pol: `neg`, t: `nonpast`, label: `非過去・否定` },
+          { pol: `neg`, t: `past`, label: `過去・否定` }
+        ];
+        quadGrid.innerHTML = quads.map(function(q) {
+          const qKey = `${q.pol}_${q.t}`;
+          const qRes = buildFormText(word, qKey);
+          const isCurrent = qKey === key;
+          return `
+            <button type="button" class="conj-quad-card ${isCurrent ? `is-current` : ``}" onclick="selectQuadForm('${q.pol}', '${q.t}')">
+              <span class="zh-label">${q.label}</span>
+              <span class="jp-inline">${qRes.full}</span>
+              <span class="romaji-inline">${qRes.romaji}</span>
+              <span style="font-size: 0.8125rem; color: var(--secondary);">${qRes.zh}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+    }
+
+    function speakConjugated() {
+      const word = getCurrentWordObj();
+      if (!word) return;
+      const key = `${appState.polarity}_${appState.tense}`;
+      const res = buildFormText(word, key);
+      speakJapanese(res.full);
+    }
+
+    /* =========================================================================
+       6. UNIT 03: SENTENCE PATTERNS & ROLEPLAY DIALOGUES
+       ========================================================================= */
+
+    function renderPatternList() {
+      const listEl = document.getElementById(`pattern-list`);
+      if (!listEl) return;
+
+      listEl.innerHTML = SENTENCE_PATTERNS.map(function(p, idx) {
+        const isActive = idx === appState.patternIndex;
+        return `
+          <button type="button"
+            role="tab"
+            aria-selected="${isActive ? `true` : `false`}"
+            class="pattern-tab ${isActive ? `is-active` : ``}"
+            onclick="selectPattern(${idx})">
+            <span class="zh-label">0${idx + 1} · ${p.tag}</span>
+            <strong style="font-family: var(--font-headline); font-size: 1.0625rem;">${p.title}</strong>
+            <span style="font-size: 0.875rem; color: var(--on-surface-variant);">${p.zhTitle}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function selectPattern(idx) {
+      appState.patternIndex = idx;
+      appState.patternSlotIndex = 0;
+      renderPatternList();
+      renderPatternStage();
+    }
+
+    function selectPatternSlot(slotIdx) {
+      appState.patternSlotIndex = slotIdx;
+      renderPatternStage();
+      speakPatternSentence();
+    }
+
+    function renderPatternStage() {
+      const p = SENTENCE_PATTERNS[appState.patternIndex];
+      if (!p) return;
+      const s = p.slots[appState.patternSlotIndex] || p.slots[0];
+
+      const labelEl = document.getElementById(`pattern-category-label`);
+      const jpEl = document.getElementById(`pattern-jp-output`);
+      const romEl = document.getElementById(`pattern-romaji-output`);
+      const zhEl = document.getElementById(`pattern-zh-output`);
+      const slotsEl = document.getElementById(`pattern-slots`);
+      const tipEl = document.getElementById(`pattern-grammar-tip`);
+
+      if (labelEl) labelEl.textContent = `句型 0${appState.patternIndex + 1} · ${p.tag}`;
+      if (jpEl) jpEl.innerHTML = `${s.pre}<span class="slot-highlight">${s.slot}</span>${s.post}`;
+      if (romEl) romEl.textContent = s.romaji;
+      if (zhEl) zhEl.textContent = `中文意思：${s.zh}`;
+      if (tipEl) tipEl.textContent = `文法要點：${p.tip}`;
+
+      if (slotsEl) {
+        slotsEl.innerHTML = p.slots.map(function(opt, idx) {
+          const isCur = idx === appState.patternSlotIndex;
+          return `<button type="button" class="btn ${isCur ? `is-active` : ``}" onclick="selectPatternSlot(${idx})">${opt.label}</button>`;
+        }).join(``);
+      }
+    }
+
+    function speakPatternSentence() {
+      const p = SENTENCE_PATTERNS[appState.patternIndex];
+      if (!p) return;
+      const s = p.slots[appState.patternSlotIndex] || p.slots[0];
+      speakJapanese(`${s.pre}${s.slot}${s.post}`);
+    }
+
+    function setDialogueScene(idx) {
+      if (dialogueTimer) {
+        clearTimeout(dialogueTimer);
+        dialogueTimer = null;
+      }
+      appState.dialogueSceneIndex = idx;
+      for (let i = 0; i < DIALOGUE_SCENES.length; i++) {
+        const btn = document.getElementById(`scene-btn-${i}`);
+        if (btn) btn.classList.toggle(`is-active`, i === idx);
+      }
+      renderDialogueLines();
+    }
+
+    function renderDialogueLines(activeLineIdx) {
+      const scene = DIALOGUE_SCENES[appState.dialogueSceneIndex];
+      const container = document.getElementById(`dialogue-lines`);
+      if (!scene || !container) return;
+
+      const showRomajiEl = document.getElementById(`chk-show-romaji`);
+      const showZhEl = document.getElementById(`chk-show-zh`);
+      const showRomaji = showRomajiEl ? showRomajiEl.checked : true;
+      const showZh = showZhEl ? showZhEl.checked : true;
+
+      container.innerHTML = scene.lines.map(function(line, idx) {
+        const isSpeaking = idx === activeLineIdx;
+        return `
+          <div class="dialogue-line ${isSpeaking ? `is-speaking` : ``}">
+            <div class="speaker-badge">${line.speaker}</div>
+            <div>
+              <div class="jp-inline" style="font-size: 1.125rem;">${line.jp}</div>
+              ${showRomaji ? `<div class="romaji-inline">${line.romaji}</div>` : ``}
+              ${showZh ? `<div style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-top: 2px;">${line.zh}</div>` : ``}
+            </div>
+            <button type="button" class="btn btn-subtle" onclick="playDialogueLine(${idx})" aria-label="朗讀此句">
+              <i data-lucide="volume-2" class="icon-sm" aria-hidden="true"></i>
+              朗讀
+            </button>
+          </div>
+        `;
+      }).join(``);
+      refreshIcons();
+    }
+
+    function playDialogueLine(idx) {
+      const scene = DIALOGUE_SCENES[appState.dialogueSceneIndex];
+      if (!scene || !scene.lines[idx]) return;
+      renderDialogueLines(idx);
+      speakJapanese(scene.lines[idx].jp);
+    }
+
+    function playAllDialogue() {
+      const scene = DIALOGUE_SCENES[appState.dialogueSceneIndex];
+      if (!scene) return;
+      if (dialogueTimer) {
+        clearTimeout(dialogueTimer);
+        dialogueTimer = null;
+      }
+      let step = 0;
+      function playStep() {
+        if (step >= scene.lines.length) {
+          renderDialogueLines(-1);
+          return;
+        }
+        playDialogueLine(step);
+        step++;
+        dialogueTimer = setTimeout(playStep, 2600);
+      }
+      playStep();
+    }
+
+    /* =========================================================================
+       7. UNIT 04: VOCABULARY & FINAL QUIZ
+       ========================================================================= */
+
+    function setVocabFilter(cat) {
+      appState.vocabFilter = cat;
+      const map = {
+        all: `vfilter-all`,
+        family: `vfilter-family`,
+        town: `vfilter-town`,
+        transit: `vfilter-transit`,
+        verb: `vfilter-verb`,
+        saved: `vfilter-saved`
+      };
+      Object.keys(map).forEach(function(k) {
+        const btn = document.getElementById(map[k]);
+        if (btn) btn.classList.toggle(`is-active`, k === cat);
+      });
+      renderVocabGrid();
+    }
+
+    function onVocabSearch(val) {
+      appState.vocabSearch = (val || ``).trim().toLowerCase();
+      renderVocabGrid();
+    }
+
+    function toggleSaveVocab(id) {
+      const idx = appState.savedVocab.indexOf(id);
+      if (idx === -1) {
+        appState.savedVocab.push(id);
+      } else {
+        appState.savedVocab.splice(idx, 1);
+      }
+      renderVocabGrid();
+      updateTelemetry();
+      persistState();
+    }
+
+    function renderVocabGrid() {
+      const grid = document.getElementById(`vocab-grid`);
+      if (!grid) return;
+
+      const filtered = VOCAB_LIST.filter(function(item) {
+        if (appState.vocabFilter === `saved`) {
+          if (appState.savedVocab.indexOf(item.id) === -1) return false;
+        } else if (appState.vocabFilter !== `all` && item.cat !== appState.vocabFilter) {
+          return false;
+        }
+        if (appState.vocabSearch) {
+          const hay = `${item.jp} ${item.reading || ``} ${item.romaji} ${item.zh}`.toLowerCase();
+          if (hay.indexOf(appState.vocabSearch) === -1) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="washi-card" style="grid-column: 1 / -1;">
+            <strong>找不到符合條件的詞彙</strong>
+            <p class="prose-muted">
+              ${appState.vocabFilter === `saved` ? `你還沒有收藏任何單字，請先回到「全部」點選喜歡的單字卡片「收藏複習」。` : `請嘗試清空搜尋關鍵字，或切換到其他詞彙分類。`}
+            </p>
+            <div class="btn-row" style="margin-top: var(--space-xs);">
+              <button type="button" class="btn" onclick="resetVocabFilters()">顯示全部詞彙</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function(item) {
+        const isSaved = appState.savedVocab.indexOf(item.id) !== -1;
+        const readStr = item.reading ? `${item.reading} · ` : ``;
+        return `
+          <article class="vocab-card">
+            <div>
+              <div class="vocab-top">
+                <span class="jp-inline" style="font-size: 1.25rem;">${item.jp}</span>
+                <span class="vocab-tag">${item.catLabel}</span>
+              </div>
+              <div class="romaji-inline">${readStr}${item.romaji}</div>
+              <div style="font-weight: 500; margin-top: var(--space-xs);">${item.zh}</div>
+              <div style="font-size: 0.8125rem; color: var(--on-surface-variant); margin-top: 2px;">${item.note}</div>
+            </div>
+            <div class="vocab-actions">
+              <button type="button" class="btn btn-subtle" onclick="speakJapanese('${item.reading || item.jp}')">
+                <i data-lucide="volume-2" class="icon-sm" aria-hidden="true"></i>
+                發音
+              </button>
+              <button type="button" class="btn ${isSaved ? `is-active` : ``}" onclick="toggleSaveVocab('${item.id}')">
+                <i data-lucide="bookmark" class="icon-sm" aria-hidden="true"></i>
+                ${isSaved ? `已收藏` : `收藏`}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+      refreshIcons();
+    }
+
+    function resetVocabFilters() {
+      const searchEl = document.getElementById(`vocab-search-input`);
+      if (searchEl) searchEl.value = ``;
+      appState.vocabSearch = ``;
+      setVocabFilter(`all`);
+    }
+
+    /* Final Quiz */
+    function renderQuiz() {
+      const total = FINAL_QUIZ.length;
+      const idx = appState.quizIndex;
+      const stepLabel = document.getElementById(`quiz-step-label`);
+      const liveScoreEl = document.getElementById(`quiz-score-live`);
+      const fillEl = document.getElementById(`quiz-progress-fill`);
+      const qArea = document.getElementById(`quiz-question-area`);
+      const fbEl = document.getElementById(`quiz-feedback`);
+      const nextBtn = document.getElementById(`btn-quiz-next`);
+
+      const currentScore = appState.quizAnswers.filter(function(ans, i) {
+        return ans === FINAL_QUIZ[i].answer;
+      }).length;
+
+      if (liveScoreEl) liveScoreEl.textContent = `目前答對：${currentScore} 題`;
+
+      if (idx >= total) {
+        if (stepLabel) stepLabel.textContent = `測驗完成（${total} / ${total} 題）`;
+        if (fillEl) fillEl.style.width = `100%`;
+        if (qArea) {
+          let advice = `建議重新瀏覽五十音與禮貌體變化模擬器，再挑戰一次。`;
+          if (currentScore >= 7) advice = `太棒了！你已掌握日語基礎五十音、禮貌體時態與日常必備句型。`;
+          else if (currentScore >= 5) advice = `基礎很不錯！建議特別留意イ形容詞「いい」例外變化與常用助詞搭配。`;
+
+          qArea.innerHTML = `
+            <div class="washi-card" style="background-color: var(--background);">
+              <span class="zh-label">綜合實力成績</span>
+              <span class="metric-val">${currentScore} / ${total} 題答對</span>
+              <p class="prose">${advice}</p>
+            </div>
+          `;
+        }
+        if (fbEl) fbEl.style.display = `none`;
+        if (nextBtn) {
+          nextBtn.disabled = true;
+          nextBtn.textContent = `已完成`;
+        }
+        if (appState.bestQuizScore === null || currentScore > appState.bestQuizScore) {
+          appState.bestQuizScore = currentScore;
+          updateTelemetry();
+          persistState();
+        }
+        return;
+      }
+
+      const item = FINAL_QUIZ[idx];
+      const chosenIdx = appState.quizAnswers[idx];
+      const hasAnswered = typeof chosenIdx === `number`;
+
+      if (stepLabel) stepLabel.textContent = `第 ${idx + 1} / ${total} 題`;
+      if (fillEl) fillEl.style.width = `${((idx + 1) / total) * 100}%`;
+
+      if (qArea) {
+        const optsHtml = item.options.map(function(opt, oIdx) {
+          let cls = `btn quiz-option`;
+          if (hasAnswered) {
+            if (oIdx === item.answer) cls += ` is-correct-choice`;
+            else if (oIdx === chosenIdx) cls += ` is-wrong-choice`;
+          }
+          return `<button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="answerQuizQuestion(${oIdx})">${opt}</button>`;
+        }).join(``);
+
+        qArea.innerHTML = `
+          <h3 class="block-title" id="quiz-question-text" style="margin-bottom: var(--space-md);">${item.q}</h3>
+          <div class="quiz-options-grid" id="quiz-options-grid">${optsHtml}</div>
+        `;
+      }
+
+      if (fbEl) {
+        if (hasAnswered) {
+          const isCorrect = chosenIdx === item.answer;
+          fbEl.style.display = `block`;
+          fbEl.className = `feedback-msg ${isCorrect ? `is-correct` : `is-wrong`}`;
+          fbEl.textContent = `${isCorrect ? `正確！` : `答錯了。`} ${item.explain}`;
+        } else {
+          fbEl.style.display = `none`;
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = !hasAnswered;
+        nextBtn.textContent = idx === total - 1 ? `查看成績` : `下一題`;
+      }
+    }
+
+    function answerQuizQuestion(oIdx) {
+      if (typeof appState.quizAnswers[appState.quizIndex] === `number`) return;
+      appState.quizAnswers[appState.quizIndex] = oIdx;
+      renderQuiz();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex < FINAL_QUIZ.length) {
+        appState.quizIndex++;
+        renderQuiz();
+      }
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizAnswers = [];
+      renderQuiz();
+    }
+
+    /* =========================================================================
+       8. INITIALIZATION
+       ========================================================================= */
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function initApp() {
+      await restoreSavedState();
+
+      /* Apply restored script & category button states */
+      setKanaScript(appState.kanaScript);
+      setKanaCategory(appState.kanaCategory);
+      renderKanaDetail();
+      renderKanaDrill();
+
+      populateWordSelect();
+      renderConjugation();
+
+      renderPatternList();
+      renderPatternStage();
+      renderDialogueLines(-1);
+
+      renderVocabGrid();
+      renderQuiz();
+      updateTelemetry();
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
