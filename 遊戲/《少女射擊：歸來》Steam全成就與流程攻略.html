@@ -1,0 +1,3208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="riso">
+  <title>《少女射擊：歸來》Steam 全成就白金路線與通關控制台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,700;0,800;0,900;1,900&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Riso Style Tokens */
+      --background: #f7f3ea;
+      --surface-container-low: #ffffff;
+      --surface-container: #efe8d8;
+      --surface-container-high: #fff8b3;
+
+      --on-surface: #1d2a5a;
+      --on-surface-variant: #3d4775;
+
+      --outline: #1d2a5a;
+      --outline-variant: #c3c6d9;
+
+      --primary: #006aa8;
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;
+      --tertiary: #d00074;
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      --data-1: #0078bf;
+      --data-2: #d00074;
+      --data-3: #1d2a5a;
+      --data-4: #d9531e;
+      --data-context: #b4b8cc;
+
+      /* Fonts (Noto Sans TC first for CJK) */
+      --font-headline: 'Noto Sans TC', 'Archivo', sans-serif;
+      --font-body: 'Noto Sans TC', 'Work Sans', sans-serif;
+      --font-label: 'Space Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Riso Effects */
+      --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --ink-border-thin: 1px solid var(--outline-variant);
+      --offset-pink: 5px 5px 0 var(--secondary);
+      --offset-blue: 5px 5px 0 var(--primary);
+      --offset-sm: 3px 3px 0 var(--primary);
+      --offset-sm-pink: 3px 3px 0 var(--secondary);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #0f766e;
+      --on-positive: #ffffff;
+      --positive-bg: #dff7f3;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --focus: #006aa8;
+
+      /* Dashboard Type Scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.5625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .misregister {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+      letter-spacing: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+      letter-spacing: 0;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .stamp--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline);
+    }
+
+    .stamp--pink {
+      background: var(--secondary);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline);
+    }
+
+    .stamp--outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+    }
+
+    .stamp--done {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    /* Ink Blocks */
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+    }
+
+    .ink-block--blue {
+      box-shadow: var(--offset-blue);
+    }
+
+    .ink-block--yellow {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    .ink-block--flat {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm);
+      padding: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+      background: var(--surface-container);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn--primary {
+      background: var(--secondary);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn--primary:hover:not(:disabled) {
+      background: var(--secondary);
+      filter: brightness(1.04);
+    }
+
+    .btn--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn--yellow:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+
+    .btn--active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    .btn--active:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 2px 2px 0 var(--secondary);
+    }
+
+    .btn--danger {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--error);
+      box-shadow: 3px 3px 0 var(--error);
+    }
+
+    .btn--sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Header */
+    .hero-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      border-bottom: var(--ink-border);
+      padding-bottom: var(--space-lg);
+    }
+
+    .hero-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .status-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      min-height: 1.2em;
+      font-weight: 700;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kpi-card:nth-child(even) {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.25rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Section Divider */
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: var(--ink-border);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Phase Selector Tabs */
+    .phase-rail {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .phase-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-sm);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .phase-tab:hover {
+      background: var(--surface-container);
+      transform: translate(1px, 1px);
+    }
+
+    .phase-tab--active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    .phase-tab--active:hover {
+      background: var(--primary);
+    }
+
+    .phase-tab__num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .phase-tab__name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+
+    .phase-tab__meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      opacity: 0.85;
+    }
+
+    /* Step Pills Strip */
+    .step-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .step-pill:hover {
+      background: var(--surface-container);
+    }
+
+    .step-pill--active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm);
+    }
+
+    .step-pill--done {
+      border-color: var(--positive);
+    }
+
+    .step-pill__dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container-low);
+      flex-shrink: 0;
+    }
+
+    .step-pill--done .step-pill__dot {
+      background: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Roadmap Workspace (2-column asymmetric) */
+    .roadmap-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .callout-box {
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--surface-container);
+    }
+
+    .callout-box--warning {
+      background: var(--surface-container-high);
+      border-left: 6px solid var(--error);
+    }
+
+    .callout-box--action {
+      background: var(--surface-container-low);
+      border-left: 6px solid var(--primary);
+    }
+
+    .action-list {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Stat Target Bars */
+    .stat-bars {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .stat-chip {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .stat-chip__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    .stat-chip__val {
+      font-family: var(--font-label);
+      color: var(--primary);
+    }
+
+    .stat-chip__bar {
+      height: 8px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-full);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-chip__fill {
+      height: 100%;
+      background: var(--data-1);
+    }
+
+    .stat-chip__fill--warn {
+      background: var(--data-2);
+    }
+
+    /* Dialogue Checklist */
+    .dialogue-wrap {
+      margin-top: var(--space-md);
+      border-top: var(--ink-border);
+      padding-top: var(--space-md);
+    }
+
+    .dialogue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .dialogue-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      text-align: left;
+      width: 100%;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .dialogue-item:hover {
+      background: var(--surface-container);
+    }
+
+    .dialogue-item--checked {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+
+    .dialogue-item__idx {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    .dialogue-item--checked .dialogue-item__idx {
+      background: var(--positive);
+    }
+
+    /* Achievement Mini List in Step Inspector */
+    .mini-ach-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .mini-ach-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+
+    .mini-ach-card--unlocked {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+
+    /* Achievement Section Controls */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+      margin-bottom: var(--space-md);
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .input-field, .select-field {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      width: 100%;
+    }
+
+    .select-field {
+      padding-right: var(--space-xl);
+    }
+
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Achievements Master-Detail Layout */
+    .ach-explorer {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .ach-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--offset-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .ach-card:hover {
+      transform: translate(1px, 1px);
+      background: var(--surface-container);
+    }
+
+    .ach-card--selected {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-pink);
+    }
+
+    .ach-card--unlocked {
+      border-color: var(--positive);
+    }
+
+    .ach-card__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .ach-card__title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .ach-card__desc {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .ach-detail-panel {
+      position: sticky;
+      top: var(--space-lg);
+    }
+
+    /* Toolkit Section (Titles + Girls Matrix) */
+    .toolkit-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .title-group-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .answer-seq {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .answer-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 64px;
+      padding: var(--space-sm);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-weight: 700;
+    }
+
+    .answer-node--L { background: var(--surface-container-low); }
+    .answer-node--M { background: var(--surface-container-high); }
+    .answer-node--R { background: var(--secondary); color: var(--on-primary-container); }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--ink-border);
+      background: var(--surface-container);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--ink-border-thin);
+      vertical-align: top;
+    }
+
+    tbody tr:hover {
+      background: var(--surface-container);
+    }
+
+    .row-highlight {
+      background: var(--surface-container-high);
+    }
+
+    .num-pos { color: var(--positive); font-family: var(--font-label); font-weight: 700; }
+    .num-neg { color: var(--error); font-family: var(--font-label); font-weight: 700; }
+    .num-zero { color: var(--on-surface-variant); font-family: var(--font-label); }
+
+    /* Container Query Card */
+    .card-wrapper { container-type: inline-size; }
+    .card-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    @container (min-width: 560px) {
+      .card-split {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    /* Footer */
+    .sources-footer {
+      border-top: var(--ink-border);
+      padding-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .phase-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .roadmap-workspace { grid-template-columns: minmax(0, 1fr); }
+      .ach-explorer { grid-template-columns: minmax(0, 1fr); }
+      .ach-detail-panel { position: static; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .hero-header { grid-template-columns: minmax(0, 1fr); }
+      .hero-actions { align-items: flex-start; }
+      .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+      .phase-rail { grid-template-columns: minmax(0, 1fr); }
+      .stat-bars { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER -->
+    <header class="hero-header">
+      <div>
+        <div class="btn-row" style="margin-bottom: var(--space-sm);">
+          <span class="stamp">STEAM 100% PLATINUM CONSOLE</span>
+          <span class="stamp stamp--yellow">GAL*GUN RETURNS • 少女射擊：歸來</span>
+        </div>
+        <h1 class="misregister">《少女射擊：歸來》Steam 全成就白金攻略控制台</h1>
+        <p class="hero-lede">
+          整合「五階段最速白金路線」、互動式「逐步操作與防錯提醒器」、41 項「Steam 全成就篩選與詳解」、80 項「稱號問卷組合」，以及 68 位女學生的「出沒關卡與心動屬性速查庫」。所有進度會自動儲存，隨時接著上次進度破關。
+        </p>
+      </div>
+      <div class="hero-actions">
+        <div class="btn-row">
+          <button type="button" class="btn btn--yellow" onclick="exportProgress()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            匯出進度報告
+          </button>
+          <button type="button" class="btn btn--danger" id="btn-reset-all" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            重置所有進度
+          </button>
+        </div>
+        <div class="status-note" id="save-status" aria-live="polite">系統就緒 • 勾選成就或步驟將自動儲存</div>
+      </div>
+    </header>
+
+    <!-- HERO KPI ROW -->
+    <section aria-label="白金總覽指標">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">STEAM 成就進度</span>
+          <div class="kpi-value" id="kpi-ach-count">0 / 41</div>
+          <span class="kpi-sub" id="kpi-ach-pct">完成度 0% • 距離白金尚餘 41 項</span>
+          <div class="progress-track"><div class="progress-fill" id="kpi-ach-bar" style="width: 0%;"></div></div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">白金路線步驟進度</span>
+          <div class="kpi-value" id="kpi-step-count">0 / 16</div>
+          <span class="kpi-sub" id="kpi-step-phase">目前檢視：階段一・四女主雙結局</span>
+          <div class="progress-track"><div class="progress-fill" id="kpi-step-bar" style="width: 0%;"></div></div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">80 稱號組別制霸</span>
+          <div class="kpi-value" id="kpi-title-count">0 / 8 組</div>
+          <span class="kpi-sub" id="kpi-title-sub">已取得約 0 / 80 個稱號</span>
+          <div class="progress-track"><div class="progress-fill" id="kpi-title-bar" style="width: 0%;"></div></div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">女學生檔案追蹤 (3★)</span>
+          <div class="kpi-value" id="kpi-girl-count">0 / 68</div>
+          <span class="kpi-sub">無需全服裝 • 單輪心動 3 次即收錄</span>
+          <div class="progress-track"><div class="progress-fill" id="kpi-girl-bar" style="width: 0%;"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: FASTEST 100% PLATINUM ROADMAP & STEP SWITCHER -->
+    <section aria-labelledby="sec-roadmap-title">
+      <div class="section-header-row">
+        <div>
+          <span class="stamp">PHASE 01–05 • 最速白金路線與逐步導航</span>
+          <h2 class="section-title" id="sec-roadmap-title" style="margin-top: var(--space-xs);">
+            五階段最速白金路線 &amp; 下一步注意事項切換器
+          </h2>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn--sm" id="btn-prev-step" onclick="navigateStep(-1)">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            上一步
+          </button>
+          <button type="button" class="btn btn--primary btn--sm" id="btn-next-step" onclick="navigateStep(1)">
+            下一步
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Phase Selector -->
+      <div class="phase-rail" id="phase-rail" role="tablist" aria-label="白金階段選擇"></div>
+
+      <!-- Steps within selected Phase -->
+      <div class="step-strip" id="step-strip" role="tablist" aria-label="目前階段步驟選擇"></div>
+
+      <!-- Active Step Workspace -->
+      <div class="roadmap-workspace">
+        <!-- Left Main Action & Warning Card -->
+        <div class="ink-block" id="step-main-panel">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Right Unlockable Achievements & Checklist Card -->
+        <div class="ink-block ink-block--blue" id="step-side-panel">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: COMPLETE STEAM ACHIEVEMENT EXPLORER -->
+    <section aria-labelledby="sec-ach-title">
+      <div class="section-header-row">
+        <div>
+          <span class="stamp stamp--pink">STEAM ACHIEVEMENTS • 41 項全成就百科</span>
+          <h2 class="section-title" id="sec-ach-title" style="margin-top: var(--space-xs);">
+            Steam 全成就列表、分類篩選與互動攻略詳解
+          </h2>
+        </div>
+        <span class="stamp stamp--outline" id="ach-filter-summary">顯示 41 / 41 項成就</span>
+      </div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="filter-toolbar">
+        <div class="field-group">
+          <label class="field-label" for="ach-search">搜尋成就名稱或攻略關鍵字（中／英文皆可）</label>
+          <input type="search" id="ach-search" class="input-field" placeholder="例如：Kaname、黑田、600,000、Speedster…" oninput="onAchFilterChange()">
+        </div>
+        <div class="field-group" style="max-width: 240px;">
+          <label class="field-label" for="ach-status-filter">解鎖狀態篩選</label>
+          <select id="ach-status-filter" class="select-field" onchange="onAchFilterChange()">
+            <option value="all">顯示全部成就</option>
+            <option value="locked">僅顯示尚未解鎖</option>
+            <option value="unlocked">僅顯示已解鎖</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Pills -->
+      <div class="cat-pills" id="ach-cat-pills" role="group" aria-label="成就分類篩選"></div>
+
+      <!-- Master-Detail Achievement Explorer -->
+      <div class="ach-explorer">
+        <div class="ach-grid" id="ach-grid"></div>
+        <aside class="ink-block ink-block--yellow ach-detail-panel" id="ach-detail-panel" aria-live="polite">
+          <!-- Selected achievement detail -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PRACTICAL TOOLKIT (80 TITLES & 68 GIRLS TRACKER) -->
+    <section aria-labelledby="sec-tool-title">
+      <div class="section-header-row">
+        <div>
+          <span class="stamp stamp--yellow">REFERENCE DATABASE • 稱號問卷與全女學生資料庫</span>
+          <h2 class="section-title" id="sec-tool-title" style="margin-top: var(--space-xs);">
+            實戰資料查詢庫：80 稱號問卷組合 &amp; 68 位女學生出沒屬性表
+          </h2>
+        </div>
+        <div class="toolkit-switch" role="group" aria-label="切換實戰工具">
+          <button type="button" class="btn btn--active" id="btn-tool-titles" onclick="switchToolkit('titles')">
+            <i data-lucide="award" aria-hidden="true"></i>
+            80 稱號問卷組合表
+          </button>
+          <button type="button" class="btn" id="btn-tool-girls" onclick="switchToolkit('girls')">
+            <i data-lucide="users" aria-hidden="true"></i>
+            68 位女學生出沒與屬性表
+          </button>
+        </div>
+      </div>
+
+      <!-- Tool A: 80 Titles -->
+      <div id="toolkit-titles-panel">
+        <div class="ink-block" style="margin-bottom: var(--space-lg);">
+          <div class="card-wrapper">
+            <div class="card-split">
+              <div>
+                <h3 class="subhead">如何穩定刷滿全 80 個稱號（Title Enthusiast）</h3>
+                <ul class="action-list">
+                  <li><strong>Step 1：</strong>於開場 8 題問卷中，嚴格按照下方選取組別的「左 (Left)／中 (Middle)／右 (Right)」順序作答。</li>
+                  <li><strong>Step 2：</strong>選擇 <strong>葵 (Aoi)</strong> 路線，且除了劇情強制觸發外，<strong>全程嚴禁使用自由心動模式 (Doki-Doki Mode)</strong>，以免女學生屬性變動破壞稱號判定。</li>
+                  <li><strong>Step 3：</strong>瞄準弱點打出「狂喜射擊 (Ecstasy Shot)」累積連擊分數（可連按暫停鍵爭取瞄準時間），務必在通關前達成 <strong>600,000+ PP</strong>（通常在 Stage 5-1 或 5-2 達成；若不足可在葵 (Aoi) 最終心動模式補刷）。高分過關即可一次解鎖該組別從 Rank G 到 Rank 神 (God) 的稱號！</li>
+                </ul>
+              </div>
+              <div class="callout-box callout-box--warning">
+                <strong>💡 社群玩家實測補充：</strong>
+                <p style="margin: var(--space-xs) 0 0 0;">
+                  稱號組別本質上與「屬性數值」掛鉤，因此同一組稱號也可能透過其他問卷組合達成（例如「完全無害 (Totally Harmless)」組別亦可由「左×6 + 右×2」觸發）。但採用下方 8 組經過實測驗證的標準問卷解答最不容易出錯。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="title-group-grid" id="title-group-grid"></div>
+        <div class="ink-block ink-block--blue" id="title-group-detail"></div>
+      </div>
+
+      <!-- Tool B: 68 Girls Database -->
+      <div id="toolkit-girls-panel" style="display: none;">
+        <div class="filter-toolbar">
+          <div class="field-group">
+            <label class="field-label" for="girl-search">搜尋女學生姓名或出沒關卡（中／英文皆可）</label>
+            <input type="search" id="girl-search" class="input-field" placeholder="例如：Mako、Miko、Hikaru、Pool、Library…" oninput="renderGirlsTable()">
+          </div>
+          <div class="field-group" style="max-width: 240px;">
+            <label class="field-label" for="girl-route-filter">依路線／罕見度篩選</label>
+            <select id="girl-route-filter" class="select-field" onchange="renderGirlsTable()">
+              <option value="all">顯示全部 68 位女學生</option>
+              <option value="rare">僅顯示特殊／罕見出沒角色</option>
+              <option value="kaname">野々宮かなめ (Kaname) 路線出沒</option>
+              <option value="akira">火吹晶 (Akira) 路線出沒</option>
+              <option value="kaoruko">櫻咲薫子 (Kaoruko) 路線出沒</option>
+              <option value="aoi">葵 (Aoi) 路線出沒</option>
+              <option value="uncollected">僅顯示尚未取得 3★ 檔案</option>
+            </select>
+          </div>
+          <div class="field-group" style="max-width: 240px;">
+            <label class="field-label" for="girl-sort">依心動屬性加成排序</label>
+            <select id="girl-sort" class="select-field" onchange="renderGirlsTable()">
+              <option value="name">依英文字母順序 (A–Z)</option>
+              <option value="int-desc">智力 (Intelligence) 由高到低</option>
+              <option value="ath-desc">運動 (Athleticism) 由高到低</option>
+              <option value="sty-desc">時髦 (Style) 由高到低</option>
+              <option value="lew-asc">色氣 (Lewdness) 扣最多優先（壓低色氣用）</option>
+              <option value="lew-desc">色氣 (Lewdness) 由高到低</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="callout-box callout-box--action" style="margin-bottom: var(--space-md);">
+          <strong>📌 檔案收集速查提示：</strong>
+          無需收集全部服裝！只要在單次通關或累積中讓女學生進入心動模式並取得 3 顆星（遊戲中將準星停留在女學生身上可查看目前是否已滿 3 顆銀／金星）即可解鎖檔案。特別注意 <strong>黑田真子 (Mako Kuroda)</strong>、<strong>黑田美子 (Miko Kuroda)</strong>，以及僅出現於泳池/葵路線的 <strong>高坂光 (Hikaru Kosaka)</strong> 與 <strong>蘆原明夢 (Meimu Ashihara)</strong>。
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>3★ 已收錄</th>
+                <th>女學生姓名</th>
+                <th>智力<br>(Int)</th>
+                <th>運動<br>(Ath)</th>
+                <th>時髦<br>(Sty)</th>
+                <th>色氣<br>(Lew)</th>
+                <th>各路線出沒關卡次數<br>(かなめ / 晶 / 薫子 / 葵)</th>
+                <th>主要登場關卡與特殊觸發備註</th>
+              </tr>
+            </thead>
+            <tbody id="girls-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="sources-footer">
+      <div>
+        <strong>資料來源：</strong>GamePretty《Gal*Gun Returns: All Achievements Guide》、《How to Earn All the Titles to Your Collection》、《Stat Change Reference List》，以及 Steam Community 社群指南《All True Endings》（Flying Fox）、《Gal*Gun Returns Almanac》（JafJaF）、《How to earn all the Titles to your collection》（MP83）與《GalGun Girls By Location》出沒關卡統計表。
+      </div>
+      <div>
+        <strong>系統規範：</strong>所有角色名稱、對話與選項皆採繁體中文與英文對照呈現。
+      </div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA DEFINITIONS (Strictly grounded in source material, backtick strings)
+       ========================================================================= */
+
+    const ACHIEVEMENTS = [
+      // Kaname Route (5)
+      {
+        id: `ach_kaname_bookworm`,
+        nameZh: `超級書蟲`,
+        nameEn: `Super Bookworm`,
+        category: `minigame`,
+        categoryLabel: `小遊戲與熱戀類`,
+        phaseId: `phase1`,
+        stepId: `p1_kaname_true`,
+        desc: `在野々宮かなめ (Kaname) 路線的圖書館事件 (Library Event) 中獲得完美評價 (Perfect)。`,
+        tips: `若在事件中不小心失誤或受到傷害，請立刻打開暫停選單選擇「重試此區域 (Retry Area)」，即可無痛重刷直到取得 Perfect。`
+      },
+      {
+        id: `ach_kaname_hunter`,
+        nameZh: `超級怪物獵人`,
+        nameEn: `Super Monster Hunter`,
+        category: `minigame`,
+        categoryLabel: `小遊戲與熱戀類`,
+        phaseId: `phase1`,
+        stepId: `p1_kaname_true`,
+        desc: `在野々宮かなめ (Kaname) 路線的植物怪物頭目戰中獲得完美評價 (Perfect)。`,
+        tips: `此事件同時是野々宮かなめ (Kaname) 真結局的關鍵條件（需達 Excellent 或以上，建議直接拚 Perfect 一次解鎖）。注意：刷好結局 (Good Ending) 時則務必「不要」拿 Excellent 以上！`
+      },
+      {
+        id: `ach_kaname_lovey`,
+        nameZh: `熱戀かなめ`,
+        nameEn: `Lovey-Dovey Kaname`,
+        category: `minigame`,
+        categoryLabel: `小遊戲與熱戀類`,
+        phaseId: `phase1`,
+        stepId: `p1_kaname_true`,
+        desc: `在野々宮かなめ (Kaname) 的最終心動模式 (Final Doki-Doki) 中達到 200% 心動分數。`,
+        tips: `非常簡單，在最終心動模式時持續連射撫摸直到達成 200% 並跳出成就即可。若前面小遊戲有失誤，200% 也能補償真結局門檻。`
+      },
+      {
+        id: `ach_kaname_good`,
+        nameZh: `かなめ・好結局`,
+        nameEn: `Kaname – Good Ending`,
+        category: `ending`,
+        categoryLabel: `結局類`,
+        phaseId: `phase1`,
+        stepId: `p1_kaname_good`,
+        desc: `達成野々宮かなめ (Kaname) 的好結局 (Good Ending)。`,
+        tips: `防錯提醒：許多玩家因為全事件都追求 Perfect 反而只進了真結局！要穩定拿好結局，請在 Stage 3 植物怪物事件中刻意「不要」取得 Excellent 或以上評價（例如故意放水拿普通/及格評價即可）。`
+      },
+      {
+        id: `ach_kaname_true`,
+        nameZh: `かなめ・真結局`,
+        nameEn: `Kaname – True Ending`,
+        category: `ending`,
+        categoryLabel: `結局類`,
+        phaseId: `phase1`,
+        stepId: `p1_kaname_true`,
+        desc: `達成野々宮かなめ (Kaname) 的真結局 (True Ending)。`,
+        tips: `需滿足屬性目標（智力 90+、運動 90+、時髦 50–60、色氣 10 以下）、Stage 3 植物怪物達 Excellent 以上，並選對全部真結局劇情對話。最終心動建議刷到 200% 以防萬一。`
+      },
+
+      // Akira Route (5)
+      {
+        id: `ach_akira_trainer`,
+        nameZh: `超級教練`,
+        nameEn: `Super Trainer`,
+        category: `minigame`,
+        categoryLabel: `小遊戲與熱戀類`,
+        phaseId: `phase1`,
+        stepId: `p1_akira_true`,
+        desc: `在火吹晶 (Akira) 路線的泳池畔事件 (Poolside Event) 中獲得完美分數 (Perfect)。`,
+        tips: `只要失誤或被打中，立刻透過暫停選單重試區域即可。`
+      },
+      {
+        id: `ach_akira_bully`,
+        nameZh: `超級惡霸`,
+        nameEn: `Super Bully`,
+        category: `minigame`,
+        categoryLabel: `小遊戲與熱戀類`,
+        phaseId: `phase1`,
+        stepId: `p1_akira_true`,
+        desc: `在火吹晶 (Akira) 路線的屋頂事件 (Rooftop Event) 中獲得完美分數 (Perfect)。`,
+        tips: `此關卡的 Perfect/Excellent 同時是解鎖火吹晶 (Akira) 真結局的必要條件。`
+      },
+      {
+        id: `ach_akira_lovey`,
+        nameZh: `熱戀晶`,
+        nameEn: `Lovey-Dovey Akira`,
+        category: `minigame`,
+        categoryLabel: `小遊戲與熱戀類`,
+        phaseId: `phase1`,
+        stepId: `p1_akira_true`,
+        desc: `在火吹晶 (Akira) 的最終心動模式中達到 200% 心動分數。`,
+        tips: `狂點射擊直到畫面跳出 200% 與成就通知為止。`
+      },
+      {
+        id: `ach_akira_good`,
+        nameZh: `晶・好結局`,
+        nameEn: `Akira – Good Ending`,
+        category: `ending`,
+        categoryLabel: `結局類`,
+        phaseId: `phase1`,
+        stepId: `p1_akira_good`,
+        desc: `達成火吹晶 (Akira) 的好結局 (Good Ending)。`,
+        tips: `防錯提醒：部分玩家反映就算屬性不完全吻合也容易進真結局！最保險的做法是在 Stage 3 屋頂事件中故意不拿 Excellent 以上評價，即可確實進入好結局。`
+      },
+      {
+        id: `ach_akira_true`,
+        nameZh: `晶・真結局`,
+        nameEn: `Akira – True Ending`,
+        category: `ending`,
+        categoryLabel: `結局類`,
+        phaseId: `phase1`,
+        stepId: `p1_akira_true`,
+        desc: `達成火吹晶 (Akira) 的真結局 (True Ending)。`,
+        tips: `需滿足屬性目標（運動 90+、智力 50–60、色氣 10 以下）、Stage 3 屋頂事件達 Excellent 以上，並依序選擇正確對話。`
+      },
+
+      // Kaoruko Route (5)
+      {
+        id: `ach_kaoruko_model`,
+        nameZh: `超級模特兒`,
+        nameEn: `Super Model`,
+        category: `minigame`,
+        categoryLabel: `小遊戲與熱戀類`,
+        phaseId: `phase1`,
+        stepId: `p1_kaoruko_true`,
+        desc: `在櫻咲薫子 (Kaoruko) 路線的繪畫事件 (Painting Event) 中獲得完美分數 (Perfect)。`,
+        tips: `真結局需要美術小遊戲達到 Great 或 Perfect；失誤時可立即於暫停選單重試區域。`
+      },
+      {
+        id: `ach_kaoruko_escape`,
+        nameZh: `超級逃脫專家`,
+        nameEn: `Super Escape Artist`,
+        category: `minigame`,
+        categoryLabel: `小遊戲與熱戀類`,
+        phaseId: `phase1`,
+        stepId: `p1_kaoruko_true`,
+        desc: `在櫻咲薫子 (Kaoruko) 路線的直升機逃脫事件 (Helicopter Event) 中獲得完美分數 (Perfect)。`,
+        tips: `同樣建議若失誤就用暫停選單重試，一輪完美拿齊小遊戲成就。`
+      },
+      {
+        id: `ach_kaoruko_lovey`,
+        nameZh: `熱戀薫子`,
+        nameEn: `Lovey-Dovey Kaoruko`,
+        category: `minigame`,
+        categoryLabel: `小遊戲與熱戀類`,
+        phaseId: `phase1`,
+        stepId: `p1_kaoruko_true`,
+        desc: `在櫻咲薫子 (Kaoruko) 的最終心動模式中達到 200% 心動分數。`,
+        tips: `持續連射直到 200% 達標。`
+      },
+      {
+        id: `ach_kaoruko_good`,
+        nameZh: `薫子・好結局`,
+        nameEn: `Kaoruko – Good Ending`,
+        category: `ending`,
+        categoryLabel: `結局類`,
+        phaseId: `phase1`,
+        stepId: `p1_kaoruko_good`,
+        desc: `達成櫻咲薫子 (Kaoruko) 的好結局 (Good Ending)。`,
+        tips: `於 Stage 3 事件不拿 Excellent 以上評價，或略過部分真結局對話／屬性門檻，即可順利取得好結局。`
+      },
+      {
+        id: `ach_kaoruko_true`,
+        nameZh: `薫子・真結局`,
+        nameEn: `Kaoruko – True Ending`,
+        category: `ending`,
+        categoryLabel: `結局類`,
+        phaseId: `phase1`,
+        stepId: `p1_kaoruko_true`,
+        desc: `達成櫻咲薫子 (Kaoruko) 的真結局 (True Ending)。`,
+        tips: `需滿足屬性目標（時髦約 90、智力約 80、色氣 50 以下且 20–25 最佳），美術小遊戲拿 Great 或 Perfect，所有小遊戲盡可能滿分。`
+      },
+
+      // Aoi Route (5)
+      {
+        id: `ach_aoi_composer`,
+        nameZh: `超級作曲家`,
+        nameEn: `Super Composer`,
+        category: `minigame`,
+        categoryLabel: `小遊戲與熱戀類`,
+        phaseId: `phase1`,
+        stepId: `p1_aoi_true`,
+        desc: `在葵 (Aoi) 路線的作詞事件 (Lyric-Writing Event) 中獲得完美分數 (Perfect)。`,
+        tips: `在 Stage 2 作詞小遊戲照著正確歌詞選出『火花四濺』 (sparks fly) 等 9 個詞彙即可輕鬆 Perfect，還能讓 Stage 3 演唱會更簡單！`
+      },
+      {
+        id: `ach_aoi_producer`,
+        nameZh: `超級製作人`,
+        nameEn: `Super Producer`,
+        category: `minigame`,
+        categoryLabel: `小遊戲與熱戀類`,
+        phaseId: `phase1`,
+        stepId: `p1_aoi_true`,
+        desc: `在葵 (Aoi) 路線的演唱會事件 (Concert Event) 中獲得完美分數 (Perfect)。`,
+        tips: `專注應對畫面上的 Boo 與 Yeah 圖示節奏。此事件完美／Excellent 以上也是葵 (Aoi) 真結局的必要條件。`
+      },
+      {
+        id: `ach_aoi_lovey`,
+        nameZh: `熱戀葵`,
+        nameEn: `Lovey-Dovey Aoi`,
+        category: `minigame`,
+        categoryLabel: `小遊戲與熱戀類`,
+        phaseId: `phase1`,
+        stepId: `p1_aoi_true`,
+        desc: `在葵 (Aoi) 的最終心動模式中達到 200% 心動分數。`,
+        tips: `連射刷滿 200% 即可。注意若本輪同時要衝 600,000+ PP，可在分數達標前多留一點時間於最終心動模式補分。`
+      },
+      {
+        id: `ach_aoi_good`,
+        nameZh: `葵・好結局`,
+        nameEn: `Aoi – Good Ending`,
+        category: `ending`,
+        categoryLabel: `結局類`,
+        phaseId: `phase1`,
+        stepId: `p1_aoi_good`,
+        desc: `達成葵 (Aoi) 的好結局 (Good Ending)。`,
+        tips: `於 Stage 3 演唱會事件刻意不取得 Excellent 以上評價即可安全通往好結局。`
+      },
+      {
+        id: `ach_aoi_true`,
+        nameZh: `葵・真結局`,
+        nameEn: `Aoi – True Ending`,
+        category: `ending`,
+        categoryLabel: `結局類`,
+        phaseId: `phase1`,
+        stepId: `p1_aoi_true`,
+        desc: `達成葵 (Aoi) 的真結局 (True Ending)。`,
+        tips: `屬性目標（智力約 40–50、運動 90+、時髦 90+、色氣約 50），Stage 2 作詞 Excellent 以上、Stage 3 演唱會 Excellent 以上，並選對全部 18 句對話。`
+      },
+
+      // Ranks (3)
+      {
+        id: `ach_rank_s`,
+        nameZh: `S 級評價`,
+        nameEn: `Rank S`,
+        category: `rank`,
+        categoryLabel: `評價等級類`,
+        phaseId: `phase1`,
+        stepId: `p1_aoi_true`,
+        desc: `在通關結算時取得 S 級 (S Rank) 評價。`,
+        tips: `在衝刺神級評價 (Godlike) 600,000+ 分的過程中會自然同步解鎖。`
+      },
+      {
+        id: `ach_rank_ss`,
+        nameZh: `SS 級評價`,
+        nameEn: `Rank SS`,
+        category: `rank`,
+        categoryLabel: `評價等級類`,
+        phaseId: `phase1`,
+        stepId: `p1_aoi_true`,
+        desc: `在通關結算時取得 SS 級 (SS Rank) 評價。`,
+        tips: `多利用弱點一擊「狂喜射擊 (Ecstasy Shot)」取代普通射擊與自由心動模式，即可輕鬆拉高結算分數。`
+      },
+      {
+        id: `ach_rank_godlike`,
+        nameZh: `神級評價`,
+        nameEn: `Godlike`,
+        category: `rank`,
+        categoryLabel: `評價等級類`,
+        phaseId: `phase1`,
+        stepId: `p1_aoi_true`,
+        desc: `在通關結算時取得 神 (God) 級評價。`,
+        tips: `必須達成至少 600,000 分以上。強烈建議走葵 (Aoi) 路線、不使用心動模式（改以狂喜射擊為主），可在 Stage 5-1 或 5-2 達標，配合稱號輪一起刷最省時。`
+      },
+
+      // Titles (1)
+      {
+        id: `ach_titles`,
+        nameZh: `稱號狂熱者`,
+        nameEn: `Title Enthusiast`,
+        category: `title`,
+        categoryLabel: `稱號類`,
+        phaseId: `phase4`,
+        stepId: `p4_title_runs`,
+        desc: `收集遊戲中的全部 80 個稱號 (All Titles)。`,
+        tips: `極重要：8 組稱號各有對應的開場問卷回答組合，且每輪務必走葵 (Aoi) 路線、全程不使用自由心動模式，並打滿 600,000+ PP 分數取得該組全部 G～神 級稱號。`
+      },
+
+      // Profiles (5)
+      {
+        id: `ach_prof_1st`,
+        nameZh: `一年級的秘密`,
+        nameEn: `1st Years' Secrets`,
+        category: `profile`,
+        categoryLabel: `檔案收集類`,
+        phaseId: `phase3`,
+        stepId: `p3_cleanup`,
+        desc: `收集所有一年級女學生的個人檔案。`,
+        tips: `不需收集全服裝！只要對每位女學生累積發動 3 次心動模式（遊戲中準星懸停顯示 3 顆星）即可解鎖檔案。`
+      },
+      {
+        id: `ach_prof_2nd`,
+        nameZh: `二年級的秘密`,
+        nameEn: `2nd Years' Secrets`,
+        category: `profile`,
+        categoryLabel: `檔案收集類`,
+        phaseId: `phase3`,
+        stepId: `p3_cleanup`,
+        desc: `收集所有二年級女學生的個人檔案。`,
+        tips: `可搭配下方「68 位女學生出沒屬性表」確認哪些角色還沒湊齊 3 顆星。`
+      },
+      {
+        id: `ach_prof_3rd`,
+        nameZh: `三年級的秘密`,
+        nameEn: `3rd Years' Secrets`,
+        category: `profile`,
+        categoryLabel: `檔案收集類`,
+        phaseId: `phase3`,
+        stepId: `p3_cleanup`,
+        desc: `收集所有三年級女學生的個人檔案。`,
+        tips: `大多數三年級學生在四條路線都會反覆出現，唯獨少數如高坂光 (Hikaru Kosaka) 與蘆原明夢 (Meimu Ashihara) 僅限火吹晶 (Akira) 泳池與葵 (Aoi) 路線登場。`
+      },
+      {
+        id: `ach_prof_special`,
+        nameZh: `特別人物的秘密`,
+        nameEn: `Special Secrets`,
+        category: `profile`,
+        categoryLabel: `檔案收集類`,
+        phaseId: `phase3`,
+        stepId: `p3_kuroda`,
+        desc: `收集所有特別人物 (Other Profiles) 的個人檔案。`,
+        tips: `最大難點是黑田真子 (Mako Kuroda) 與黑田美子 (Miko Kuroda) 等特殊條件登場角色！例如黑田美子 (Miko Kuroda) 在野々宮かなめ (Kaname) 路線更衣室需觸發左岔路 (Left Fork)，或於櫻花大道 (Sakura Road)／2樓主樓梯 (2F Main Staircase) 尋找。`
+      },
+      {
+        id: `ach_prof_all`,
+        nameZh: `檔案全制霸`,
+        nameEn: `Profile Completionist`,
+        category: `profile`,
+        categoryLabel: `檔案收集類`,
+        phaseId: `phase3`,
+        stepId: `p3_cleanup`,
+        desc: `收集全遊戲所有女學生的個人檔案。`,
+        tips: `集齊一年級、二年級、三年級與特別人物檔案後自動解鎖。`
+      },
+
+      // Doki Doki Carnival (4)
+      {
+        id: `ach_ddc_all`,
+        nameZh: `DDC・全路線`,
+        nameEn: `DDC – All Routes`,
+        category: `ddc`,
+        categoryLabel: `DDC 心動嘉年華類`,
+        phaseId: `phase2`,
+        stepId: `p2_ddc_routes`,
+        desc: `在心動嘉年華模式 (Doki Doki Carnival) 中至少完成過每一個關卡。`,
+        tips: `已經通關過的 DDC 關卡會標記一顆星號，挑沒有星號的關卡打完即可。`
+      },
+      {
+        id: `ach_ddc_patako`,
+        nameZh: `DDC・帕塔子路線`,
+        nameEn: `DDC – Patako Route`,
+        category: `ddc`,
+        categoryLabel: `DDC 心動嘉年華類`,
+        phaseId: `phase2`,
+        stepId: `p2_ddc_angels`,
+        desc: `在心動嘉年華模式結束時選擇帕塔子 (Patako) 路線。`,
+        tips: `通關一輪 DDC 並在結尾分歧點選擇帕塔子 (Patako) 即可。`
+      },
+      {
+        id: `ach_ddc_ekoro`,
+        nameZh: `DDC・艾可蘿路線`,
+        nameEn: `DDC – Ekoro Route`,
+        category: `ddc`,
+        categoryLabel: `DDC 心動嘉年華類`,
+        phaseId: `phase2`,
+        stepId: `p2_ddc_angels`,
+        desc: `在心動嘉年華模式結束時選擇艾可蘿 (Ekoro) 路線。`,
+        tips: `通關另一輪 DDC 並在結尾分歧點選擇艾可蘿 (Ekoro) 即可。`
+      },
+      {
+        id: `ach_ddc_both`,
+        nameZh: `DDC・帕塔子與艾可蘿路線`,
+        nameEn: `DDC – Patako & Ekoro Route`,
+        category: `ddc`,
+        categoryLabel: `DDC 心動嘉年華類`,
+        phaseId: `phase2`,
+        stepId: `p2_ddc_god`,
+        desc: `在心動嘉年華模式達成神級 (God) 評價並選擇雙天使路線。`,
+        tips: `核心技巧：在 DDC 關卡分支中「永遠優先選擇較低等級 (Lower Level) 的關卡」！因為低難度關卡的女學生人數反而較多，更容易刷出高分達成 神 (God) 級評價。`
+      },
+
+      // Score Attack (7)
+      {
+        id: `ach_sa_combo`,
+        nameZh: `狂喜連擊大師`,
+        nameEn: `Ecstacy Combo Master`,
+        category: `scoreattack`,
+        categoryLabel: `Score Attack 類`,
+        phaseId: `phase5`,
+        stepId: `p5_sa_tricks`,
+        desc: `在任意 Score Attack 關卡或路線中達成 30 連擊 (Combo of 30)。`,
+        tips: `在不受傷的情況下連續打出 30 次狂喜射擊 (Ecstasy Shot) 即可（若中間失誤打歪或被擊中會斷連）。`
+      },
+      {
+        id: `ach_sa_speed`,
+        nameZh: `狂喜極速者`,
+        nameEn: `Ecstacy Speedster`,
+        category: `scoreattack`,
+        categoryLabel: `Score Attack 類`,
+        phaseId: `phase5`,
+        stepId: `p5_sa_tricks`,
+        desc: `在 Score Attack 中連續獲得 5 次速度紅利 (5 Speed Bonuses in a row)。`,
+        tips: `在「全路線混合 (Combined / All Routes)」的第一關「鞋櫃區 1 (Shoe Lockers 1)」開頭處最容易連續達成 5 次速度紅利，建議在此關卡反覆嘗試直到跳成就。`
+      },
+      {
+        id: `ach_sa_kaname`,
+        nameZh: `分數挑戰・かなめ路線`,
+        nameEn: `Score Attack – Kaname Route`,
+        category: `scoreattack`,
+        categoryLabel: `Score Attack 類`,
+        phaseId: `phase5`,
+        stepId: `p5_sa_routes`,
+        desc: `在 Score Attack 模式中通關野々宮かなめ (Kaname) 路線。`,
+        tips: `全路線通關成就「沒有」最低分數門檻，只要順利打完該路線即可解鎖。`
+      },
+      {
+        id: `ach_sa_akira`,
+        nameZh: `分數挑戰・晶路線`,
+        nameEn: `Score Attack – Akira Route`,
+        category: `scoreattack`,
+        categoryLabel: `Score Attack 類`,
+        phaseId: `phase5`,
+        stepId: `p5_sa_routes`,
+        desc: `在 Score Attack 模式中通關火吹晶 (Akira) 路線。`,
+        tips: `沒有特定分數要求，安心打完即可。`
+      },
+      {
+        id: `ach_sa_kaoruko`,
+        nameZh: `分數挑戰・薫子路線`,
+        nameEn: `Score Attack – Kaoruko Route`,
+        category: `scoreattack`,
+        categoryLabel: `Score Attack 類`,
+        phaseId: `phase5`,
+        stepId: `p5_sa_routes`,
+        desc: `在 Score Attack 模式中通關櫻咲薫子 (Kaoruko) 路線。`,
+        tips: `沒有特定分數要求，穩穩通關即可。`
+      },
+      {
+        id: `ach_sa_aoi`,
+        nameZh: `分數挑戰・葵路線`,
+        nameEn: `Score Attack – Aoi Route`,
+        category: `scoreattack`,
+        categoryLabel: `Score Attack 類`,
+        phaseId: `phase5`,
+        stepId: `p5_sa_routes`,
+        desc: `在 Score Attack 模式中通關葵 (Aoi) 路線。`,
+        tips: `沒有特定分數要求，通關即解鎖。`
+      },
+      {
+        id: `ach_sa_all`,
+        nameZh: `分數挑戰・全路線混合`,
+        nameEn: `Score Attack – All Routes`,
+        category: `scoreattack`,
+        categoryLabel: `Score Attack 類`,
+        phaseId: `phase5`,
+        stepId: `p5_sa_routes`,
+        desc: `在 Score Attack 模式中通關全路線混合模式 (Combined Route)。`,
+        tips: `此路線包含全部 36 個關卡區域，建議順便在第一關解鎖「狂喜極速者 (Ecstacy Speedster)」。`
+      },
+
+      // Master (1)
+      {
+        id: `ach_master`,
+        nameZh: `少女射擊大師`,
+        nameEn: `Gal*Gun Master`,
+        category: `master`,
+        categoryLabel: `白金總成就`,
+        phaseId: `phase5`,
+        stepId: `p5_platinum`,
+        desc: `解鎖《少女射擊：歸來》全部 40 項其他 Steam 成就。`,
+        tips: `完成前五大階段全部步驟後，即達成 Steam 100% 白金全制霸！`
+      }
+    ];
+
+    /* =========================================================================
+       5-PHASE PLATINUM ROADMAP & STEP-BY-STEP GUIDE
+       ========================================================================= */
+
+    const PHASES = [
+      { id: `phase1`, code: `PHASE 01`, name: `四女主雙結局與評價` },
+      { id: `phase2`, code: `PHASE 02`, name: `DDC 心動嘉年華` },
+      { id: `phase3`, code: `PHASE 03`, name: `全人物檔案收集` },
+      { id: `phase4`, code: `PHASE 04`, name: `全 80 稱號收集` },
+      { id: `phase5`, code: `PHASE 05`, name: `分數挑戰與白金` }
+    ];
+
+    const STEPS = [
+      // PHASE 1 (8 steps)
+      {
+        id: `p1_kaname_true`,
+        phaseId: `phase1`,
+        shortTitle: `1-1 かなめ (Kaname) 真結局`,
+        title: `野々宮かなめ (Kaname) — 真結局、小遊戲完美與熱戀 200%`,
+        subtitle: `重點：高智力 + 高運動、中等時髦、壓低色氣，Stage 3 植物怪物拿 Perfect`,
+        nextActions: [
+          `開場問卷盡量偏向「智力 (Intelligence)」與「運動 (Athleticism)」，避免選擇增加「色氣 (Lewdness)」的回答。`,
+          `Stage 2 圖書館事件：務必取得 Perfect（若失誤立即用暫停選單重試區域）。`,
+          `Stage 3 植物怪物頭目戰：務必取得 Excellent 或以上（建議拚 Perfect 以同步解鎖小遊戲成就）。`,
+          `對話選項嚴格按照下方真結局清單選擇，並在最終心動模式連射刷滿 200% 分數。`
+        ],
+        warnings: [
+          `若前面所有小遊戲皆達 Perfect，最終心動模式只需 100% 即可進真結局；但為了拿「熱戀かなめ (Lovey-Dovey Kaname)」成就，仍請務必刷到 200%（也能同時彌補屬性小誤差）。`,
+          `注意玩家實測補充：第 1 次心動模式後若出現選項，請選『抱歉』 (Sorry) 或正經選項，切勿選『天啊妳的腿真美』 (Damn you have nice legs) 以免色氣爆表。`
+        ],
+        stats: [
+          { label: `智力 (Intelligence)`, target: `90+`, pct: 95, warn: false },
+          { label: `運動 (Athleticism)`, target: `90+`, pct: 95, warn: false },
+          { label: `時髦 (Style)`, target: `50–60`, pct: 55, warn: false },
+          { label: `色氣 (Lewdness)`, target: `10 以下`, pct: 10, warn: true }
+        ],
+        dialogues: [
+          `『我的守護天使』 (My guardian angel)`,
+          `『那麼，妳覺得怎麼樣？』 (So, what do you think?)`,
+          `『今天體育課操爆我了』 (Gym kicked my ass today)`,
+          `『跑者的愉悅感』 (Runner's high)`,
+          `『哇啊，等一下』 (Whoa, hold on a sec)`,
+          `『任何容易閱讀的書都可以』 (Anything easy to read)`,
+          `『交給我吧！』 (You can count on me!)`,
+          `『妳完全誤會了』 (You've got it all wrong)`,
+          `『這到底是怎樣？！』 (What the hell?!)`,
+          `『我會打敗這東西的！』 (I'll beat this thing!)`,
+          `『妳幫了大忙呢』 (You're a big help)`,
+          `『妳冷靜下來了嗎？』 (Have you calmed down?)`,
+          `『大部分的事情我都還記得』 (I remember most things)`,
+          `『以前我們整天都在一起玩呢』 (How we'd play around all day)`,
+          `『明白了』 (Understood)`,
+          `『妳完全搞錯了』 (You got it all wrong)`,
+          `『我不能讓這種事發生！』 (I can't let this happen!)`,
+          `『是我』 (It's me)`
+        ],
+        unlocks: [`ach_kaname_bookworm`, `ach_kaname_hunter`, `ach_kaname_lovey`, `ach_kaname_true`]
+      },
+      {
+        id: `p1_kaname_good`,
+        phaseId: `phase1`,
+        shortTitle: `1-2 かなめ (Kaname) 好結局`,
+        title: `野々宮かなめ (Kaname) — 好結局 (Good Ending) 補完`,
+        subtitle: `重點：刻意不在 Stage 3 植物怪物戰取得 Excellent 以上評價`,
+        nextActions: [
+          `開啟新一輪野々宮かなめ (Kaname) 路線（或讀取 Stage 3 前的存檔節省時間）。`,
+          `在 Stage 3 植物怪物事件中刻意少打幾下或吃點傷害，確保評價「低於」Excellent（例如拿 Good 或更低）。`,
+          `順順通關並完成最終心動模式即可解鎖好結局。`
+        ],
+        warnings: [
+          `最常見踩雷點：因為習慣每個小遊戲都重試刷 Perfect，結果不管怎麼選都只會進真結局！刷好結局一定要在 Stage 3 頭目戰放水。`
+        ],
+        stats: null,
+        dialogues: null,
+        unlocks: [`ach_kaname_good`]
+      },
+      {
+        id: `p1_akira_true`,
+        phaseId: `phase1`,
+        shortTitle: `1-3 晶 (Akira) 真結局`,
+        title: `火吹晶 (Akira) — 真結局、泳池/屋頂完美與熱戀 200%`,
+        subtitle: `重點：高運動、中等智力、低色氣（10 以下），Stage 3 屋頂事件拿 Perfect`,
+        nextActions: [
+          `維持高「運動 (Athleticism) 90+」、中等「智力 (Intelligence) 50–60」，並將「色氣 (Lewdness)」控制在 10 以下。`,
+          `Stage 2 泳池畔事件與 Stage 3 屋頂事件皆用暫停重試法拚 Perfect。`,
+          `依序選擇下方 18 句火吹晶 (Akira) 真結局對話選項，最終心動模式刷至 200%。`
+        ],
+        warnings: [
+          `火吹晶 (Akira) 的真結局判定有時相當寬鬆（部分玩家色氣超過 50 仍觸發真結局），務必利用這一輪把小遊戲與熱戀 200% 全部一次拿齊。`
+        ],
+        stats: [
+          { label: `運動 (Athleticism)`, target: `90+`, pct: 95, warn: false },
+          { label: `智力 (Intelligence)`, target: `50–60`, pct: 55, warn: false },
+          { label: `時髦 (Style)`, target: `無嚴格限制`, pct: 50, warn: false },
+          { label: `色氣 (Lewdness)`, target: `10 或以下`, pct: 10, warn: true }
+        ],
+        dialogues: [
+          `『今天風還真大呢』 (The wind is strong today)`,
+          `『忍不住一直盯著看，對吧？』 (Can't help but stare, huh?)`,
+          `『抱歉，我在自言自語』 (My bad, talking to myself)`,
+          `『沒錯！』 (YEAH!)`,
+          `『我現在有點熱血沸騰了』 (I'm kinda pumped up now)`,
+          `『看來就是這樣了，對吧』 (Guess that's that, huh)`,
+          `『我絕對不會！』 (I'd never!)`,
+          `『我想在這裡特訓』 (I want to train here)`,
+          `『好啊，來跟我打一場吧！』 (Okay, fight me!)`,
+          `『妳挺厲害的嘛！』 (You're pretty good!)`,
+          `『我發誓我不會的』 (I swear that I won't)`,
+          `『我是認真的』 (I mean it)`,
+          `『很高興妳能理解』 (I'm glad you understand)`,
+          `『還記得運動會嗎？』 (Remember Sports Day?)`,
+          `『我別無選擇了……』 (I've got no choice…)`,
+          `『*點頭*』 (*nods*)`,
+          `『最終回合！開戰吧！』 (Final Round! Fight!)`,
+          `『我想要妳』 (I want you)`
+        ],
+        unlocks: [`ach_akira_trainer`, `ach_akira_bully`, `ach_akira_lovey`, `ach_akira_true`]
+      },
+      {
+        id: `p1_akira_good`,
+        phaseId: `phase1`,
+        shortTitle: `1-4 晶 (Akira) 好結局`,
+        title: `火吹晶 (Akira) — 好結局 (Good Ending) 補完`,
+        subtitle: `重點：Stage 3 屋頂事件務必「不要」拿 Excellent 以上`,
+        nextActions: [
+          `遊玩火吹晶 (Akira) 路線時，在 Stage 3 屋頂事件故意失誤讓評價低於 Excellent。`,
+          `其餘對話可任意選擇（建議順便避開真結局熱血選項），完成最終心動模式即可。`
+        ],
+        warnings: [
+          `社群有玩家回報火吹晶 (Akira) 特別容易誤觸真結局，因此 Stage 3 屋頂事件刻意放水＋故意選偏離真結局的對話最穩妥。`
+        ],
+        stats: null,
+        dialogues: null,
+        unlocks: [`ach_akira_good`]
+      },
+      {
+        id: `p1_kaoruko_true`,
+        phaseId: `phase1`,
+        shortTitle: `1-5 薫子 (Kaoruko) 真結局`,
+        title: `櫻咲薫子 (Kaoruko) — 真結局、繪畫/直升機完美與熱戀 200%`,
+        subtitle: `重點：高時髦、高智力、色氣 20–25 最佳，美術小遊戲拿 Great/Perfect`,
+        nextActions: [
+          `屬性控制在「時髦 (Style) 約 90」、「智力 (Intelligence) 約 80」、「色氣 (Lewdness) 50 以下（20–25 為最佳甜蜜點）」。`,
+          `Stage 2 繪畫事件 (Art Minigame) 與 Stage 3 直升機逃脫事件皆刷至 Perfect。`,
+          `依序選擇下方 18 句對話（含雙選項對應，依遊戲出現選項為主），最終心動刷到 200%。`
+        ],
+        warnings: [
+          `櫻咲薫子 (Kaoruko) 的色氣值容許範圍較寬（50 以下），但不要衝過頭超過 50；所有小遊戲都盡量拿滿分以確保 100% 進真結局。`
+        ],
+        stats: [
+          { label: `時髦 (Style)`, target: `約 90`, pct: 90, warn: false },
+          { label: `智力 (Intelligence)`, target: `約 80`, pct: 80, warn: false },
+          { label: `運動 (Athleticism)`, target: `無嚴格限制`, pct: 50, warn: false },
+          { label: `色氣 (Lewdness)`, target: `50 以下 (20–25 最佳)`, pct: 25, warn: true }
+        ],
+        dialogues: [
+          `『我剛剛在補課』 (I had some make-up lessons)`,
+          `『感到燥熱難耐了嗎？』 (Getting all hot and bothered?)`,
+          `『最深切的歉意 / 讓我補償妳吧』 (My humblest apologies / Let me make it up to you)`,
+          `『我「超巨大」的』 (I'm HUGE)`,
+          `『*什麼都不做* / *融入環境*』 (*do nothing* / *blend in*)`,
+          `『妳想看嗎？妳確定？』 (You wanna see? You sure?)`,
+          `『冷靜地…… / 隨性地……』 (Calmly… / Casually…)`,
+          `『明白了！』 (Understood!)`,
+          `『我會救妳的！』 (I'll save you!)`,
+          `『一切都會沒事的！』 (Everything will be fine!)`,
+          `『太好了』 (Thank goodness)`,
+          `『太好了』 (Thank goodness)`,
+          `『「我該怎麼救她？」 / 我真的很擔心』 (“How can I save her?” / I was really worried)`,
+          `『妳喜歡什麼類型的男生？』 (What do you like in a guy?)`,
+          `『妳完全誤會了！ / 為什麼？告訴我為什麼？！』 (You've got it all wrong! / Why? Tell me why?!)`,
+          `『請住手！』 (Please stop this!)`,
+          `『為什麼非得變成這樣？』 (Why must it be like this?)`,
+          `『我好開心……』 (I'm so happy…)`
+        ],
+        unlocks: [`ach_kaoruko_model`, `ach_kaoruko_escape`, `ach_kaoruko_lovey`, `ach_kaoruko_true`]
+      },
+      {
+        id: `p1_kaoruko_good`,
+        phaseId: `phase1`,
+        shortTitle: `1-6 薫子 (Kaoruko) 好結局`,
+        title: `櫻咲薫子 (Kaoruko) — 好結局 (Good Ending) 補完`,
+        subtitle: `重點：在繪畫或關鍵事件放水，避免達成真結局條件`,
+        nextActions: [
+          `遊玩櫻咲薫子 (Kaoruko) 路線，在關鍵小遊戲不取得 Excellent/Great 以上評價。`,
+          `完成路線並通過最終心動模式即可獲得好結局成就。`
+        ],
+        warnings: [
+          `注意不要在無意中又把全部小遊戲重試刷到滿分，否則會再次進入真結局。`
+        ],
+        stats: null,
+        dialogues: null,
+        unlocks: [`ach_kaoruko_good`]
+      },
+      {
+        id: `p1_aoi_true`,
+        phaseId: `phase1`,
+        shortTitle: `1-7 葵 (Aoi) 真結局 + 神級 60 萬分`,
+        title: `葵 (Aoi) — 真結局、作詞/演唱會完美、熱戀 200% 兼刷 600,000+ 神級評價`,
+        subtitle: `重點：運動 90+ & 時髦 90+，全程狂喜射擊衝 600,000+ PP 一次拿下 S / SS / 神級評價！`,
+        nextActions: [
+          `屬性目標：運動 90+、時髦 90+、智力約 40–50、色氣約 50。`,
+          `因為葵 (Aoi) 路線最容易刷高分，建議本輪盡量打「狂喜射擊 (Ecstasy Shot)」且少開自由心動模式，於 Stage 5-1/5-2 前衝破 600,000 分（同步解鎖 S、SS、神級評價！）。`,
+          `Stage 2 作詞事件照著「正確歌詞清單」選，拿 Perfect 可大幅降低 Stage 3 難度。`,
+          `Stage 3 演唱會事件（Boo/Yeah 圖示）拿 Perfect，最終心動模式刷 200%（若差一點點分數才到 600,000 也能在這邊補滿）。`
+        ],
+        warnings: [
+          `這輪要同時拿真結局，所以對話選項務必選對；至於不開自由心動模式刷全稱號的流程，留到「階段四」再專心搭配 8 組問卷一次刷齊更穩！`
+        ],
+        stats: [
+          { label: `運動 (Athleticism)`, target: `90+`, pct: 95, warn: false },
+          { label: `時髦 (Style)`, target: `90+`, pct: 95, warn: false },
+          { label: `智力 (Intelligence)`, target: `約 40–50`, pct: 45, warn: false },
+          { label: `色氣 (Lewdness)`, target: `約 50`, pct: 50, warn: false }
+        ],
+        dialogues: [
+          `『妳以為我忘了嗎？』 (You thought I forgot?)`,
+          `『我這樣帥呆了吧？』 (Am I cool, or what?)`,
+          `『需要男人的援手嗎？』 (Need a man's helping hand?)`,
+          `『哈哈哈』 (Ha ha ha)`,
+          `『妳確切需要什麼？』 (What do you need exactly?)`,
+          `『搖滾之類的東西』 (Rock and stuff)`,
+          `『妳最真誠的感受』 (Your honest feelings)`,
+          `『這是認真的』 (This is legit)`,
+          `『冷靜點』 (Calm down)`,
+          `『時裝秀』 (Fashion show)`,
+          `『妳會沒事的』 (You'll be fine)`,
+          `『我會沒事的』 (I'll be fine)`,
+          `『妳真是太棒了』 (You're amazing)`,
+          `『我也沒做「那麼多」啦』 (I didn't do THAT much)`,
+          `『我支持妳』 (I'm rooting for you)`,
+          `『全力以赴吧』 (Give it your best shot)`,
+          `『妳超酷的！』 (You're so cool!)`,
+          `『妳看，我……』 (You see, I…)`
+        ],
+        lyrics: [
+          `『火花四濺』 (sparks fly)`,
+          `『心跳狂飆』 (heart's poundin')`,
+          `『搖滾、赤裸』 (rock, naked)`,
+          `『鎖上、心房』 (lock, heart)`,
+          `『與妳同在』 (with you)`,
+          `『力量、愛、吶喊』 (power, love, shout)`,
+          `『我愛妳』 (I love you)`,
+          `『加倍下注、赤裸的心』 (double down, naked heart)`,
+          `『我愛妳』 (I love you)`
+        ],
+        unlocks: [`ach_aoi_composer`, `ach_aoi_producer`, `ach_aoi_lovey`, `ach_aoi_true`, `ach_rank_s`, `ach_rank_ss`, `ach_rank_godlike`]
+      },
+      {
+        id: `p1_aoi_good`,
+        phaseId: `phase1`,
+        shortTitle: `1-8 葵 (Aoi) 好結局`,
+        title: `葵 (Aoi) — 好結局 (Good Ending) 補完`,
+        subtitle: `重點：Stage 3 演唱會事件刻意不拿 Excellent 以上評價`,
+        nextActions: [
+          `遊玩葵 (Aoi) 路線，在 Stage 3 演唱會小遊戲刻意漏按幾個 Boo/Yeah 圖示使評價低於 Excellent。`,
+          `通關完成好結局，正式結束第一階段四大女主全部結局！`
+        ],
+        warnings: [
+          `確認四位女主角的 8 個結局成就（4 真結局 + 4 好結局）與 8 個專屬小遊戲、4 個熱戀 200% 都已亮起後，再前進第二階段。`
+        ],
+        stats: null,
+        dialogues: null,
+        unlocks: [`ach_aoi_good`]
+      },
+
+      // PHASE 2: DDC (3 steps)
+      {
+        id: `p2_ddc_routes`,
+        phaseId: `phase2`,
+        shortTitle: `2-1 DDC 全關卡制霸`,
+        title: `心動嘉年華 (Doki Doki Carnival) — 解鎖全關卡星號標記`,
+        subtitle: `重點：檢視 DDC 地圖上的星號標記，補齊尚未通關的關卡`,
+        nextActions: [
+          `進入心動嘉年華模式 (Doki Doki Carnival / DDC)。`,
+          `留意關卡選擇畫面：已經通關過的關卡會顯示星號 (Star)。`,
+          `逐輪選擇尚未取得星號的分支關卡並通關，直到所有 DDC 關卡都打上星號。`
+        ],
+        warnings: [
+          `建議先用第一輪跟第二輪分別走不同的分支，同時順便解鎖雙天使各自的結局。`
+        ],
+        stats: null,
+        dialogues: null,
+        unlocks: [`ach_ddc_all`]
+      },
+      {
+        id: `p2_ddc_angels`,
+        phaseId: `phase2`,
+        shortTitle: `2-2 帕塔子 & 艾可蘿路線`,
+        title: `心動嘉年華 — 帕塔子 (Patako) 與艾可蘿 (Ekoro) 單人路線`,
+        subtitle: `重點：於 DDC 結尾分別選擇帕塔子 (Patako) 與艾可蘿 (Ekoro)`,
+        nextActions: [
+          `第一輪 DDC 通關時，在結尾選擇帕塔子 (Patako)。`,
+          `第二輪 DDC 通關時（可順便補齊未拿星號的關卡），在結尾選擇艾可蘿 (Ekoro)。`
+        ],
+        warnings: [
+          `若單輪不小心就拿了神級 (God) 評價，請注意「雙人路線」與「單人路線」是分開計算的成就，記得各選一次以確保單人路線成就也解鎖。`
+        ],
+        stats: null,
+        dialogues: null,
+        unlocks: [`ach_ddc_patako`, `ach_ddc_ekoro`]
+      },
+      {
+        id: `p2_ddc_god`,
+        phaseId: `phase2`,
+        shortTitle: `2-3 雙天使神級路線`,
+        title: `心動嘉年華 — 神級評價雙天使路線 (Patako & Ekoro Route)`,
+        subtitle: `核心秘訣：永遠挑選「較低等級」的關卡來刷出更高總分！`,
+        nextActions: [
+          `在 DDC 選擇關卡時，違背直覺地「永遠選擇可選清單中較低等級 (Lower Level) 的關卡」。`,
+          `原因：較低等級的關卡出現的女學生數量反而比較多，能打出更多狂喜射擊 (Ecstasy Shot) 來堆高總分！`,
+          `結算達到 神 (God) 級評價後，在結尾即可選擇「帕塔子與艾可蘿 (Patako & Ekoro)」雙人路線。`
+        ],
+        warnings: [
+          `不要誤以為選最高難度/高等級關卡分數才高，DDC 高分關鍵在於低等級關卡的大量女學生人海戰術。`
+        ],
+        stats: null,
+        dialogues: null,
+        unlocks: [`ach_ddc_both`]
+      },
+
+      // PHASE 3: Profiles (3 steps)
+      {
+        id: `p3_rules`,
+        phaseId: `phase3`,
+        shortTitle: `3-1 檔案三星機制`,
+        title: `人物檔案收集核心規則 — 三星判斷與省時心法`,
+        subtitle: `重要：不需要收集全服裝！只要湊滿 3 顆星即可取得該女學生檔案`,
+        nextActions: [
+          `在關卡中將準星懸停於女學生身上時，畫面會顯示目前該女學生的星數進度（最多 3 顆銀星或金星）。`,
+          `在單輪或累積遊玩中對同一位女學生成功使用 3 次心動模式 (Doki-Doki)，取得 3 顆星即可解鎖她的完整檔案。`,
+          `大多數一年級、二年級、三年級學生在四條路線都會重複出現，可在下方「68 位女學生出沒屬性表」查詢尚缺對象。`
+        ],
+        warnings: [
+          `因為階段四（全 80 稱號）規定全程不能開自由心動模式，因此強烈建議在階段三專心用幾輪把剩餘女學生三星補齊後，再去階段四衝稱號！`
+        ],
+        stats: null,
+        dialogues: null,
+        unlocks: []
+      },
+      {
+        id: `p3_kuroda`,
+        phaseId: `phase3`,
+        shortTitle: `3-2 黑田姐妹與限定角`,
+        title: `特別人物與路線限定角攻略 — 黑田真子 (Mako Kuroda) 與黑田美子 (Miko Kuroda)`,
+        subtitle: `鎖定最容易漏掉的 4 位低登場率角色，避免白跑一輪`,
+        nextActions: [
+          `黑田真子 (Mako Kuroda)：出現於共通 Ch.5「2-B 教室 (Classroom 2-B)」，以及火吹晶 (Akira) 路線「體育館入口 (Gym Entrance) / 鞋櫃區 2 (Shoe Lockers 2)」、櫻咲薫子 (Kaoruko) 路線「校舍外牆 (Outer Walls)」、葵 (Aoi) 路線「鞋櫃區 2 (Shoe Lockers 2)」。`,
+          `黑田美子 (Miko Kuroda)：出現於 Ch.1「櫻花大道 (Sakura Road)」、Ch.5「2樓主樓梯 (2F Main Staircase)」、櫻咲薫子 (Kaoruko) 路線「體育館入口 / 美術教室」，以及野々宮かなめ (Kaname) 路線「更衣室左岔路 (Locker Room - Left Fork)」。`,
+          `泳池／葵路線限定角：高坂光 (Hikaru Kosaka) 與蘆原明夢 (Meimu Ashihara)「只會」出現在火吹晶 (Akira) 路線「泳池 (Pool)」與葵 (Aoi) 路線「1-C 教室 1 / 音樂教室 / 體育館」，在かなめ與薫子路線登場次數為 0！`
+        ],
+        warnings: [
+          `黑田姐妹登場關卡極少，看到時務必優先對準她們發動心動模式，不要被雜魚分散注意力。`
+        ],
+        stats: null,
+        dialogues: null,
+        unlocks: [`ach_prof_special`]
+      },
+      {
+        id: `p3_cleanup`,
+        phaseId: `phase3`,
+        shortTitle: `3-3 全年級檔案收尾`,
+        title: `一年級、二年級、三年級與全人物檔案收尾`,
+        subtitle: `對照遊戲內檔案清單與本網站 68 人查詢表完成 100% 收錄`,
+        nextActions: [
+          `開啟下方「實戰資料查詢庫 → 68 位女學生出沒與屬性表」，切換篩選器檢查自己已收集的 3★ 角色。`,
+          `針對僅剩 1～2 位未滿 3★ 的女學生，直接挑出她出現次數最多的路線（例如葵 (Aoi) 路線）快速進關補滿心動次數。`,
+          `集齊一年級、二年級、三年級與特別人物後，『檔案全制霸 (Profile Completionist)』即自動解鎖。`
+        ],
+        warnings: [
+          `部分角色如藤野沙織 (Saori Fujino) 在かなめ路線僅出現 2 次，但在葵 (Aoi) 路線出現高達 5 次，善用下方的路線統計表可省下大量重玩時間。`
+        ],
+        stats: null,
+        dialogues: null,
+        unlocks: [`ach_prof_1st`, `ach_prof_2nd`, `ach_prof_3rd`, `ach_prof_all`]
+      },
+
+      // PHASE 4: Titles (1 comprehensive step)
+      {
+        id: `p4_title_runs`,
+        phaseId: `phase4`,
+        shortTitle: `4-1 葵 (Aoi) 路線 8 輪刷滿 80 稱號`,
+        title: `稱號狂熱者 (Title Enthusiast) — 8 組問卷 × 600,000+ PP 黃金公式`,
+        subtitle: `使用下方 80 稱號問卷組合表，走葵 (Aoi) 路線且禁用自由心動模式！`,
+        nextActions: [
+          `開啟新遊戲並對照下方「80 稱號問卷組合表」，嚴格輸入該組別第 1～8 題的左/中/右答案。`,
+          `固定選擇「葵 (Aoi)」路線進行通關，因為葵路線敵人與配置最容易刷出 600,000+ PP。`,
+          `全程射擊女學生弱點觸發狂喜射擊 (Ecstasy Shot)（可狂按暫停鍵爭取瞄準反應時間），務必在通關前累積超過 600,000 PP（通常於 Stage 5-1/5-2 達成；不夠可在最終心動模式補滿）。`,
+          `重複步驟 1～3 共 8 次，即可收齊全部 80 個稱號（Rank G 至 Rank 神）。`
+        ],
+        warnings: [
+          `絕對禁止在稱號輪使用自由心動模式 (Doki-Doki Mode)（除了劇情強制進的以外）！自由心動會改變隱藏屬性數值，導致通關時拿到錯誤的稱號組別而白刷一輪！`
+        ],
+        stats: null,
+        dialogues: null,
+        unlocks: [`ach_titles`]
+      },
+
+      // PHASE 5: Score Attack & Platinum (3 steps)
+      {
+        id: `p5_sa_tricks`,
+        phaseId: `phase5`,
+        shortTitle: `5-1 狂喜 30 連擊 & 5 次速度紅利`,
+        title: `分數挑戰模式 (Score Attack) — 狂喜連擊 30 與速度紅利 5 連發`,
+        subtitle: `重點：全路線混合第一關速刷 5 次速度紅利，無傷連續 30 次狂喜射擊`,
+        nextActions: [
+          `狂喜連擊大師 (Ecstacy Combo Master)：在任意 Score Attack 關卡中，不受傷且不中斷地連續打中女學生弱點完成 30 次狂喜射擊 (Ecstasy Shot)。`,
+          `狂喜極速者 (Ecstacy Speedster)：選擇「全路線混合 (All Routes / Combined Route)」，在第一關「鞋櫃區 1 (Shoe Lockers 1)」開頭連續快速擊倒出現的目標，取得連續 5 次速度紅利 (5 Speed Bonuses in a row)。`
+        ],
+        warnings: [
+          `連擊 30 過程中只要被任何女學生撞到或受到傷害就會歸零；如果不小心斷掉可直接重開該小關。`
+        ],
+        stats: null,
+        dialogues: null,
+        unlocks: [`ach_sa_combo`, `ach_sa_speed`]
+      },
+      {
+        id: `p5_sa_routes`,
+        phaseId: `phase5`,
+        shortTitle: `5-2 五大路線全通關`,
+        title: `分數挑戰模式 (Score Attack) — 四女主單線與全路線混合通關`,
+        subtitle: `安心提醒：通關成就「完全沒有」分數要求，打完就解鎖！`,
+        nextActions: [
+          `依序在 Score Attack 模式中打完：野々宮かなめ (Kaname) 路線、火吹晶 (Akira) 路線、櫻咲薫子 (Kaoruko) 路線、葵 (Aoi) 路線。`,
+          `最後挑戰並通關包含 36 個關卡的「全路線混合 (All Routes / Combined Route)」。`
+        ],
+        warnings: [
+          `這 5 個路線通關成就不需要刷任何特定分數或評價，只要順利活到最後過關即可。`
+        ],
+        stats: null,
+        dialogues: null,
+        unlocks: [`ach_sa_kaname`, `ach_sa_akira`, `ach_sa_kaoruko`, `ach_sa_aoi`, `ach_sa_all`]
+      },
+      {
+        id: `p5_platinum`,
+        phaseId: `phase5`,
+        shortTitle: `5-3 白金總成就達成`,
+        title: `少女射擊大師 (Gal*Gun Master) — Steam 100% 白金確認`,
+        subtitle: `檢查全部 40 項成就均已解鎖，恭喜達成白金全制霸！`,
+        nextActions: [
+          `利用下方「Steam 全成就列表」切換篩選為「僅顯示尚未解鎖」，確認沒有任何遺漏。`,
+          `全部 40 項成就完成瞬間，白金總成就『少女射擊大師 (Gal*Gun Master)』就會自動彈出！`
+        ],
+        warnings: [
+          `若某項成就尚未彈出，請檢查最常見的 3 個漏網之魚：好結局是否在 Stage 3 忘了放水、稱號是否缺了某個低階 Rank、或黑田姐妹是否少心動一次。`
+        ],
+        stats: null,
+        dialogues: null,
+        unlocks: [`ach_master`]
+      }
+    ];
+
+    /* =========================================================================
+       80 TITLES (8 QUESTIONNAIRE ARCHETYPES × 10 RANKS)
+       ========================================================================= */
+
+    const TITLE_GROUPS = [
+      {
+        id: `tg_1`,
+        name: `01. 人氣王／萬人迷系`,
+        patternLabel: `全左 (L×8)`,
+        answers: [`L`, `L`, `L`, `L`, `L`, `L`, `L`, `L`],
+        titles: [
+          [`G`, `隔壁的好好先生 (Nice Guy Next Door)`],
+          [`F`, `班級偶像 (Class Idol)`],
+          [`E`, `班級統治者 (Class Ruler)`],
+          [`D`, `學園統治者 (School Ruler)`],
+          [`C`, `鎮上紅人 (Famous Around Town)`],
+          [`B`, `日本大紅人 (Big in Japan)`],
+          [`A`, `人氣之王 (King of Popularity)`],
+          [`S`, `世界萬人迷 (World's heartthrob)`],
+          [`SS`, `費洛蒙皇帝 (Pheromone Emperor)`],
+          [`神`, `究極生命體 (Ultimate Lifeform)`]
+        ]
+      },
+      {
+        id: `tg_2`,
+        name: `02. 親切甜心系`,
+        patternLabel: `全中 (M×8)`,
+        answers: [`M`, `M`, `M`, `M`, `M`, `M`, `M`, `M`],
+        titles: [
+          [`G`, `完全無害 (Totally Harmless)`],
+          [`F`, `班級名人 (Class Celebrity)`],
+          [`E`, `二年級偶像 (2nd Year Idol)`],
+          [`D`, `最想擁抱票選第一 (Voted Most Huggable)`],
+          [`C`, `地方名人 (Local Celebrity)`],
+          [`B`, `戀愛專家 (Romance Expert)`],
+          [`A`, `備受愛戴之王 (Beloved King)`],
+          [`S`, `世界甜心 (World's Sweetheart)`],
+          [`SS`, `宇宙種馬 (Universal Stud)`],
+          [`神`, `男人中的神 (God Among Men)`]
+        ]
+      },
+      {
+        id: `tg_3`,
+        name: `03. 浪漫英雄系`,
+        patternLabel: `右×6 + 左×2`,
+        answers: [`R`, `R`, `R`, `R`, `R`, `R`, `L`, `L`],
+        titles: [
+          [`G`, `全力以赴 (Tries His Best)`],
+          [`F`, `人氣還算夠 (Popular Enough)`],
+          [`E`, `班級英雄 (Class Hero)`],
+          [`D`, `學園偶像 (School Idol)`],
+          [`C`, `帥氣先生 (Mister Handsome)`],
+          [`B`, `人氣過頭 (Way Too Popular)`],
+          [`A`, `準王者 (Almost King)`],
+          [`S`, `世界的暗戀對象 (World's Crush)`],
+          [`SS`, `銀河戀人 (Galactic Lover)`],
+          [`神`, `浪漫之神 (God of Romance)`]
+        ]
+      },
+      {
+        id: `tg_4`,
+        name: `04. 邊緣魯蛇系`,
+        patternLabel: `全右 (R×8)`,
+        answers: [`R`, `R`, `R`, `R`, `R`, `R`, `R`, `R`],
+        titles: [
+          [`G`, `被踢到路邊 (Kicked to the Curb)`],
+          [`F`, `全班最差 (Worst in Class)`],
+          [`E`, `班級邊緣人 (Class Outcast)`],
+          [`D`, `學園公敵 (School Pariah)`],
+          [`C`, `勉強算人類 (Barely Human)`],
+          [`B`, `日本之恥 (Japan's Shame)`],
+          [`A`, `垃圾之王 (Garbage King)`],
+          [`S`, `世界之敵 (World's Enemy)`],
+          [`SS`, `銀河級魯蛇 (Galaxy-Class Loser)`],
+          [`神`, `究極底層 (Ultimate Lowlife)`]
+        ]
+      },
+      {
+        id: `tg_5`,
+        name: `05. 學霸智囊系`,
+        patternLabel: `左×2 + 右×4 + 左×2`,
+        answers: [`L`, `L`, `R`, `R`, `R`, `R`, `L`, `L`],
+        titles: [
+          [`G`, `抱佛腳大師 (Cram Artist)`],
+          [`F`, `可靠的班長 (Reliable Class Rep)`],
+          [`E`, `全班第一 (Top of the Class)`],
+          [`D`, `教導老師的人 (Schooling Teachers)`],
+          [`C`, `文化紳士 (Cultured Gentleman)`],
+          [`B`, `日本大腦 (Brains of Japan)`],
+          [`A`, `天才之王 (King of Geniuses)`],
+          [`S`, `世界最聰明 (World's Smartest)`],
+          [`SS`, `銀河大腦 (Galaxy Brain)`],
+          [`神`, `宇宙建築師 (Universe Architect)`]
+        ]
+      },
+      {
+        id: `tg_6`,
+        name: `06. 肌肉戰神系`,
+        patternLabel: `右2 左2 右2 左2`,
+        answers: [`R`, `R`, `L`, `L`, `R`, `R`, `L`, `L`],
+        titles: [
+          [`G`, `健身房老鼠 (Gym Rat)`],
+          [`F`, `肌肉笨蛋 (Musclehead)`],
+          [`E`, `班上最強 (Strongest in Class)`],
+          [`D`, `學園冠軍 (School Champion)`],
+          [`C`, `鎮上猛男 (Town Macho Man)`],
+          [`B`, `網球王子 (Prince of Tennis)`],
+          [`A`, `格鬥之王 (King of Fighters)`],
+          [`S`, `世界戰士 (World Warrior)`],
+          [`SS`, `宇宙守護者 (Universe Defender)`],
+          [`神`, `碎星者 (Star Crusher)`]
+        ]
+      },
+      {
+        id: `tg_7`,
+        name: `07. 時尚潮男系`,
+        patternLabel: `右×4 + 左×4`,
+        answers: [`R`, `R`, `R`, `R`, `L`, `L`, `L`, `L`],
+        titles: [
+          [`G`, `注重時尚 (Fashion Conscious)`],
+          [`F`, `時尚領袖 (Fashion Leader)`],
+          [`E`, `穿搭型男 (Sharp Dressed Man)`],
+          [`D`, `學園紳士 (School Dandy)`],
+          [`C`, `魅力之王 (Charisma King)`],
+          [`B`, `日本最時尚 (Japan's Sharpest)`],
+          [`A`, `時尚男爵 (Fashion Baron)`],
+          [`S`, `衣櫥統治者 (Wardrobe Ruler)`],
+          [`SS`, `超凡酷帥 (Otherworldly Cool)`],
+          [`神`, `萬物時尚之神 (God of All Fashion)`]
+        ]
+      },
+      {
+        id: `tg_8`,
+        name: `08. 變態色氣系`,
+        patternLabel: `右中右中右中右右`,
+        answers: [`R`, `M`, `R`, `M`, `R`, `M`, `R`, `R`],
+        titles: [
+          [`G`, `秘密變態 (Secret Creep)`],
+          [`F`, `班級色狼 (Class Perv)`],
+          [`E`, `討喜變態 (Endearing Perv)`],
+          [`D`, `性感男孩 (Sexy Boy)`],
+          [`C`, `好色之徒 (Lewdman)`],
+          [`B`, `色情王子 (Porn Prince)`],
+          [`A`, `好色之王 (King of Lewd)`],
+          [`S`, `世界最色 (World's Lewdest)`],
+          [`SS`, `銀河色情統治者 (GalaXXXy Ruler)`],
+          [`神`, `情色化身 (Lewd Incarnate)`]
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       68 GIRLS STAT CHANGES & LOCATIONS (FROM EXCEL + STAT CHANGE REFERENCE)
+       ========================================================================= */
+
+    const GIRLS = [
+      { id: `ai_tatano`, name: `多田野愛 (Ai Tatano)`, stats: [-3, 14, 2, 4], counts: [5, 5, 6, 7], rare: false, note: `Ch.1 櫻花大道 / 學園正門、Ch.5 2樓主樓梯；四條路線均衡登場` },
+      { id: `akari_samejima`, name: `鮫島明里 (Akari Samejima)`, stats: [1, -1, 9, -20], counts: [3, 6, 5, 5], rare: false, note: `色氣 -20 壓低色氣首選！出沒於火吹晶 (Akira) 路線 6 關、葵 (Aoi) 路線 5 關` },
+      { id: `arisa_himeno`, name: `姬野亞里沙 (Arisa Himeno)`, stats: [-13, 2, 12, 6], counts: [3, 4, 7, 7], rare: false, note: `Ch.1 學園正門、Ch.5 通往屋頂的門；薫子 (Kaoruko) 與葵 (Aoi) 路線各 7 關` },
+      { id: `ayana_mikado`, name: `御門綾奈 (Ayana Mikado)`, stats: [-13, 12, 1, 4], counts: [7, 6, 5, 5], rare: false, note: `かなめ (Kaname) 路線登場高達 7 關（圖書館、主走廊、自習室等）` },
+      { id: `choko_mita`, name: `三田巧可 (Choko Mita)`, stats: [11, 2, -18, 3], counts: [3, 4, 9, 2], rare: false, note: `薫子 (Kaoruko) 路線高達 9 關登場！時髦 -18、智力 +11` },
+      { id: `fumi_tsukada`, name: `塚田文 (Fumi Tsukada)`, stats: [11, -10, -4, 6], counts: [7, 5, 6, 8], rare: false, note: `Ch.1 雙關卡皆登場，葵 (Aoi) 路線高達 8 關、かなめ 7 關` },
+      { id: `futaba_takanashi`, name: `小鳥遊雙葉 (Futaba Takanashi)`, stats: [1, -1, 10, 2], counts: [6, 5, 6, 4], rare: false, note: `Ch.5 通往屋頂的門；四條路線穩定登場` },
+      { id: `haruka_nishino`, name: `西野遙 (Haruka Nishino)`, stats: [-11, 14, -4, 6], counts: [6, 5, 3, 4], rare: false, note: `かなめ (Kaname) 路線 6 關、火吹晶 (Akira) 路線 5 關` },
+      { id: `hikaru_kosaka`, name: `高坂光 (Hikaru Kosaka)`, stats: [5, -9, 17, 4], counts: [0, 1, 0, 3], rare: true, note: `【路線限定】僅於火吹晶 (Akira)「泳池 (Pool)」及葵 (Aoi)「1-C 教室 1 / 音樂教室 / 體育館」登場！` },
+      { id: `isuzu_kusakabe`, name: `日下部五十鈴 (Isuzu Kusakabe)`, stats: [13, -11, -1, -2], counts: [4, 4, 3, 4], rare: false, note: `Ch.5 通往屋頂的門；四條路線均登場 3–4 關` },
+      { id: `kaede_sasabashi`, name: `笹橋楓 (Kaede Sasabashi)`, stats: [-10, 17, -2, -4], counts: [5, 6, 6, 3], rare: false, note: `Ch.1 學園正門、Ch.5 2樓主樓梯；運動 +17 高加成` },
+      { id: `kasumi_sakaguchi`, name: `坂口霞 (Kasumi Sakaguchi)`, stats: [-12, 17, 1, 4], counts: [4, 2, 4, 5], rare: false, note: `火吹晶 (Akira) 路線僅 2 關，建議於葵 (Aoi) 路線（5 關）收集` },
+      { id: `kazami_saijou`, name: `西條風見 (Kazami Saijou)`, stats: [-2, 16, 2, 4], counts: [8, 7, 5, 6], rare: false, note: `全路線常客，かなめ (Kaname) 路線高達 8 關登場` },
+      { id: `koeda_morikawa`, name: `森川小枝 (Koeda Morikawa)`, stats: [12, -10, 1, -4], counts: [4, 4, 5, 2], rare: false, note: `Ch.5 2樓主樓梯、薰子 (Kaoruko) 路線 5 關登場` },
+      { id: `konori_fujisawa`, name: `藤澤心乃理 (Konori Fujisawa)`, stats: [-12, -2, 11, 4], counts: [6, 5, 7, 4], rare: false, note: `薫子 (Kaoruko) 路線 7 關、かなめ (Kaname) 路線 6 關` },
+      { id: `kumi_kibayashi`, name: `木林久美 (Kumi Kibayashi)`, stats: [11, -1, -11, -2], counts: [5, 4, 3, 6], rare: false, note: `葵 (Aoi) 路線 6 關、かなめ (Kaname) 路線 5 關` },
+      { id: `kurumi_sasaho`, name: `笹穗胡桃 (Kurumi Sasaho)`, stats: [11, -10, 2, -3], counts: [6, 4, 7, 5], rare: false, note: `Ch.1 雙關卡皆登場、薫子 (Kaoruko) 路線 7 關` },
+      { id: `kyoka_shimabara`, name: `島原京香 (Kyoka Shimabara)`, stats: [15, -10, -2, -4], counts: [4, 5, 6, 6], rare: false, note: `Ch.1 雙關卡皆登場、Ch.5 2-B 教室；智力 +15` },
+      { id: `lulu_satonaka`, name: `里中露露 (Lulu Satonaka)`, stats: [-5, 3, 12, 2], counts: [3, 3, 3, 4], rare: false, note: `多出現於廁所、屋頂樓梯與體育館等室內關卡` },
+      { id: `madoka_tsukimiya`, name: `月宮圓 (Madoka Tsukimiya)`, stats: [-3, 2, 12, 5], counts: [5, 3, 8, 6], rare: false, note: `薫子 (Kaoruko) 路線高達 8 關登場` },
+      { id: `mafuyu_yanagida`, name: `柳田真冬 (Mafuyu Yanagida)`, stats: [0, -10, 0, 0], counts: [6, 5, 4, 4], rare: false, note: `かなめ (Kaname) 路線 6 關、Ch.5 通往屋頂的門` },
+      { id: `mako_kuroda`, name: `黑田真子 (Mako Kuroda)`, stats: [6, -6, 6, 0], counts: [1, 3, 2, 2], rare: true, note: `【特殊罕見】Ch.5「2-B 教室 (Classroom 2-B)」必現；晶路線「體育館入口 / 鞋櫃區 2」、薫子「校舍外牆」、葵「鞋櫃區 2」` },
+      { id: `mari_amano`, name: `天野茉莉 (Mari Amano)`, stats: [-1, -11, 11, 2], counts: [5, 4, 5, 6], rare: false, note: `Ch.1 櫻花大道、Ch.5 2樓主樓梯；葵 (Aoi) 路線 6 關` },
+      { id: `maria_natsuki`, name: `夏木瑪麗亞 (Maria Natsuki)`, stats: [10, -1, -15, 6], counts: [6, 4, 6, 7], rare: false, note: `Ch.1 雙關卡登場，葵 (Aoi) 路線 7 關` },
+      { id: `megumu_tsutsuki`, name: `都築愛 (Megumu Tsutsuki)`, stats: [-10, 14, 2, -6], counts: [4, 4, 4, 7], rare: false, note: `Ch.1 櫻花大道、Ch.5 通往屋頂的門；葵 (Aoi) 路線 7 關` },
+      { id: `meguru_tsutsuki`, name: `都築巡 (Meguru Tsutsuki)`, stats: [-11, 2, 11, 3], counts: [4, 4, 4, 7], rare: false, note: `與雙胞胎姐妹同期登場，葵 (Aoi) 路線 7 關` },
+      { id: `mei_suzuno`, name: `鈴野芽衣 (Mei Suzuno)`, stats: [-10, 3, 13, -6], counts: [5, 4, 6, 5], rare: false, note: `Ch.1 學園正門、Ch.5 2-B 教室；四路線皆 4–6 關` },
+      { id: `meimu_ashihara`, name: `蘆原明夢 (Meimu Ashihara)`, stats: [-7, 7, 18, -3], counts: [0, 1, 0, 3], rare: true, note: `【路線限定】僅於火吹晶 (Akira)「泳池 (Pool)」及葵 (Aoi)「1-C 教室 1 / 音樂教室 / 體育館」登場！` },
+      { id: `michiyo_azuma`, name: `東美千代 (Michiyo Azuma)`, stats: [4, -1, 18, 9], counts: [4, 3, 4, 4], rare: false, note: `Ch.5 2樓主樓梯；時髦 +18 全角色最高級之一` },
+      { id: `miho_kusunoki`, name: `楠美穗 (Miho Kusunoki)`, stats: [3, -19, 1, -12], counts: [2, 5, 5, 3], rare: true, note: `色氣 -12。かなめ路線僅 2 關（櫻花大道 / 2-B 教室），推薦在晶或薫子路線收集` },
+      { id: `mika_ogano`, name: `小鹿野美香 (Mika Ogano)`, stats: [-13, 16, -3, 4], counts: [4, 5, 8, 4], rare: false, note: `薫子 (Kaoruko) 路線高達 8 關登場；運動 +16` },
+      { id: `miko_kuroda`, name: `黑田美子 (Miko Kuroda)`, stats: [20, -2, 1, 0], counts: [3, 2, 4, 2], rare: true, note: `【特殊罕見】Ch.1「櫻花大道」、Ch.5「2樓主樓梯」；かなめ「更衣室左岔路 (Locker Room left fork)」、薫子「體育館入口 / 美術教室」。智力 +20 最高！` },
+      { id: `minamo_yamamoto`, name: `山本水面 (Minamo Yamamoto)`, stats: [11, -1, -12, 2], counts: [7, 6, 8, 11], rare: false, note: `全遊戲出勤王！葵 (Aoi) 路線高達 11 關登場` },
+      { id: `mirai_wakaba`, name: `若葉未來 (Mirai Wakaba)`, stats: [-17, 2, 10, 9], counts: [5, 5, 5, 4], rare: false, note: `Ch.1 學園正門、Ch.5 2-B 教室；四路線穩定登場` },
+      { id: `misuzu_kido`, name: `木戶美鈴 (Misuzu Kido)`, stats: [1, -11, 11, -6], counts: [5, 5, 6, 3], rare: false, note: `薫子 (Kaoruko) 路線 6 關、かなめ/晶各 5 關` },
+      { id: `miyoko_tanada`, name: `棚田美代子 (Miyoko Tanada)`, stats: [1, 3, -16, -6], counts: [4, 5, 5, 2], rare: false, note: `Ch.5 通往屋頂的門；晶與薫子路線各 5 關` },
+      { id: `miyu_ishihara`, name: `石原美優 (Miyu Ishihara)`, stats: [2, -10, 10, -4], counts: [4, 5, 6, 3], rare: false, note: `Ch.5 2樓主樓梯；薫子 (Kaoruko) 路線 6 關` },
+      { id: `mizue_ichinoe`, name: `一之江瑞惠 (Mizue Ichinoe)`, stats: [11, 1, -10, 5], counts: [4, 4, 5, 4], rare: false, note: `Ch.5 2樓主樓梯；四路線穩定出現 4–5 關` },
+      { id: `momoka_furuhashi`, name: `古橋桃花 (Momoka Furuhashi)`, stats: [-1, -11, 12, -4], counts: [7, 4, 6, 6], rare: false, note: `Ch.1 櫻花大道、Ch.5 2樓主樓梯；かなめ路線 7 關` },
+      { id: `nagi_hamagishi`, name: `濱岸凪 (Nagi Hamagishi / Hamakishi)`, stats: [11, -1, -14, 2], counts: [4, 2, 6, 5], rare: false, note: `Ch.1 學園正門、Ch.5 2-B 教室；薫子路線 6 關（資料表亦作 Nagi Hamakishi）` },
+      { id: `nanae_mizushima`, name: `水島七惠 (Nanae Mizushima)`, stats: [-10, 18, -4, -6], counts: [4, 5, 5, 7], rare: false, note: `運動 +18。Ch.1 雙關卡、葵 (Aoi) 路線 7 關` },
+      { id: `natsuko_takizawa`, name: `瀧澤夏子 (Natsuko Takizawa)`, stats: [-11, 15, -4, -8], counts: [6, 6, 4, 4], rare: false, note: `Ch.1 學園正門、Ch.5 2-B 教室；かなめ與晶路線各 6 關` },
+      { id: `neneko_kosugi`, name: `小杉寧寧子 (Neneko Kosugi)`, stats: [-1, 14, -9, 5], counts: [8, 5, 7, 9], rare: false, note: `葵 (Aoi) 路線 9 關、かなめ路線 8 關` },
+      { id: `noriko_makihara`, name: `牧原典子 (Noriko Makihara)`, stats: [-3, 12, -13, 5], counts: [8, 5, 4, 4], rare: false, note: `かなめ (Kaname) 路線高達 8 關（含 Score Attack 6 關）` },
+      { id: `rena_kuribayashi`, name: `栗林麗奈 (Rena Kuribayashi)`, stats: [2, 18, 2, 10], counts: [4, 6, 6, 3], rare: false, note: `運動 +18、色氣 +10。晶與薫子路線各 6 關` },
+      { id: `rika_ichinose`, name: `一之瀨理香 (Rika Ichinose)`, stats: [13, -11, 1, -5], counts: [6, 4, 6, 8], rare: false, note: `葵 (Aoi) 路線高達 8 關登場；智力 +13` },
+      { id: `rikiko_tanaka`, name: `田中理希子 (Rikiko Tanaka)`, stats: [14, -3, -1, -16], counts: [5, 4, 3, 8], rare: false, note: `色氣 -16、智力 +14！葵 (Aoi) 路線高達 8 關登場` },
+      { id: `riko_kuroda`, name: `黑田理子 (Riko Kuroda)`, stats: [9, 9, 9, 0], counts: [4, 3, 4, 3], rare: false, note: `黑田三姐妹之一（與真子/美子不同，四路線皆穩定出沒 3–4 關），全正加成 +9/+9/+9/0` },
+      { id: `rin_aiba`, name: `相場凜 (Rin Aiba)`, stats: [3, -1, 10, 6], counts: [5, 6, 4, 5], rare: false, note: `Ch.1 櫻花大道；四路線穩定登場 4–6 關` },
+      { id: `ruri_haga`, name: `芳賀瑠璃 (Ruri Haga)`, stats: [2, -8, -16, 7], counts: [4, 4, 5, 4], rare: false, note: `Ch.5 2-B 教室；四路線皆出現 4–5 關` },
+      { id: `saki_takada`, name: `高田咲 (Saki Takada)`, stats: [-2, 15, -8, 4], counts: [6, 6, 4, 8], rare: false, note: `葵 (Aoi) 路線 8 關、運動 +15` },
+      { id: `sakura_sanjou`, name: `三條櫻 (Sakura Sanjou)`, stats: [1, -1, -18, -14], counts: [7, 4, 4, 5], rare: false, note: `色氣 -14 壓低色氣幫手！かなめ路線 7 關登場` },
+      { id: `sanae_mito`, name: `水戶早苗 (Sanae Mito)`, stats: [-9, -1, 11, 4], counts: [6, 3, 6, 4], rare: false, note: `Ch.5 2-B 教室；かなめ與薫子路線各 6 關` },
+      { id: `sango_namiki`, name: `並木珊瑚 (Sango Namiki)`, stats: [-10, 10, 3, 2], counts: [6, 5, 3, 4], rare: false, note: `Ch.5 2-B 教室；かなめ 6 關、晶 5 關` },
+      { id: `saori_fujino`, name: `藤野沙織 (Saori Fujino)`, stats: [18, 1, 3, 10], counts: [2, 3, 3, 5], rare: true, note: `智力 +18。かなめ路線僅 2 關，建議於葵 (Aoi) 路線（5 關）收集` },
+      { id: `saori_fujiwara`, name: `藤原沙織 (Saori Fujiwara)`, stats: [1, 14, -2, 2], counts: [8, 6, 6, 4], rare: false, note: `かなめ (Kaname) 路線高達 8 關登場` },
+      { id: `satsuki_hoshino`, name: `星野五月 (Satsuki Hoshino)`, stats: [-9, 2, 10, 4], counts: [6, 7, 6, 6], rare: false, note: `四條路線全勤高登場率（6–7 關）` },
+      { id: `shizuka_ninomiya`, name: `二宮靜香 (Shizuka Ninomiya)`, stats: [2, 11, -3, -18], counts: [7, 6, 5, 4], rare: false, note: `色氣 -18！かなめ路線 7 關、晶路線 6 關` },
+      { id: `suzume_asano`, name: `淺野雀 (Suzume Asano)`, stats: [11, -1, -13, 4], counts: [6, 3, 5, 4], rare: false, note: `かなめ (Kaname) 路線 6 關、Ch.5 2-B 教室` },
+      { id: `takako_saimon`, name: `西門貴子 (Takako Saimon)`, stats: [1, 11, -12, 2], counts: [7, 6, 5, 5], rare: false, note: `Ch.1 學園正門、Ch.5 2-B 教室；四路線穩定登場` },
+      { id: `teru_fujimi`, name: `藤見照 (Teru Fujimi)`, stats: [7, 7, -3, 1], counts: [4, 4, 4, 5], rare: false, note: `Ch.1 櫻花大道、Ch.5 2-B 教室；均衡四路線登場` },
+      { id: `tomoe_matori`, name: `真鳥巴 (Tomoe Matori)`, stats: [11, 2, -1, 4], counts: [5, 5, 6, 3], rare: false, note: `Ch.1 櫻花大道、Ch.5 2-B 教室；薫子 6 關` },
+      { id: `tsubomi_haruno`, name: `春野蕾 (Tsubomi Haruno)`, stats: [1, -10, 11, -2], counts: [6, 6, 3, 7], rare: false, note: `葵 (Aoi) 路線 7 關、かなめ/晶各 6 關` },
+      { id: `tsugumi_tachibana`, name: `橘鶇 (Tsugumi Tachibana)`, stats: [1, -11, -5, -2], counts: [6, 5, 6, 7], rare: false, note: `Ch.1 雙關卡皆登場，葵 (Aoi) 路線 7 關` },
+      { id: `tsuzumi_murasame`, name: `村雨鼓 (Tsuzumi Murasame)`, stats: [-9, -2, 3, -12], counts: [4, 4, 8, 7], rare: false, note: `色氣 -12。薫子路線高達 8 關、葵路線 7 關` },
+      { id: `yoshiko_furano`, name: `富良野良子 (Yoshiko Furano)`, stats: [-12, -2, 11, -2], counts: [4, 3, 4, 3], rare: false, note: `Ch.5 2-B 教室；四路線均衡登場 3–4 關` },
+      { id: `yuki_shirogane`, name: `白銀雪 (Yuki Shirogane)`, stats: [3, -11, 12, -2], counts: [7, 3, 5, 5], rare: false, note: `かなめ (Kaname) 路線 7 關登場` },
+      { id: `yuno_shimada`, name: `島田由乃 (Yuno Shimada)`, stats: [-1, 14, -12, 2], counts: [5, 5, 6, 2], rare: false, note: `運動 +14。薫子路線 6 關、かなめ/晶各 5 關` }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE (PERSISTED VIA notebookAppApi)
+       ========================================================================= */
+
+    let appState = {
+      currentStepId: `p1_kaname_true`,
+      completedSteps: [],
+      unlockedAchs: [],
+      checkedDialogues: {},   // map of stepId -> array of checked indices
+      completedTitleGroups: [],
+      collectedGirls: [],
+      selectedAchId: `ach_kaname_true`,
+      achCategory: `all`,
+      selectedTitleGroupId: `tg_1`,
+      activeToolkit: `titles`
+    };
+
+    const ACH_CATEGORIES = [
+      { id: `all`, label: `全部 (41)` },
+      { id: `ending`, label: `結局類 (8)` },
+      { id: `minigame`, label: `小遊戲與熱戀類 (12)` },
+      { id: `rank`, label: `評價等級類 (3)` },
+      { id: `profile`, label: `檔案收集類 (5)` },
+      { id: `title`, label: `稱號類 (1)` },
+      { id: `ddc`, label: `DDC 類 (4)` },
+      { id: `scoreattack`, label: `Score Attack 類 (7)` },
+      { id: `master`, label: `白金總成就 (1)` }
+    ];
+
+    /* =========================================================================
+       STATE PERSISTENCE HELPERS
+       ========================================================================= */
+
+    async function saveAppState(statusMsg) {
+      const statusEl = document.getElementById(`save-status`);
+      if (statusEl && statusMsg) {
+        statusEl.textContent = statusMsg;
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `儲存時發生異常，請重試`;
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === `object`) {
+            appState = {
+              currentStepId: loaded.currentStepId || `p1_kaname_true`,
+              completedSteps: Array.isArray(loaded.completedSteps) ? loaded.completedSteps : [],
+              unlockedAchs: Array.isArray(loaded.unlockedAchs) ? loaded.unlockedAchs : [],
+              checkedDialogues: loaded.checkedDialogues && typeof loaded.checkedDialogues === `object` ? loaded.checkedDialogues : {},
+              completedTitleGroups: Array.isArray(loaded.completedTitleGroups) ? loaded.completedTitleGroups : [],
+              collectedGirls: Array.isArray(loaded.collectedGirls) ? loaded.collectedGirls : [],
+              selectedAchId: loaded.selectedAchId || `ach_kaname_true`,
+              achCategory: loaded.achCategory || `all`,
+              selectedTitleGroupId: loaded.selectedTitleGroupId || `tg_1`,
+              activeToolkit: loaded.activeToolkit || `titles`
+            };
+          }
+        } catch (err) {
+          // Fallback to default state cleanly
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    /* =========================================================================
+       RENDER FUNCTIONS
+       ========================================================================= */
+
+    function renderAll() {
+      renderKPIs();
+      renderRoadmap();
+      renderAchievementsSection();
+      renderToolkitSection();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderKPIs() {
+      const achCount = appState.unlockedAchs.length;
+      const achPct = Math.round((achCount / ACHIEVEMENTS.length) * 100);
+      const stepCount = appState.completedSteps.length;
+      const stepPct = Math.round((stepCount / STEPS.length) * 100);
+      const titleCount = appState.completedTitleGroups.length;
+      const titlePct = Math.round((titleCount / TITLE_GROUPS.length) * 100);
+      const girlCount = appState.collectedGirls.length;
+      const girlPct = Math.round((girlCount / GIRLS.length) * 100);
+
+      const currentStep = STEPS.find((s) => s.id === appState.currentStepId) || STEPS[0];
+      const currentPhase = PHASES.find((p) => p.id === currentStep.phaseId) || PHASES[0];
+
+      setText(`kpi-ach-count`, `${achCount} / ${ACHIEVEMENTS.length}`);
+      setText(`kpi-ach-pct`, achCount === ACHIEVEMENTS.length ? `已達成 100% Steam 白金制霸！` : `完成度 ${achPct}% • 距離白金尚餘 ${ACHIEVEMENTS.length - achCount} 項`);
+      setWidth(`kpi-ach-bar`, `${achPct}%`);
+
+      setText(`kpi-step-count`, `${stepCount} / ${STEPS.length}`);
+      setText(`kpi-step-phase`, `目前檢視：${currentPhase.name}`);
+      setWidth(`kpi-step-bar`, `${stepPct}%`);
+
+      setText(`kpi-title-count`, `${titleCount} / ${TITLE_GROUPS.length} 組`);
+      setText(`kpi-title-sub`, `已取得約 ${titleCount * 10} / 80 個稱號`);
+      setWidth(`kpi-title-bar`, `${titlePct}%`);
+
+      setText(`kpi-girl-count`, `${girlCount} / ${GIRLS.length}`);
+      setWidth(`kpi-girl-bar`, `${girlPct}%`);
+    }
+
+    function renderRoadmap() {
+      const currentStep = STEPS.find((s) => s.id === appState.currentStepId) || STEPS[0];
+      const phaseSteps = STEPS.filter((s) => s.phaseId === currentStep.phaseId);
+      const globalIdx = STEPS.findIndex((s) => s.id === currentStep.id);
+
+      // Prev / Next button states
+      const prevBtn = document.getElementById(`btn-prev-step`);
+      const nextBtn = document.getElementById(`btn-next-step`);
+      if (prevBtn) prevBtn.disabled = globalIdx <= 0;
+      if (nextBtn) nextBtn.disabled = globalIdx >= STEPS.length - 1;
+
+      // Render Phase Rail
+      const phaseRail = document.getElementById(`phase-rail`);
+      if (phaseRail) {
+        phaseRail.innerHTML = PHASES.map((p) => {
+          const pSteps = STEPS.filter((s) => s.phaseId === p.id);
+          const doneCount = pSteps.filter((s) => appState.completedSteps.includes(s.id)).length;
+          const isActive = p.id === currentStep.phaseId;
+          return `
+            <button type="button" role="tab" aria-selected="${isActive}" class="phase-tab ${isActive ? `phase-tab--active` : ``}" onclick="selectPhase('${p.id}')">
+              <span class="phase-tab__num">${p.code}</span>
+              <span class="phase-tab__name">${p.name}</span>
+              <span class="phase-tab__meta">完成 ${doneCount} / ${pSteps.length} 步驟</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      // Render Step Strip
+      const stepStrip = document.getElementById(`step-strip`);
+      if (stepStrip) {
+        stepStrip.innerHTML = phaseSteps.map((s) => {
+          const isActive = s.id === currentStep.id;
+          const isDone = appState.completedSteps.includes(s.id);
+          return `
+            <button type="button" role="tab" aria-selected="${isActive}" class="step-pill ${isActive ? `step-pill--active` : ``} ${isDone ? `step-pill--done` : ``}" onclick="selectStep('${s.id}')">
+              <span class="step-pill__dot" aria-hidden="true"></span>
+              <span>${s.shortTitle}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      // Render Main Step Panel
+      const mainPanel = document.getElementById(`step-main-panel`);
+      if (mainPanel) {
+        const isStepDone = appState.completedSteps.includes(currentStep.id);
+
+        let statsHtml = ``;
+        if (currentStep.stats) {
+          statsHtml = `
+            <div style="margin-top: var(--space-md);">
+              <strong style="font-size: 0.9rem;">📊 本路線真結局目標屬性控制範圍：</strong>
+              <div class="stat-bars">
+                ${currentStep.stats.map((st) => `
+                  <div class="stat-chip">
+                    <div class="stat-chip__top">
+                      <span>${st.label}</span>
+                      <span class="stat-chip__val">${st.target}</span>
+                    </div>
+                    <div class="stat-chip__bar">
+                      <div class="stat-chip__fill ${st.warn ? `stat-chip__fill--warn` : ``}" style="width: ${st.pct}%;"></div>
+                    </div>
+                  </div>
+                `).join(``)}
+              </div>
+            </div>
+          `;
+        }
+
+        let dialogueHtml = ``;
+        if (currentStep.dialogues) {
+          const checkedArr = appState.checkedDialogues[currentStep.id] || [];
+          dialogueHtml = `
+            <div class="dialogue-wrap">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+                <strong style="font-size: 0.95rem;">💬 真結局對話選項逐題檢查表（已選 ${checkedArr.length} / ${currentStep.dialogues.length}）</strong>
+                <button type="button" class="btn btn--sm" onclick="clearStepDialogues('${currentStep.id}')">清除對話勾選</button>
+              </div>
+              <div class="dialogue-grid">
+                ${currentStep.dialogues.map((d, idx) => {
+                  const isChecked = checkedArr.includes(idx);
+                  return `
+                    <button type="button" class="dialogue-item ${isChecked ? `dialogue-item--checked` : ``}" onclick="toggleDialogue('${currentStep.id}', ${idx})">
+                      <span class="dialogue-item__idx">${String(idx + 1).padStart(2, `0`)}</span>
+                      <span style="font-size: 0.875rem; font-weight: 600;">${d}</span>
+                    </button>
+                  `;
+                }).join(``)}
+              </div>
+            </div>
+          `;
+        }
+
+        let lyricsHtml = ``;
+        if (currentStep.lyrics) {
+          lyricsHtml = `
+            <div class="dialogue-wrap">
+              <strong style="font-size: 0.95rem;">🎵 Stage 2 葵 (Aoi) 歌曲正確歌詞順序（作詞完美用）：</strong>
+              <div class="btn-row" style="margin-top: var(--space-sm);">
+                ${currentStep.lyrics.map((l, idx) => `
+                  <span class="stamp stamp--outline">${idx + 1}. ${l}</span>
+                `).join(``)}
+              </div>
+            </div>
+          `;
+        }
+
+        mainPanel.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <div>
+              <span class="stamp ${isStepDone ? `stamp--done` : ``}">${isStepDone ? `✓ 本步驟已完成` : `進行中步驟 ${globalIdx + 1} / ${STEPS.length}`}</span>
+              <h3 class="section-title" style="margin-top: var(--space-xs);">${currentStep.title}</h3>
+              <p style="margin: 0; color: var(--tertiary); font-weight: 600; font-size: 0.92rem;">${currentStep.subtitle}</p>
+            </div>
+            <button type="button" class="btn ${isStepDone ? `btn--yellow` : `btn--primary`}" onclick="toggleStepDone('${currentStep.id}')">
+              <i data-lucide="${isStepDone ? `check-circle-2` : `circle`}" aria-hidden="true"></i>
+              ${isStepDone ? `已完成（點擊取消）` : `標記此步驟完成`}
+            </button>
+          </div>
+
+          <div class="callout-box callout-box--action" style="margin-top: var(--space-md);">
+            <strong>▶ 下一步操作清單 (Next Actions)</strong>
+            <ol class="action-list">
+              ${currentStep.nextActions.map((a) => `<li>${a}</li>`).join(``)}
+            </ol>
+          </div>
+
+          <div class="callout-box callout-box--warning" style="margin-top: var(--space-md);">
+            <strong>⚠️ 關鍵注意事項與防錯提醒 (Critical Warnings)</strong>
+            <ul class="action-list">
+              ${currentStep.warnings.map((w) => `<li>${w}</li>`).join(``)}
+            </ul>
+          </div>
+
+          ${statsHtml}
+          ${dialogueHtml}
+          ${lyricsHtml}
+        `;
+      }
+
+      // Render Side Panel (Achievements unlocked at this step)
+      const sidePanel = document.getElementById(`step-side-panel`);
+      if (sidePanel) {
+        const stepAchs = currentStep.unlocks
+          .map((id) => ACHIEVEMENTS.find((a) => a.id === id))
+          .filter(Boolean);
+
+        const unlockedCount = stepAchs.filter((a) => appState.unlockedAchs.includes(a.id)).length;
+
+        sidePanel.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="stamp stamp--pink">🏆 此步驟可解鎖成就</span>
+            <span class="stamp stamp--outline">${unlockedCount} / ${stepAchs.length}</span>
+          </div>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">步驟關聯 Steam 成就清單</h3>
+          <p style="margin: var(--space-xs) 0 0 0; font-size: 0.85rem; color: var(--on-surface-variant);">
+            完成此步驟目標後，可直接於下方勾選已獲得的 Steam 成就，或點擊「詳解」查看注意事項。
+          </p>
+          ${stepAchs.length === 0 ? `
+            <div class="callout-box" style="margin-top: var(--space-md);">
+              <strong>此步驟為機制準備階段</strong>
+              <p style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">請先確認三星檔案追蹤規則後，點擊右上方「下一步」開始收集黑田姐妹與限定角色。</p>
+            </div>
+          ` : `
+            <div class="mini-ach-list">
+              ${stepAchs.map((ach) => {
+                const isUnlocked = appState.unlockedAchs.includes(ach.id);
+                return `
+                  <div class="mini-ach-card ${isUnlocked ? `mini-ach-card--unlocked` : ``}">
+                    <div style="min-width: 0;">
+                      <div style="font-weight: 700; font-size: 0.9rem;">${ach.nameZh}</div>
+                      <div style="font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant);">${ach.nameEn}</div>
+                    </div>
+                    <div class="btn-row" style="flex-shrink: 0;">
+                      <button type="button" class="btn btn--sm" onclick="inspectAchievement('${ach.id}')">詳解</button>
+                      <button type="button" class="btn btn--sm ${isUnlocked ? `btn--active` : ``}" onclick="toggleAch('${ach.id}')">
+                        ${isUnlocked ? `✓ 已解鎖` : `解鎖`}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join(``)}
+            </div>
+          `}
+          <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--ink-border-thin);">
+            <button type="button" class="btn btn--yellow" style="width: 100%;" onclick="unlockAllInStep('${currentStep.id}')">
+              一鍵標記本步驟成就與步驟完成
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function renderAchievementsSection() {
+      // Category Pills
+      const catPillsEl = document.getElementById(`ach-cat-pills`);
+      if (catPillsEl) {
+        catPillsEl.innerHTML = ACH_CATEGORIES.map((c) => {
+          const isActive = appState.achCategory === c.id;
+          return `
+            <button type="button" class="btn btn--sm ${isActive ? `btn--active` : ``}" onclick="setAchCategory('${c.id}')">
+              ${c.label}
+            </button>
+          `;
+        }).join(``);
+      }
+
+      const searchInput = document.getElementById(`ach-search`);
+      const statusFilter = document.getElementById(`ach-status-filter`);
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : ``;
+      const statusVal = statusFilter ? statusFilter.value : `all`;
+
+      const filtered = ACHIEVEMENTS.filter((a) => {
+        if (appState.achCategory !== `all` && a.category !== appState.achCategory) return false;
+        const isUnlocked = appState.unlockedAchs.includes(a.id);
+        if (statusVal === `unlocked` && !isUnlocked) return false;
+        if (statusVal === `locked` && isUnlocked) return false;
+        if (query) {
+          const hay = `${a.nameZh} ${a.nameEn} ${a.desc} ${a.tips} ${a.categoryLabel}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      setText(`ach-filter-summary`, `顯示 ${filtered.length} / ${ACHIEVEMENTS.length} 項成就`);
+
+      const gridEl = document.getElementById(`ach-grid`);
+      if (gridEl) {
+        if (filtered.length === 0) {
+          gridEl.innerHTML = `
+            <div class="ink-block" style="grid-column: 1 / -1;">
+              <h3 class="subhead">找不到符合條件的成就</h3>
+              <p style="margin: var(--space-xs) 0 var(--space-md) 0;">目前的分類或搜尋條件沒有對應的 Steam 成就。</p>
+              <button type="button" class="btn btn--yellow" onclick="resetAchFilters()">重設所有篩選條件</button>
+            </div>
+          `;
+        } else {
+          gridEl.innerHTML = filtered.map((ach) => {
+            const isUnlocked = appState.unlockedAchs.includes(ach.id);
+            const isSelected = appState.selectedAchId === ach.id;
+            return `
+              <div class="ach-card ${isSelected ? `ach-card--selected` : ``} ${isUnlocked ? `ach-card--unlocked` : ``}" onclick="selectAchievement('${ach.id}')">
+                <div>
+                  <div class="ach-card__head">
+                    <span class="stamp ${isUnlocked ? `stamp--done` : `stamp--outline`}">${ach.categoryLabel}</span>
+                    <button type="button" class="btn btn--sm ${isUnlocked ? `btn--active` : ``}" onclick="event.stopPropagation(); toggleAch('${ach.id}')" aria-label="切換 ${ach.nameZh} 解鎖狀態">
+                      ${isUnlocked ? `✓ 已解鎖` : `未解鎖`}
+                    </button>
+                  </div>
+                  <h3 class="ach-card__title" style="margin-top: var(--space-sm);">${ach.nameZh} (${ach.nameEn})</h3>
+                  <p class="ach-card__desc" style="margin-top: var(--space-xs);">${ach.desc}</p>
+                </div>
+                <div style="font-family: var(--font-label); font-size: var(--label-size); color: var(--tertiary); font-weight: 700;">
+                  點擊查看詳細攻略與防錯提醒 →
+                </div>
+              </div>
+            `;
+          }).join(``);
+        }
+      }
+
+      // Render Detail Panel
+      const detailEl = document.getElementById(`ach-detail-panel`);
+      if (detailEl) {
+        const selected = ACHIEVEMENTS.find((a) => a.id === appState.selectedAchId) || filtered[0] || ACHIEVEMENTS[0];
+        const isUnlocked = appState.unlockedAchs.includes(selected.id);
+        const relatedStep = STEPS.find((s) => s.id === selected.stepId);
+        const relatedPhase = PHASES.find((p) => p.id === selected.phaseId);
+
+        detailEl.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="stamp">${selected.categoryLabel}</span>
+            <span class="stamp ${isUnlocked ? `stamp--done` : `stamp--pink`}">${isUnlocked ? `✓ 已解鎖` : `尚未解鎖`}</span>
+          </div>
+          <h3 class="section-title" style="margin-top: var(--space-sm);">${selected.nameZh}</h3>
+          <div style="font-family: var(--font-label); font-size: 0.85rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            Steam 原文：${selected.nameEn}
+          </div>
+
+          <div class="callout-box callout-box--action" style="margin-bottom: var(--space-md);">
+            <strong>📌 解鎖條件</strong>
+            <p style="margin: var(--space-xs) 0 0 0;">${selected.desc}</p>
+          </div>
+
+          <div class="callout-box callout-box--warning" style="margin-bottom: var(--space-md);">
+            <strong>💡 詳細攻略與防錯提醒</strong>
+            <p style="margin: var(--space-xs) 0 0 0;">${selected.tips}</p>
+          </div>
+
+          <div style="font-size: 0.85rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            <strong>建議入手時機：</strong>${relatedPhase ? relatedPhase.name : ``} → ${relatedStep ? relatedStep.shortTitle : ``}
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn ${isUnlocked ? `btn--active` : `btn--primary`}" style="flex: 1;" onclick="toggleAch('${selected.id}')">
+              ${isUnlocked ? `✓ 已解鎖（點擊取消）` : `標記為已解鎖`}
+            </button>
+            ${relatedStep ? `
+              <button type="button" class="btn" onclick="jumpToStep('${relatedStep.id}')">
+                跳轉至白金步驟
+              </button>
+            ` : ``}
+          </div>
+        `;
+      }
+    }
+
+    function renderToolkitSection() {
+      const isTitles = appState.activeToolkit === `titles`;
+      const titlesPanel = document.getElementById(`toolkit-titles-panel`);
+      const girlsPanel = document.getElementById(`toolkit-girls-panel`);
+      const btnTitles = document.getElementById(`btn-tool-titles`);
+      const btnGirls = document.getElementById(`btn-tool-girls`);
+
+      if (titlesPanel) titlesPanel.style.display = isTitles ? `block` : `none`;
+      if (girlsPanel) girlsPanel.style.display = isTitles ? `none` : `block`;
+      if (btnTitles) btnTitles.className = `btn ${isTitles ? `btn--active` : ``}`;
+      if (btnGirls) btnGirls.className = `btn ${!isTitles ? `btn--active` : ``}`;
+
+      if (isTitles) {
+        renderTitleGroups();
+      } else {
+        renderGirlsTable();
+      }
+    }
+
+    function renderTitleGroups() {
+      const gridEl = document.getElementById(`title-group-grid`);
+      if (gridEl) {
+        gridEl.innerHTML = TITLE_GROUPS.map((tg) => {
+          const isSelected = appState.selectedTitleGroupId === tg.id;
+          const isDone = appState.completedTitleGroups.includes(tg.id);
+          return `
+            <button type="button" class="phase-tab ${isSelected ? `phase-tab--active` : ``}" onclick="selectTitleGroup('${tg.id}')">
+              <span class="phase-tab__num">${isDone ? `✓ 已完成` : tg.patternLabel}</span>
+              <span class="phase-tab__name">${tg.name}</span>
+              <span class="phase-tab__meta">含 G ～ 神 共 10 稱號</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      const detailEl = document.getElementById(`title-group-detail`);
+      if (detailEl) {
+        const group = TITLE_GROUPS.find((g) => g.id === appState.selectedTitleGroupId) || TITLE_GROUPS[0];
+        const isDone = appState.completedTitleGroups.includes(group.id);
+        const dirMap = { L: `左 (Left)`, M: `中 (Middle)`, R: `右 (Right)` };
+
+        detailEl.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-sm);">
+            <div>
+              <span class="stamp">開場問卷 8 題固定序列</span>
+              <h3 class="section-title" style="margin-top: var(--space-xs);">${group.name}</h3>
+            </div>
+            <button type="button" class="btn ${isDone ? `btn--active` : `btn--primary`}" onclick="toggleTitleGroupDone('${group.id}')">
+              ${isDone ? `✓ 本組 10 稱號已收齊` : `標記本組稱號已收齊`}
+            </button>
+          </div>
+
+          <div class="answer-seq">
+            ${group.answers.map((ans, idx) => `
+              <div class="answer-node answer-node--${ans}">
+                <span style="font-family: var(--font-label); font-size: var(--label-size);">Q${idx + 1}</span>
+                <span>${dirMap[ans]}</span>
+              </div>
+            `).join(``)}
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>階級 (Rank)</th>
+                  <th>稱號名稱（繁體中文與英文對照）</th>
+                  <th>解鎖建議</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${group.titles.map(([rank, title]) => `
+                  <tr class="${rank === `神` ? `row-highlight` : ``}">
+                    <td><span class="stamp ${rank === `神` ? `stamp--pink` : `stamp--outline`}">Rank ${rank}</span></td>
+                    <td><strong>${title}</strong></td>
+                    <td>${rank === `神` ? `葵 (Aoi) 路線 600,000+ PP 一次全拿 G～神` : `隨結算分數達成自動納入`}</td>
+                  </tr>
+                `).join(``)}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    function renderGirlsTable() {
+      const tbody = document.getElementById(`girls-table-body`);
+      if (!tbody) return;
+
+      const queryEl = document.getElementById(`girl-search`);
+      const filterEl = document.getElementById(`girl-route-filter`);
+      const sortEl = document.getElementById(`girl-sort`);
+
+      const q = queryEl ? queryEl.value.trim().toLowerCase() : ``;
+      const f = filterEl ? filterEl.value : `all`;
+      const s = sortEl ? sortEl.value : `name`;
+
+      let list = GIRLS.filter((g) => {
+        if (f === `rare` && !g.rare) return false;
+        if (f === `kaname` && g.counts[0] === 0) return false;
+        if (f === `akira` && g.counts[1] === 0) return false;
+        if (f === `kaoruko` && g.counts[2] === 0) return false;
+        if (f === `aoi` && g.counts[3] === 0) return false;
+        if (f === `uncollected` && appState.collectedGirls.includes(g.id)) return false;
+        if (q) {
+          const hay = `${g.name} ${g.note}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (s === `int-desc`) return b.stats[0] - a.stats[0];
+        if (s === `ath-desc`) return b.stats[1] - a.stats[1];
+        if (s === `sty-desc`) return b.stats[2] - a.stats[2];
+        if (s === `lew-asc`) return a.stats[3] - b.stats[3];
+        if (s === `lew-desc`) return b.stats[3] - a.stats[3];
+        return a.id.localeCompare(b.id);
+      });
+
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" style="text-align: center; padding: var(--space-lg);">
+              找不到符合條件的女學生，請清除搜尋文字或切換篩選器。
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = list.map((g) => {
+        const isCollected = appState.collectedGirls.includes(g.id);
+        return `
+          <tr class="${g.rare ? `row-highlight` : ``}">
+            <td>
+              <button type="button" class="btn btn--sm ${isCollected ? `btn--active` : ``}" onclick="toggleGirlCollected('${g.id}')">
+                ${isCollected ? `✓ 3★` : `未收錄`}
+              </button>
+            </td>
+            <td>
+              <strong>${g.name}</strong>
+              ${g.rare ? `<div style="margin-top: var(--space-xs);"><span class="stamp stamp--pink">特殊／罕見</span></div>` : ``}
+            </td>
+            <td>${formatStatNum(g.stats[0])}</td>
+            <td>${formatStatNum(g.stats[1])}</td>
+            <td>${formatStatNum(g.stats[2])}</td>
+            <td>${formatStatNum(g.stats[3])}</td>
+            <td style="font-family: var(--font-label); white-space: nowrap;">
+              ${g.counts[0]} / ${g.counts[1]} / ${g.counts[2]} / ${g.counts[3]}
+            </td>
+            <td style="min-width: 240px;">${g.note}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function formatStatNum(val) {
+      if (val > 0) return `<span class="num-pos">+${val}</span>`;
+      if (val < 0) return `<span class="num-neg">${val}</span>`;
+      return `<span class="num-zero">0</span>`;
+    }
+
+    /* =========================================================================
+       INTERACTION HANDLERS (ALL HOISTED function DECLARATIONS)
+       ========================================================================= */
+
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    function setWidth(id, widthStr) {
+      const el = document.getElementById(id);
+      if (el) el.style.width = widthStr;
+    }
+
+    function selectPhase(phaseId) {
+      const firstStep = STEPS.find((s) => s.phaseId === phaseId);
+      if (!firstStep) return;
+      appState.currentStepId = firstStep.id;
+      renderKPIs();
+      renderRoadmap();
+      if (window.lucide) window.lucide.createIcons();
+      saveAppState(`已切換至 ${PHASES.find((p) => p.id === phaseId).name}`);
+    }
+
+    function selectStep(stepId) {
+      appState.currentStepId = stepId;
+      renderKPIs();
+      renderRoadmap();
+      if (window.lucide) window.lucide.createIcons();
+      saveAppState(`已切換步驟`);
+    }
+
+    function navigateStep(delta) {
+      const idx = STEPS.findIndex((s) => s.id === appState.currentStepId);
+      const nextIdx = idx + delta;
+      if (nextIdx < 0 || nextIdx >= STEPS.length) return;
+      appState.currentStepId = STEPS[nextIdx].id;
+      renderKPIs();
+      renderRoadmap();
+      if (window.lucide) window.lucide.createIcons();
+      saveAppState(`已切換至步驟 ${nextIdx + 1} / ${STEPS.length}`);
+    }
+
+    function toggleStepDone(stepId) {
+      const idx = appState.completedSteps.indexOf(stepId);
+      if (idx >= 0) {
+        appState.completedSteps.splice(idx, 1);
+      } else {
+        appState.completedSteps.push(stepId);
+      }
+      renderKPIs();
+      renderRoadmap();
+      if (window.lucide) window.lucide.createIcons();
+      saveAppState(`已更新白金步驟進度`);
+    }
+
+    function toggleDialogue(stepId, idx) {
+      if (!appState.checkedDialogues[stepId]) {
+        appState.checkedDialogues[stepId] = [];
+      }
+      const arr = appState.checkedDialogues[stepId];
+      const pos = arr.indexOf(idx);
+      if (pos >= 0) {
+        arr.splice(pos, 1);
+      } else {
+        arr.push(idx);
+      }
+      renderRoadmap();
+      if (window.lucide) window.lucide.createIcons();
+      saveAppState(`已儲存對話選擇進度`);
+    }
+
+    function clearStepDialogues(stepId) {
+      appState.checkedDialogues[stepId] = [];
+      renderRoadmap();
+      if (window.lucide) window.lucide.createIcons();
+      saveAppState(`已清除本步驟對話勾選`);
+    }
+
+    function toggleAch(achId) {
+      const idx = appState.unlockedAchs.indexOf(achId);
+      if (idx >= 0) {
+        appState.unlockedAchs.splice(idx, 1);
+      } else {
+        appState.unlockedAchs.push(achId);
+      }
+      renderKPIs();
+      renderRoadmap();
+      renderAchievementsSection();
+      if (window.lucide) window.lucide.createIcons();
+      saveAppState(`已更新 Steam 成就 (${appState.unlockedAchs.length} / ${ACHIEVEMENTS.length})`);
+    }
+
+    function unlockAllInStep(stepId) {
+      const step = STEPS.find((s) => s.id === stepId);
+      if (!step) return;
+      if (!appState.completedSteps.includes(stepId)) {
+        appState.completedSteps.push(stepId);
+      }
+      step.unlocks.forEach((achId) => {
+        if (!appState.unlockedAchs.includes(achId)) {
+          appState.unlockedAchs.push(achId);
+        }
+      });
+      renderAll();
+      saveAppState(`已標記本步驟與關聯成就為完成`);
+    }
+
+    function inspectAchievement(achId) {
+      appState.selectedAchId = achId;
+      renderAchievementsSection();
+      const detailEl = document.getElementById(`ach-detail-panel`);
+      if (detailEl && typeof detailEl.scrollIntoView === `function`) {
+        detailEl.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function selectAchievement(achId) {
+      appState.selectedAchId = achId;
+      renderAchievementsSection();
+    }
+
+    function setAchCategory(catId) {
+      appState.achCategory = catId;
+      renderAchievementsSection();
+    }
+
+    function onAchFilterChange() {
+      renderAchievementsSection();
+    }
+
+    function resetAchFilters() {
+      appState.achCategory = `all`;
+      const searchEl = document.getElementById(`ach-search`);
+      const statusEl = document.getElementById(`ach-status-filter`);
+      if (searchEl) searchEl.value = ``;
+      if (statusEl) statusEl.value = `all`;
+      renderAchievementsSection();
+    }
+
+    function jumpToStep(stepId) {
+      appState.currentStepId = stepId;
+      renderKPIs();
+      renderRoadmap();
+      if (window.lucide) window.lucide.createIcons();
+      const el = document.getElementById(`sec-roadmap-title`);
+      if (el && typeof el.scrollIntoView === `function`) {
+        el.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      saveAppState(`已跳轉至對應白金步驟`);
+    }
+
+    function switchToolkit(toolName) {
+      appState.activeToolkit = toolName;
+      renderToolkitSection();
+      if (window.lucide) window.lucide.createIcons();
+      saveAppState(`已切換至 ${toolName === `titles` ? `80 稱號問卷組合表` : `68 位女學生出沒屬性表`}`);
+    }
+
+    function selectTitleGroup(groupId) {
+      appState.selectedTitleGroupId = groupId;
+      renderTitleGroups();
+      saveAppState(`已檢視稱號問卷組別`);
+    }
+
+    function toggleTitleGroupDone(groupId) {
+      const idx = appState.completedTitleGroups.indexOf(groupId);
+      if (idx >= 0) {
+        appState.completedTitleGroups.splice(idx, 1);
+      } else {
+        appState.completedTitleGroups.push(groupId);
+      }
+      renderKPIs();
+      renderTitleGroups();
+      saveAppState(`已更新稱號組別進度 (${appState.completedTitleGroups.length} / 8 組)`);
+    }
+
+    function toggleGirlCollected(girlId) {
+      const idx = appState.collectedGirls.indexOf(girlId);
+      if (idx >= 0) {
+        appState.collectedGirls.splice(idx, 1);
+      } else {
+        appState.collectedGirls.push(girlId);
+      }
+      renderKPIs();
+      renderGirlsTable();
+      saveAppState(`已更新人物檔案進度 (${appState.collectedGirls.length} / ${GIRLS.length})`);
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認清空進度`;
+        setText(`save-status`, `⚠️ 警告：再按一次「重置所有進度」將清空所有勾選紀錄`);
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> 重置所有進度`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 4500);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> 重置所有進度`;
+
+      appState = {
+        currentStepId: `p1_kaname_true`,
+        completedSteps: [],
+        unlockedAchs: [],
+        checkedDialogues: {},
+        completedTitleGroups: [],
+        collectedGirls: [],
+        selectedAchId: `ach_kaname_true`,
+        achCategory: `all`,
+        selectedTitleGroupId: `tg_1`,
+        activeToolkit: appState.activeToolkit
+      };
+
+      renderAll();
+      saveAppState(`已重置所有白金進度`);
+    }
+
+    function exportProgress() {
+      const lines = [
+        `《少女射擊：歸來》(Gal*Gun Returns) Steam 全成就進度報告`,
+        `============================================================`,
+        `Steam 成就：${appState.unlockedAchs.length} / ${ACHIEVEMENTS.length}`,
+        `白金步驟：${appState.completedSteps.length} / ${STEPS.length}`,
+        `80 稱號組別：${appState.completedTitleGroups.length} / ${TITLE_GROUPS.length}`,
+        `人物檔案 (3★)：${appState.collectedGirls.length} / ${GIRLS.length}`,
+        ``,
+        `--- 尚未解鎖的 Steam 成就 ---`
+      ];
+
+      const locked = ACHIEVEMENTS.filter((a) => !appState.unlockedAchs.includes(a.id));
+      if (locked.length === 0) {
+        lines.push(`全部 41 項成就已 100% 解鎖！`);
+      } else {
+        locked.forEach((a) => {
+          lines.push(`[ ] ${a.nameZh} (${a.nameEn}) — ${a.categoryLabel}`);
+        });
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `galgun-returns-platinum-progress.txt`
+        });
+        setText(`save-status`, `已匯出進度報告 (galgun-returns-platinum-progress.txt)`);
+      } else {
+        setText(`save-status`, `目前預覽環境不支援檔案下載，已於畫面保留進度`);
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
