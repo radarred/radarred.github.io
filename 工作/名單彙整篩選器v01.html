@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>名單彙整篩選器</title>
+<meta name="claude:search" content="一次選取多個 CSV 或 TXT 名單，依手機號碼合併，再用年齡、縣市、教育程度、性別等關鍵字篩選並匯出 CSV。CSV merge and filter tool.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6f5;--card:#fff;--ink:#14302e;--mute:#587270;--line:#cddbd8;--main:#0b6e69;--on:#fff;--hit:#e4a11b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1c1c;--card:#172928;--ink:#e3efed;--mute:#99b3b0;--line:#2e4644;--main:#52c4bb;--on:#08211f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1c1c;--card:#172928;--ink:#e3efed;--mute:#99b3b0;--line:#2e4644;--main:#52c4bb;--on:#08211f}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans TC',system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px 16px}
+h1{margin:0;font-size:28px}h2{font-size:17px;margin:24px 0 8px}p{margin:4px 0;color:var(--mute)}
+#drop{display:block;border:2px dashed var(--main);border-radius:8px;padding:20px;text-align:center;margin-top:12px;background:var(--card)}
+button,select,input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 12px}
+button{cursor:pointer}button.p{background:var(--main);color:var(--on);border-color:var(--main)}
+#q{width:100%;font-size:20px;border:2px solid var(--main);padding:10px 14px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0}
+.chip{border-left:4px solid var(--hit);background:var(--card);padding:2px 10px}
+.scroll{overflow:auto;max-height:65vh;border:1px solid var(--line);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:top}
+th{position:sticky;top:0;background:var(--card)}small{color:var(--mute);display:block}
+.bar{position:relative;width:120px;height:6px;background:var(--line);margin:3px 0}.bar i{position:absolute;top:0;height:100%}
+</style>
+</head>
+<body>
+<main>
+<h1>名單彙整篩選器</h1>
+<p>多個名單依手機號碼合併。檔案只在你的瀏覽器內處理，不會上傳；重新整理後即清除。</p>
+<label id="drop"><b>選取或拖入多個 CSV / TXT 檔（逗號分隔）</b><br><input type="file" id="f" multiple accept=".csv,.txt"></label>
+<div class="row"><button id="demo">載入範例資料</button><button id="clear">清除全部檔案</button></div>
+<div id="files"></div>
+<h2>篩選條件</h2>
+<input type="text" id="q" placeholder="例如：[20-29歲, 台北縣, 大學以上, 女]" aria-label="關鍵字">
+<p>不同類別須同時符合，同類別多個關鍵字符合任一即可。台北縣視同新北市。縣市與鄉鎮市區可互相篩選；資料只到縣市者，查鄉鎮市區時列為「可能符合」。</p>
+<div class="row" id="chips"></div>
+<div class="row">
+<label><input type="checkbox" id="strict"> 只要年齡、學歷完全落在條件內</label>
+<label><input type="checkbox" id="blank"> 保留缺少該欄資料的人</label>
+<button class="p" id="exp">匯出篩選結果 CSV</button>
+</div>
+<details id="colbox"><summary>選擇匯出欄位</summary><div class="row"><button id="all">全選</button><button id="none">全不選</button></div><div class="row" id="cols"></div></details>
+<p id="stat" role="status">尚未載入檔案。</p>
+<div class="scroll"><table id="out"></table></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),Y=new Date().getFullYear();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>String(s??'').normalize('NFKC').replace(/臺/g,'台').trim();
+const F={phone:'手機',name:'姓名',gender:'性別',age:'年齡／生日',county:'縣市／地址',town:'鄉鎮市區',edu:'教育程度'};
+const H={phone:[/手機|行動|mobile|門號/i,/電話|phone|^tel/i],name:[/姓名|^name$|稱呼/i],gender:[/性別|gender|^sex$/i],age:[/年齡|年紀|^age$|生日|出生|年次/i],town:[/鄉鎮|市區|行政區|^區$|town|district/i],county:[/縣市|居住|county|^city$|城市/i,/地址|地區|戶籍/],edu:[/教育|學歷|^edu/i]};
+const C='台北市 新北市 桃園市 台中市 台南市 高雄市 基隆市 新竹市 嘉義市 新竹縣 苗栗縣 彰化縣 南投縣 雲林縣 嘉義縣 屏東縣 宜蘭縣 花蓮縣 台東縣 澎湖縣 金門縣 連江縣'.split(' ');
+const TOWNS=`台北市:中正區 大同區 中山區 松山區 大安區 萬華區 信義區 士林區 北投區 內湖區 南港區 文山區
+新北市:板橋區 三重區 中和區 永和區 新莊區 新店區 樹林區 鶯歌區 三峽區 淡水區 汐止區 瑞芳區 土城區 蘆洲區 五股區 泰山區 林口區 深坑區 石碇區 坪林區 三芝區 石門區 八里區 平溪區 雙溪區 貢寮區 金山區 萬里區 烏來區
+桃園市:桃園區 中壢區 大溪區 楊梅區 蘆竹區 大園區 龜山區 八德區 龍潭區 平鎮區 新屋區 觀音區 復興區
+台中市:中區 東區 南區 西區 北區 西屯區 南屯區 北屯區 豐原區 東勢區 大甲區 清水區 沙鹿區 梧棲區 后里區 神岡區 潭子區 大雅區 新社區 石岡區 外埔區 大安區 烏日區 大肚區 龍井區 霧峰區 太平區 大里區 和平區
+台南市:新營區 鹽水區 白河區 柳營區 後壁區 東山區 麻豆區 下營區 六甲區 官田區 大內區 佳里區 學甲區 西港區 七股區 將軍區 北門區 新化區 善化區 新市區 安定區 山上區 玉井區 楠西區 南化區 左鎮區 仁德區 歸仁區 關廟區 龍崎區 永康區 東區 南區 北區 安南區 安平區 中西區
+高雄市:鹽埕區 鼓山區 左營區 楠梓區 三民區 新興區 前金區 苓雅區 前鎮區 旗津區 小港區 鳳山區 林園區 大寮區 大樹區 大社區 仁武區 鳥松區 岡山區 橋頭區 燕巢區 田寮區 阿蓮區 路竹區 湖內區 茄萣區 永安區 彌陀區 梓官區 旗山區 美濃區 六龜區 甲仙區 杉林區 內門區 茂林區 桃源區 那瑪夏區
+基隆市:中正區 七堵區 暖暖區 仁愛區 中山區 安樂區 信義區
+新竹市:東區 北區 香山區
+嘉義市:東區 西區
+新竹縣:竹北市 竹東鎮 新埔鎮 關西鎮 湖口鄉 新豐鄉 芎林鄉 橫山鄉 北埔鄉 寶山鄉 峨眉鄉 尖石鄉 五峰鄉
+苗栗縣:苗栗市 苑裡鎮 通霄鎮 竹南鎮 頭份市 後龍鎮 卓蘭鎮 大湖鄉 公館鄉 銅鑼鄉 南庄鄉 頭屋鄉 三義鄉 西湖鄉 造橋鄉 三灣鄉 獅潭鄉 泰安鄉
+彰化縣:彰化市 鹿港鎮 和美鎮 線西鄉 伸港鄉 福興鄉 秀水鄉 花壇鄉 芬園鄉 員林市 溪湖鎮 田中鎮 大村鄉 埔鹽鄉 埔心鄉 永靖鄉 社頭鄉 二水鄉 北斗鎮 二林鎮 田尾鄉 埤頭鄉 芳苑鄉 大城鄉 竹塘鄉 溪州鄉
+南投縣:南投市 埔里鎮 草屯鎮 竹山鎮 集集鎮 名間鄉 鹿谷鄉 中寮鄉 魚池鄉 國姓鄉 水里鄉 信義鄉 仁愛鄉
+雲林縣:斗六市 斗南鎮 虎尾鎮 西螺鎮 土庫鎮 北港鎮 古坑鄉 大埤鄉 莿桐鄉 林內鄉 二崙鄉 崙背鄉 麥寮鄉 東勢鄉 褒忠鄉 台西鄉 元長鄉 四湖鄉 口湖鄉 水林鄉
+嘉義縣:太保市 朴子市 布袋鎮 大林鎮 民雄鄉 溪口鄉 新港鄉 六腳鄉 東石鄉 義竹鄉 鹿草鄉 水上鄉 中埔鄉 竹崎鄉 梅山鄉 番路鄉 大埔鄉 阿里山鄉
+屏東縣:屏東市 潮州鎮 東港鎮 恆春鎮 萬丹鄉 長治鄉 麟洛鄉 九如鄉 里港鄉 鹽埔鄉 高樹鄉 萬巒鄉 內埔鄉 竹田鄉 新埤鄉 枋寮鄉 新園鄉 崁頂鄉 林邊鄉 南州鄉 佳冬鄉 琉球鄉 車城鄉 滿州鄉 枋山鄉 三地門鄉 霧台鄉 瑪家鄉 泰武鄉 來義鄉 春日鄉 獅子鄉 牡丹鄉
+宜蘭縣:宜蘭市 羅東鎮 蘇澳鎮 頭城鎮 礁溪鄉 壯圍鄉 員山鄉 冬山鄉 五結鄉 三星鄉 大同鄉 南澳鄉
+花蓮縣:花蓮市 鳳林鎮 玉里鎮 新城鄉 吉安鄉 壽豐鄉 光復鄉 豐濱鄉 瑞穗鄉 富里鄉 秀林鄉 萬榮鄉 卓溪鄉
+台東縣:台東市 成功鎮 關山鎮 卑南鄉 鹿野鄉 池上鄉 東河鄉 長濱鄉 太麻里鄉 大武鄉 綠島鄉 海端鄉 延平鄉 金峰鄉 達仁鄉 蘭嶼鄉
+澎湖縣:馬公市 湖西鄉 白沙鄉 西嶼鄉 望安鄉 七美鄉
+金門縣:金城鎮 金湖鎮 金沙鎮 金寧鄉 烈嶼鄉 烏坵鄉
+連江縣:南竿鄉 北竿鄉 莒光鄉 東引鄉`.split('\n').flatMap(l=>{const[c,a]=l.split(':');return a.split(' ').map(t=>[c,t])});
+const E=['','國小','國中','高中職','專科','大學','碩士','博士'];
+let files=[],people=[],shown=[],query=[];
+const off=new Set();
+function columns(){
+  if(!files.length)return[];
+  const ph=files.map(f=>f.head[f.map.phone]).find(Boolean)||'電話';
+  const heads=[...new Set(files.flatMap(f=>f.head.filter((h,i)=>i!==f.map.phone)))];
+  return[{id:'#s',n:'判定',get:status},{id:'#p',n:ph,get:o=>'="'+o.phone+'"'},...heads.map(h=>({id:'h:'+h,n:h,get:o=>join(o.col[h])}))];
+}
+function picker(){
+  $('cols').innerHTML=columns().map(c=>'<label><input type="checkbox" value="'+esc(c.id)+'"'+(off.has(c.id)?'':' checked')+'> '+esc(c.n)+'</label>').join('');
+}
+
+function phone(v){let d=norm(v).replace(/\D/g,'');if(/^886/.test(d))d='0'+d.slice(3).replace(/^0/,'');if(/^9\d{8}$/.test(d))d='0'+d;return d.length>=8&&d.length<=10&&d[0]=='0'?d:''}
+function age(v,birth){
+  const s=norm(v).replace(/\s/g,'');let m;
+  const born=y=>{const a=Y-(y<200?y+1911:y);return a>=0&&a<=120?[a,a]:null};
+  if(m=s.match(/^(?:民國)?(\d{2,4})[\/.\-年](\d{1,2})[\/.\-月]\d{1,2}/))return born(+m[1]);
+  if(m=s.match(/([1-9一二三四五六七八九])年級/)){const n=+m[1]||'一二三四五六七八九'.indexOf(m[1])+1,a=Y-1911-n*10;return[a-9,a]}
+  if(m=s.match(/(\d{1,3})(?:歲)?(?:-|~|至|到|—|–|〜)(\d{1,3})/))return +m[1]<=+m[2]?[+m[1],+m[2]]:null;
+  if(!(m=s.match(/\d+/)))return null;const n=+m[0];
+  if(birth||/年次|年生/.test(s)||n>=1900)return born(n);
+  if(n>120)return null;
+  if(/未滿|未達|<(?!=)/.test(s))return[0,n-1];
+  if(/以下|以內|≤|<=/.test(s))return[0,n];
+  if(/以上|\+|≥|>/.test(s))return[n,120];
+  if(/幾|多|世代|代/.test(s))return[n,n+9];
+  return[n,n];
+}
+function edu(v){
+  const s=norm(v).replace(/國[\/、及和~\-]?高中/g,'國中高中').replace(/國[\/(]?初中\)?/g,'國中'),L=[/國小|小學|不識字/,/國中|初中/,/高中|高職|高工|高商|職校/,/專科|[二三五]專|大專/,/大學|學士|大專|大[一二三四]|[二四]技/,/碩|研究所/,/博|研究所/];
+  const hit=L.map((r,i)=>r.test(s)?i+1:0).filter(Boolean);
+  if(!hit.length)return null;
+  return[/以下/.test(s)?1:Math.min(...hit),/以上/.test(s)?7:Math.max(...hit)];
+}
+function loc(v){ // 回傳可能的「縣市|鄉鎮市區」
+  const s=norm(v).replace(/\s/g,'').replace(/台北縣/g,'新北市').replace(/(桃園|台中|台南|高雄)縣/g,'$1市').replace(/馬祖/,'連江縣');
+  const full=C.filter(c=>s.includes(c)).sort((a,b)=>s.indexOf(a)-s.indexOf(b))[0];
+  const rest=full?s.replace(full,''):s;
+  const pool=full?TOWNS.filter(x=>x[0]==full):TOWNS;
+  let hit=pool.filter(([c,t])=>(t.length>2||full||rest==t)&&(rest.includes(t)||(/^(新北|桃園|台中|台南|高雄)/.test(c)&&t.length>2&&new RegExp(t.slice(0,-1)+'[鄉鎮市]').test(rest))));
+  hit=hit.filter(x=>!hit.some(y=>y[1]!=x[1]&&y[1].includes(x[1])));
+  const short=C.filter(c=>s.includes(c.slice(0,2)));
+  if(!hit.length&&!full&&!short.length)hit=pool.filter(x=>x[1].length>2&&x[1].slice(0,-1)==s);
+  if(hit.length){const near=hit.filter(x=>short.includes(x[0]));return(near.length?near:hit).map(x=>x.join('|'))}
+  if(full)return[full+'|'];
+  if(!short.length)return null;
+  const head=short.sort((a,b)=>s.indexOf(a.slice(0,2))-s.indexOf(b.slice(0,2)))[0].slice(0,2);
+  return C.filter(c=>c.startsWith(head)).map(c=>c+'|');
+}
+const overlap=(a,b)=>{const[c,t]=a.split('|'),[d,u]=b.split('|');return c==d&&(!t||!u||t==u)};
+const within=(a,q)=>{const[c,t]=a.split('|'),[d,u]=q.split('|');return c==d&&(!u||t==u)};
+const gender=v=>{const s=norm(v).toLowerCase();return/^(男|男性|男生|先生|m|male|1)$/.test(s)?['男']:/^(女|女性|女生|小姐|女士|f|female|2)$/.test(s)?['女']:null};
+const PARSE={age,edu,county:loc,town:loc,gender};
+
+function parseCSV(t){
+  const R=[];let r=[],c='',q=false;
+  for(let i=0;i<t.length;i++){const x=t[i];
+    if(q){if(x=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=x}
+    else if(x=='"'&&!c.trim()){q=true;c=''}
+    else if(x==','){r.push(c);c=''}
+    else if(x=='\n'){r.push(c);R.push(r);r=[];c=''}
+    else if(x!='\r')c+=x;
+  }
+  r.push(c);R.push(r);return R.filter(a=>a.some(v=>v.trim()));
+}
+function decode(b){
+  const u=new Uint8Array(b);
+  if(u[0]==255&&u[1]==254)return new TextDecoder('utf-16le').decode(b);
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{return new TextDecoder('big5').decode(b)}
+}
+function addFile(name,text){
+  const rows=parseCSV(text.replace(/^\uFEFF/,''));if(!rows.length)return;
+  const bare=rows[0].some(v=>/^09\d{8}$/.test(phone(v)));
+  const n=Math.max(...rows.slice(0,50).map(r=>r.length));
+  const head=Array.from({length:n},(_,i)=>bare?'欄'+(i+1):norm(rows[0][i])||'欄'+(i+1));
+  const data=bare?rows:rows.slice(1),map={};
+  const used=()=>Object.values(map);
+  for(const k in F){
+    let i=-1;
+    for(const re of H[k]){if(i<0)i=head.findIndex((h,j)=>re.test(h)&&!used().includes(j))}
+    if(i<0&&k!='name'){ // 依內容猜欄位
+      const test={phone:v=>/^09\d{8}$/.test(phone(v)),age:v=>/歲|年次|年級/.test(v),gender,county:v=>C.some(c=>norm(v).includes(c.slice(0,2))),town:v=>(loc(v)||[]).some(x=>!x.endsWith('|')),edu}[k];
+      i=head.findIndex((_,j)=>{const s=data.slice(0,30).map(r=>r[j]||'').filter(Boolean);return!used().includes(j)&&s.length&&s.filter(test).length/s.length>.6});
+    }
+    if(i>=0)map[k]=i;
+  }
+  files.push({name,head,data,map});
+}
+
+function build(){
+  const M=new Map();let skip=0;
+  for(const f of files){
+    f.bad={};
+    for(const r of f.data){
+      const p=phone(r[f.map.phone]);if(!p){skip++;continue}
+      if(!M.has(p))M.set(p,{phone:p,raw:{},val:{},other:{},col:{},src:new Set()});
+      const o=M.get(p);o.src.add(f.name);
+      f.head.forEach((h,i)=>{
+        const v=(r[i]||'').trim();if(!v||i===f.map.phone)return;
+        (o.col[h]??=new Set()).add(v);
+        const k=Object.keys(f.map).find(k=>f.map[k]===i);
+        if(!k){(o.other[h]??=new Set()).add(v);return}
+        (o.raw[k]??=new Set()).add(v);
+        if(PARSE[k]){const x=PARSE[k](v,/生日|出生|年次/.test(f.head[i]));
+          if(x)(o.val[k=='town'?'county':k]??=[]).push(x);else f.bad[k]=(f.bad[k]||0)+1}
+      });
+    }
+  }
+  for(const o of M.values()){
+    o.m={};
+    for(const k in o.val){
+      const a=o.val[k];
+      if(k=='age'||k=='edu'){
+        const lo=Math.max(...a.map(x=>x[0])),hi=Math.min(...a.map(x=>x[1]));
+        o.m[k]=lo<=hi?{list:[[lo,hi]]}:{list:a,clash:true};
+      }else if(k=='county'){
+        const both=a.reduce((s,x)=>{const r=[];for(const p of s)for(const q of x)if(overlap(p,q))r.push(p.endsWith('|')?q:p);return[...new Set(r)]});
+        o.m[k]=both.length?{list:both}:{list:[...new Set(a.flat())],clash:true};
+      }else{
+        const both=a.reduce((s,x)=>s.filter(v=>x.includes(v)));
+        o.m[k]=both.length?{list:both}:{list:[...new Set(a.flat())],clash:true};
+      }
+    }
+  }
+  people=[...M.values()];
+  $('files').innerHTML=files.length?'<h2>欄位對應（自動判斷，可手動修改）</h2><div class="scroll"><table><tr><th>檔案</th>'+Object.values(F).map(x=>'<th>'+x).join('')+'<th>無法判讀的值</tr>'+files.map((f,n)=>'<tr><td>'+esc(f.name)+'<small>'+f.data.length+' 列</small>'+Object.keys(F).map(k=>'<td><select data-f="'+n+'" data-k="'+k+'"><option value="">無</option>'+f.head.map((h,i)=>'<option value="'+i+'"'+(f.map[k]===i?' selected':'')+'>'+esc(h)+'</option>').join('')+'</select>').join('')+'<td>'+(Object.entries(f.bad).map(([k,v])=>F[k]+' '+v+' 筆').join('、')||'無')).join('')+'</table></div>':'';
+  build.skip=skip;picker();render();
+}
+
+function readQuery(){
+  return $('q').value.replace(/[\[\]【】()（）"「」]/g,' ').split(/[,，、;；\s]+/).map(norm).filter(Boolean).map(t=>{
+    let x;
+    if(/^(男|女)(性|生)?$/.test(t))return{k:'gender',v:[t[0]],t,label:'性別 '+t[0]};
+    if(t=='雙北')return{k:'county',v:['台北市|','新北市|'],t,label:'縣市 台北市或新北市'};
+    if(/歲|年級|年次|^\d{1,2}[-~至到]\d{1,3}$/.test(t)&&(x=age(t)))return{k:'age',v:x,t,label:'年齡 '+x[0]+'–'+x[1]};
+    if(x=edu(t))return{k:'edu',v:x,t,label:'學歷 '+eduText(x)};
+    if(t.length<=9&&(x=loc(t)))return{k:'county',v:x,t,label:'地區 '+x.map(place).join('或')};
+    return{k:'text',v:t,t,label:'文字包含「'+t+'」'};
+  });
+}
+const place=x=>x.replace('|','');
+const eduText=([a,b])=>a==b?E[a]:E[a]+'～'+E[b];
+const show=(o,k)=>!o.m[k]?'':o.m[k].list.map(x=>k=='age'?(x[0]==x[1]?x[0]:x[0]+'–'+x[1])+'歲':k=='edu'?eduText(x):k=='county'?place(x):x).join(k=='county'?'/':' 或 ')+(o.m[k].clash?'（來源不一致）':'');
+function test(o,q){
+  if(q.k=='text')return[o.phone,...Object.values(o.raw).flatMap(s=>[...s]),...Object.values(o.other).flatMap(s=>[...s])].some(v=>norm(v).includes(q.v));
+  const d=o.m[q.k];if(!d)return $('blank').checked;
+  if(q.k=='age'||q.k=='edu'){
+    if($('strict').checked)return d.list.every(([a,b])=>a>=q.v[0]&&b<=q.v[1]);
+    return d.list.some(([a,b])=>a<=q.v[1]&&b>=q.v[0]);
+  }
+  return d.list.some(v=>q.v.some(w=>q.k=='county'?overlap(v,w):v==w));
+}
+function status(o){
+  for(const k of['age','edu','county','gender']){
+    const qs=query.filter(q=>q.k==k);if(!qs.length)continue;
+    const d=o.m[k];
+    if(!d||d.clash)return'待確認';
+    const inside=x=>k=='age'||k=='edu'?qs.some(q=>x[0]>=q.v[0]&&x[1]<=q.v[1]):qs.some(q=>q.v.some(w=>k=='county'?within(x,w):x==w));
+    if(!d.list.every(inside))return'可能符合';
+  }
+  return'符合';
+}
+function bar(o){
+  const d=o.m.age;if(!d)return'';
+  const seg=([a,b],c,op)=>{const l=Math.min(a,80),r=Math.min(b+1,80);return'<i style="left:'+l/.8+'%;width:'+Math.max(r-l,1)/.8+'%;background:var(--'+c+');opacity:'+op+'"></i>'};
+  return'<div class="bar" title="0–80 歲；黃色為查詢區間">'+query.filter(q=>q.k=='age').map(q=>seg(q.v,'hit',.6)).join('')+d.list.map(x=>seg(x,'main',.75)).join('')+'</div>';
+}
+const join=s=>s?[...s].join('；'):'';
+function render(){
+  query=readQuery();
+  $('chips').innerHTML=query.map(q=>'<span class="chip">'+esc(q.label)+'</span>').join('');
+  const kinds=[...new Set(query.map(q=>q.k))];
+  shown=people.filter(o=>kinds.every(k=>{const g=query.filter(q=>q.k==k);return k=='text'?g.every(q=>test(o,q)):g.some(q=>test(o,q))}));
+  $('stat').textContent=files.length?'合併後 '+people.length+' 個號碼，符合 '+shown.length+' 個'+(shown.length>500?'（畫面顯示前 500 筆，匯出包含全部）':'')+(build.skip?'；'+build.skip+' 列沒有可辨識的電話，未納入':'')+'。':'尚未載入檔案。';
+  $('out').innerHTML='<tr><th>電話<th>判定<th>姓名<th>性別<th>年齡<th>縣市／鄉鎮市區<th>教育程度<th>其他資料<th>來源</tr>'+shown.slice(0,500).map(o=>'<tr><td><b>'+o.phone+'</b><td>'+status(o)+'<td>'+esc(join(o.raw.name))+'<td>'+esc(show(o,'gender')||join(o.raw.gender))+['age','county','edu'].map(k=>'<td>'+esc(show(o,k))+(k=='age'?bar(o):'')+'<small>'+esc([join(o.raw[k]),k=='county'?join(o.raw.town):''].filter(Boolean).join('；'))+'</small>').join('')+'<td>'+Object.entries(o.other).map(([h,s])=>esc(h+'：'+join(s))).join('<br>')+'<td>'+[...o.src].map(esc).join('<br>')).join('');
+}
+
+const dl=window.claude?.use?window.claude.use('downloads'):Promise.resolve(null);
+$('exp').onclick=async()=>{
+  if(!shown.length){$('stat').textContent='沒有可匯出的資料，請先載入檔案或放寬條件。';return}
+  const use=columns().filter(c=>!off.has(c.id));
+  if(!use.length){$('stat').textContent='請至少勾選一個匯出欄位。';return}
+  const cell=v=>{v=String(v);if(/^[=+\-@]/.test(v)&&!/^="0\d+"$/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+  const rows=[use.map(c=>cell(c.n)),...shown.map(o=>use.map(c=>cell(c.get(o))))];
+  const data='\uFEFF'+rows.map(r=>r.join(',')).join('\r\n'),filename='篩選結果.csv';
+  try{
+    const d=await dl;
+    if(d)await d.save({filename,data});
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));a.download=filename;a.click()}
+  }catch{$('stat').textContent='匯出未完成，請再按一次匯出。'}
+};
+async function load(list){
+  for(const f of list){
+    try{files=files.filter(x=>x.name!=f.name);addFile(f.name,decode(await f.arrayBuffer()))}
+    catch{alertText(f.name)}
+  }
+  build();
+}
+const alertText=n=>$('stat').textContent='無法讀取 '+n+'，請確認是文字格式的 CSV/TXT。';
+$('f').onchange=e=>{load([...e.target.files]).then(()=>e.target.value='')};
+document.ondragover=e=>e.preventDefault();
+document.ondrop=e=>{e.preventDefault();load([...e.dataTransfer.files])};
+$('files').onchange=e=>{const{f,k}=e.target.dataset,m=files[f].map;if(e.target.value==='')delete m[k];else m[k]=+e.target.value;build()};
+$('q').oninput=$('strict').onchange=$('blank').onchange=render;
+$('cols').onchange=e=>{off[e.target.checked?'delete':'add'](e.target.value)};
+$('all').onclick=()=>{off.clear();picker()};
+$('none').onclick=()=>{columns().forEach(c=>off.add(c.id));picker()};
+$('clear').onclick=()=>{files=[];build()};
+$('demo').onclick=()=>{files=[];
+  addFile('範例A.csv','手機電話,年齡,教育程度\n0912-000-001,18-29歲,大學\n0912000002,25-39歲,高中職\n912000003,45歲,碩士');
+  addFile('範例B.txt','手機電話,性別,縣市,鄉鎮市區\n+886912000001,女,台北縣,板橋市\n0912000002,男,新北市,\n0912000003,女,,鳳山區');
+  $('q').value='[20-29歲,台北縣]';build()};
+render();
+</script>
+</body>
+</html>
